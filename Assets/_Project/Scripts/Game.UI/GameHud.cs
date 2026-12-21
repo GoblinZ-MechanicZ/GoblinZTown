@@ -57,6 +57,7 @@ namespace Game.UI
 
         private string _popupTitle;
         private string _popupBody;
+        private string _popupHighlight;
         private PopupAction _popupAction;
 
         /// <summary>Снос требует второго нажатия: первый тап только предупреждает.</summary>
@@ -896,10 +897,11 @@ namespace Game.UI
 
         private void RefreshPopup()
         {
-            BuildPopup(out var title, out var body, out var action, out int lines);
+            BuildPopup(out var title, out var body, out var highlight, out var action, out int lines);
 
             _popupTitle = title;
             _popupBody = body;
+            _popupHighlight = highlight;
             _popupAction = action;
 
             if (string.IsNullOrEmpty(title)) { _popupRect = new Rect(0f, 0f, 0f, 0f); return; }
@@ -910,7 +912,8 @@ namespace Game.UI
             bool attention = CanAttentionSelected();
             float footer = action != PopupAction.None || demolish || attention
                 ? 34f + 2f * InfoButtonPad : InfoPad;
-            float h = Mathf.Min(maxH, InfoPad + TitleH + lines * lineH + footer);
+            float highlightH = string.IsNullOrEmpty(highlight) ? 0f : Mathf.Max(TitleH * 0.78f, FontSize + 10f) + InfoPad * 0.25f;
+            float h = Mathf.Min(maxH, InfoPad + TitleH + highlightH + lines * lineH + footer);
 
             _popupRect = new Rect(MX, VH - h - MY, PopupWidth, Mathf.Max(TitleH + InfoPad * 2f, h));
         }
@@ -932,6 +935,22 @@ namespace Game.UI
             DrawFittedLabel(titleRect, _popupTitle, _title, _title.fontSize, 8);
 
             float bodyTop = titleRect.yMax + pad * 0.5f;
+
+            // Ред. 29: ключевая строка инфо-панели — стоимость постройки или статус здания —
+            // выводится отдельной подсвеченной плашкой.
+            if (!string.IsNullOrEmpty(_popupHighlight))
+            {
+                float hlH = Mathf.Max(TitleH * 0.78f, FontSize + 10f);
+                var hlRect = new Rect(titleRect.x, bodyTop, titleRect.width, hlH);
+                bool isStatus = _popupHighlight.StartsWith("Статус");
+                Color hlColor = isStatus
+                    ? (Cfg != null ? Cfg.popupStatusColor : new Color(0.14f, 0.25f, 0.36f, 0.95f))
+                    : (Cfg != null ? Cfg.popupCostColor : new Color(0.36f, 0.29f, 0.12f, 0.95f));
+
+                DrawPanel(hlRect, Cfg != null ? Cfg.popupHighlightBackground : null, hlColor);
+                DrawFittedLabel(hlRect, _popupHighlight, _title, _title.fontSize, 7);
+                bodyTop = hlRect.yMax + pad * 0.35f;
+            }
             bool hasButtons = _popupAction != PopupAction.None || CanDemolishSelected() || CanAttentionSelected();
             float bodyBottom = hasButtons
                 ? rect.yMax - InfoButtonPad - 34f - InfoButtonPad
@@ -1187,10 +1206,12 @@ namespace Game.UI
             return b.state == BuildingState.InProgress ? PopupAction.StopBuilding : PopupAction.StartBuilding;
         }
 
-        private void BuildPopup(out string title, out string body, out PopupAction action, out int lines)
+        private void BuildPopup(out string title, out string body, out string highlight,
+            out PopupAction action, out int lines)
         {
             _sb.Clear();
             title = null;
+            highlight = null;
             action = PopupAction.None;
 
             if (_placementId >= 0)
@@ -1206,7 +1227,8 @@ namespace Game.UI
                 else
                 {
                     title = cfg.displayName;
-                    _sb.AppendLine($"Стоимость: {CostString(cfg)}");
+                    // Название выделено полосой заголовка, стоимость — отдельной плашкой (ред. 29).
+                    highlight = $"Стоимость: {CostString(cfg)}";
                     _sb.AppendLine($"Прочность: {cfg.maxHp}   Категория: {cfg.category}");
 
                     if (cfg.hasProducedUnit || cfg.productionMode == ProductionMode.Timer)
@@ -1245,9 +1267,12 @@ namespace Game.UI
                 var b = _reg.BuildingAt(_selectedCell);
                 if (b != null && b.IsAlive)
                 {
+                    title = b.cfg.displayName;
+                    highlight = $"Статус: {BuildingStateLabel(b.state)} · {b.state}";
+                    _sb.Insert(0, $"Клетка: {_selectedCell.x}, {_selectedCell.y}\n");
+
                     _sb.AppendLine();
-                    _sb.AppendLine($"Здание: {b.cfg.displayName}");
-                    _sb.AppendLine($"Состояние: {b.state}   Прочность: {b.hp}/{b.maxHp}");
+                    _sb.AppendLine($"Прочность: {b.hp}/{b.maxHp}");
                     _sb.AppendLine(b.workerId >= 0 ? "Работник: назначен" : "Работник: нет");
 
                     // У склада (productionMode None) ресурс лежит в gatheredBuffer, а не в
@@ -1297,6 +1322,17 @@ namespace Game.UI
             lines = Mathf.Max(1, CountLines(body));
         }
 
+        private static string BuildingStateLabel(BuildingState state)
+        {
+            switch (state)
+            {
+                case BuildingState.InProgress: return "В работе";
+                case BuildingState.Damaged: return "Повреждено";
+                case BuildingState.Destroyed: return "Разрушено";
+                default: return "Ожидание";
+            }
+        }
+
         private RuntimeUnit UnitOnTile(GridPos cell)
         {
             var tile = _reg.map.Get(cell);
@@ -1312,12 +1348,28 @@ namespace Game.UI
             return n;
         }
 
+        /// <summary>
+        /// Панель сообщений/событий (ред. 29): растягивается по ширине между кнопкой
+        /// «Мобилизация» слева и меню строительства справа.
+        /// </summary>
+        private Rect MessageRect
+        {
+            get
+            {
+                float left = MX;
+                if (_mobilization != null) left = Mathf.Max(left, MobilizeRect.xMax + MX);
+                float right = MenuPanelRect.x - MX;
+                float w = right - left;
+                if (w < 60f) return new Rect(MX, MyTop + StatusOffsetY, Mathf.Max(0f, VW - 2f * MX), StatusHeight);
+                return new Rect(left, MyTop + StatusOffsetY, w, StatusHeight);
+            }
+        }
+
         private void DrawMessage()
         {
             if (_messageTimer <= 0f || string.IsNullOrEmpty(_lastMessage)) return;
 
-            float w = Mathf.Min(VW * StatusWidthFraction, VW - 2f * MX);
-            var rect = new Rect((VW - w) * 0.5f, MyTop + StatusOffsetY, w, StatusHeight);
+            var rect = MessageRect;
 
             DrawPanel(rect, StatusSprite, StatusColor);
             DrawFittedLabel(new Rect(rect.x + StatusPad, rect.y, rect.width - 2f * StatusPad, rect.height),

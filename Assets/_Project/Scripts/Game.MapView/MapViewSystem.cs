@@ -119,6 +119,9 @@ namespace Game.MapView
         [Header("Стрела башни (если пусто — заглушка FallbackSprites.CreateArrow)")]
         public Sprite arrowSprite;
 
+        [Tooltip("Спрайт стрелы лучника (ред. 29). Пусто — используется arrowSprite.")]
+        public Sprite archerArrowSprite;
+
         [Tooltip("Высота подъёма стрелы над прямой, долей длины полёта: 0.35 — заметная дуга.")]
         public float arrowArcFraction = 0.35f;
 
@@ -742,7 +745,11 @@ namespace Game.MapView
 
             if (_arrowRoot == null) _arrowRoot = new GameObject("Arrows").transform;
 
-            Sprite sprite = arrowSprite;
+            // Лучник стреляет своим спрайтом стрелы, если он назначен (ред. 29).
+            var shooter = _reg != null ? _reg.UnitAt(from) : null;
+            bool archShot = shooter != null && shooter.profession == ProfessionId.Archer;
+
+            Sprite sprite = archShot && archerArrowSprite != null ? archerArrowSprite : arrowSprite;
             if (sprite == null)
             {
                 sprite = FallbackSprites.CreateArrow(48, new Color(0.93f, 0.83f, 0.52f, 1f));

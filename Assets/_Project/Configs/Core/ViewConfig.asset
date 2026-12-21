@@ -22,3 +22,8 @@ MonoBehaviour:
   freeWander: 1
   roadSpriteSetId: Default
   chunkSize: 16
+  tintBuildingsByCategory: 0
+  animateBuildings: 1
+  attentionFlagSprite: {fileID: 21300000, guid: 54e47ff67a0a5374782287cc82a2fd16, type: 3}
+  patrolFlagSprite: {fileID: 21300000, guid: 42042f5496ab94a429accf92e7aaa16a, type: 3}
+  flagScale: 0.45

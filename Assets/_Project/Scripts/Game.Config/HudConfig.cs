@@ -86,6 +86,14 @@ namespace Game.Config
         [Tooltip("Отступ кнопок от краёв информационной панели.")]
         [Range(0f, 40f)] public float infoButtonPadding = 8f;
 
+        [Header("Подсветка ключевых строк инфо-панели (ред. 29)")]
+        [Tooltip("Фон плашки подсветки стоимости постройки или статуса здания в инфо-панели. Пусто — заливка цветом.")]
+        public Sprite popupHighlightBackground;
+        [Tooltip("Цвет подсветки строки стоимости постройки.")]
+        public Color popupCostColor = new Color(0.36f, 0.29f, 0.12f, 0.95f);
+        [Tooltip("Цвет подсветки строки статуса здания.")]
+        public Color popupStatusColor = new Color(0.14f, 0.25f, 0.36f, 0.95f);
+
         [Header("Верхняя панель: прогресс-бар")]
         [Tooltip("Отступ прогресс-бара от левого края верхней панели.")]
         [Range(0f, 120f)] public float progressPaddingLeft = 4f;

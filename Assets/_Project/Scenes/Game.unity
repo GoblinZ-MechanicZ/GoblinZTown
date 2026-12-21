@@ -386,70 +386,10 @@ MonoBehaviour:
   buildingWork: {fileID: 21300000, guid: f574d36e57f851849ac516d639a07377, type: 3}
   buildingDamaged: {fileID: 21300000, guid: db2168921fe507e4f9305cd926e613d0, type: 3}
   buildingDestroyed: {fileID: 21300000, guid: 4b45a50a619ba1d44910f067aea45bd9, type: 3}
-  buildingSpriteBindings:
-  - buildingId: 0
-    idle: {fileID: -7071481328413211989, guid: fab0def92ddcea542aef1785e980fa65, type: 3}
-    work: {fileID: -7071481328413211989, guid: fab0def92ddcea542aef1785e980fa65, type: 3}
-    damaged: {fileID: 1888449293915568727, guid: fab0def92ddcea542aef1785e980fa65, type: 3}
-    destroyed: {fileID: 2909915835441686926, guid: fab0def92ddcea542aef1785e980fa65, type: 3}
-  - buildingId: 1
-    idle: {fileID: 6976104692879157769, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
-    work: {fileID: 8400017828380396618, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
-    damaged: {fileID: -4731934097121959063, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
-    destroyed: {fileID: -4531154143917621786, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
-  - buildingId: 2
-    idle: {fileID: -8209890016912796955, guid: 74e8b9f2ffbda444aa0388fe472f2548, type: 3}
-    work: {fileID: -5999248587726041112, guid: 74e8b9f2ffbda444aa0388fe472f2548, type: 3}
-    damaged: {fileID: -115031613227257061, guid: 74e8b9f2ffbda444aa0388fe472f2548, type: 3}
-    destroyed: {fileID: 439069923991196431, guid: 74e8b9f2ffbda444aa0388fe472f2548, type: 3}
-  - buildingId: 3
-    idle: {fileID: 1861843434204879587, guid: 93e7607bdfbcb9140aa4c2fa17762cef, type: 3}
-    work: {fileID: 2712201475530912381, guid: 93e7607bdfbcb9140aa4c2fa17762cef, type: 3}
-    damaged: {fileID: -5815544743878058949, guid: 93e7607bdfbcb9140aa4c2fa17762cef, type: 3}
-    destroyed: {fileID: 8359254815662011946, guid: 93e7607bdfbcb9140aa4c2fa17762cef, type: 3}
-  - buildingId: 4
-    idle: {fileID: -1225089517409146279, guid: c598676b9e9f0b74cbee570eb1f1923b, type: 3}
-    work: {fileID: 1955836685331944694, guid: c598676b9e9f0b74cbee570eb1f1923b, type: 3}
-    damaged: {fileID: 7037632233628458724, guid: c598676b9e9f0b74cbee570eb1f1923b, type: 3}
-    destroyed: {fileID: -1120324992217260852, guid: c598676b9e9f0b74cbee570eb1f1923b, type: 3}
-  - buildingId: 5
-    idle: {fileID: -62738184921131762, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    work: {fileID: -62738184921131762, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    damaged: {fileID: -1867768367122686015, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    destroyed: {fileID: 4646193765963262075, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-  - buildingId: 6
-    idle: {fileID: 7540469686003286802, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    work: {fileID: 7540469686003286802, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    damaged: {fileID: -8582381508967460864, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    destroyed: {fileID: -4039259780147727686, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-  - buildingId: 7
-    idle: {fileID: -5172546082159963456, guid: ad15c794e2c98014db99c15099a1f4c2, type: 3}
-    work: {fileID: 4199094557024194606, guid: ad15c794e2c98014db99c15099a1f4c2, type: 3}
-    damaged: {fileID: -2137563960291095237, guid: ad15c794e2c98014db99c15099a1f4c2, type: 3}
-    destroyed: {fileID: -2698211730748997040, guid: ad15c794e2c98014db99c15099a1f4c2, type: 3}
-  - buildingId: 8
-    idle: {fileID: -6404206931859809551, guid: 0d3bd1e68086099459e1c95cd8130865, type: 3}
-    work: {fileID: -5219639291319550569, guid: 0d3bd1e68086099459e1c95cd8130865, type: 3}
-    damaged: {fileID: 6167534921676859198, guid: 0d3bd1e68086099459e1c95cd8130865, type: 3}
-    destroyed: {fileID: -4358513967011220512, guid: 0d3bd1e68086099459e1c95cd8130865, type: 3}
-  - buildingId: 9
-    idle: {fileID: 1753362090059852363, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    work: {fileID: 1753362090059852363, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    damaged: {fileID: -448482002348847286, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    destroyed: {fileID: 4284022259223110986, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
+  buildingSpriteBindings: []
   unitSprites: []
-  unitSpriteBindings:
-  - profession: 0
-    sprite: {fileID: 21300000, guid: 52fa8acccaee6c84b9edad18b2ddf662, type: 3}
-  - profession: 1
-    sprite: {fileID: 21300000, guid: 6aed26586106e9242874f58397426b60, type: 3}
-  - profession: 2
-    sprite: {fileID: 21300000, guid: 4084b8605d8d9c4488c09c29bbde06ef, type: 3}
-  costumeSprites:
-  - {fileID: 21300000, guid: ffd287ec9c23c314fa5ee9a8873064b3, type: 3}
-  - {fileID: 21300000, guid: ec8833a3de8d9a84baae42640f5292a2, type: 3}
-  - {fileID: 21300000, guid: 7b9381e8fedbc794b8e07764ad97f9cc, type: 3}
-  - {fileID: 21300000, guid: cb589fce5d746044cbac53293bce4741, type: 3}
+  unitSpriteBindings: []
+  costumeSprites: []
   enemySprite: {fileID: 21300000, guid: 2db1089462056954fa4781fb96569626, type: 3}
   enemyFallsBackToPeacefulSets: 1
   unitAnimations: {fileID: 11400000, guid: e16fbaf1337b7b14d9dfa26c04ee7e23, type: 2}
@@ -471,6 +411,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b2944bf5d69e81f48ba4e11e4a308e72, type: 3}
   lootIconScale: 0.4
   arrowSprite: {fileID: 21300000, guid: 11cc97fe28eb172489c2e90984f3b4c2, type: 3}
+  archerArrowSprite: {fileID: 21300000, guid: 11cc97fe28eb172489c2e90984f3b4c2, type: 3}
   arrowArcFraction: 0.35
   arrowSpeed: 3
   borderSprite: {fileID: 21300000, guid: 63dfceba0e5c0e349b79b7389c077394, type: 3}

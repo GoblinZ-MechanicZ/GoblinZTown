@@ -1,49 +1,43 @@
 fileFormatVersion: 2
-guid: c48e97970b731764f8b62deac90225b5
+guid: dab3f96639fa5c442bfafed2f63a051d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -882067482597136855
-    second: StoneStorage_set_0
+      213: -52939704469838926
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_0"
   - first:
-      213: 7540469686003286802
-    second: StoneStorage_set_1
+      213: 5929206246171082500
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_1"
   - first:
-      213: -8582381508967460864
-    second: StoneStorage_set_2
+      213: -7123083972685125134
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_2"
   - first:
-      213: -4039259780147727686
-    second: StoneStorage_set_3
+      213: -4991434753521430534
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_3"
   - first:
-      213: 7003712234599805429
-    second: StoneStorage_set_4
+      213: -8305534011260652264
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_4"
   - first:
-      213: -4657814530590153013
-    second: StoneStorage_set_5
+      213: -3006806388636809747
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_5"
   - first:
-      213: -2012144191883403679
-    second: StoneStorage_set_6
+      213: 2769590101766543672
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_6"
   - first:
-      213: 8543757955303272240
-    second: StoneStorage_set_7
+      213: -2153395775860696960
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_7"
   - first:
-      213: 212244897584712101
-    second: StoneStorage_set_8
+      213: -4884490291454258918
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_8"
   - first:
-      213: -6482935785645185008
-    second: StoneStorage_set_9
+      213: 4277122796103352906
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_9"
   - first:
-      213: 3353697299917696224
-    second: StoneStorage_set_10
+      213: 2542211177863492674
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_10"
   - first:
-      213: 415109281590775817
-    second: StoneStorage_set_11
-  - first:
-      213: 2473826511648257684
-    second: StoneStorage_set_12
-  - first:
-      213: -1526938700001372494
-    second: StoneStorage_set_13
+      213: 4058409157300597169
+    second: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_11"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -165,89 +159,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: StoneStorage_set_0
+      name: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_0"
       rect:
         serializedVersion: 2
         x: 0
-        y: 632
-        width: 424
-        height: 632
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 926efd74c4442c3f0800000000000000
-      internalID: -882067482597136855
+      spriteID: 2b3af888e9be34ff0800000000000000
+      internalID: -52939704469838926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: StoneStorage_set_1
+      name: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_1"
       rect:
         serializedVersion: 2
-        x: 424
-        y: 632
-        width: 424
-        height: 632
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 213c3d17a3125a860800000000000000
-      internalID: 7540469686003286802
+      spriteID: 40ffd07aaa5c84250800000000000000
+      internalID: 5929206246171082500
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: StoneStorage_set_2
+      name: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_2"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 424
-        height: 632
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0001d1f2d7145e880800000000000000
-      internalID: -8582381508967460864
+      spriteID: 2f923d6ddd8b52d90800000000000000
+      internalID: -7123083972685125134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: StoneStorage_set_3
+      name: "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_3"
       rect:
         serializedVersion: 2
-        x: 424
+        x: 512
         y: 0
-        width: 424
-        height: 632
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab2b5c081aaa1f7c0800000000000000
-      internalID: -4039259780147727686
+      spriteID: affc0d4998cdabab0800000000000000
+      internalID: -4991434753521430534
       vertices: []
       indices: 
       edges: []
@@ -256,7 +250,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8e710a5f6cf731e43ac4ebc7e80c4fdf
+    spriteID: 07f5899b82863044d931f1032a6feca7
     internalID: 0
     vertices: []
     indices: 
@@ -266,12 +260,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      StoneStorage_set_0: -882067482597136855
-      StoneStorage_set_1: 7540469686003286802
-      StoneStorage_set_2: -8582381508967460864
-      StoneStorage_set_3: -4039259780147727686
+      "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_0": -52939704469838926
+      "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_1": 5929206246171082500
+      "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_2": -7123083972685125134
+      "9_\u0441\u043A\u043B\u0430\u0434 \u043A\u0430\u043C\u043D\u0435\u0439_3": -4991434753521430534
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

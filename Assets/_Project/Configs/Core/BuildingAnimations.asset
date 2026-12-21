@@ -15,7 +15,9 @@ MonoBehaviour:
   sets:
   - buildingId: 0
     idle:
-    - {fileID: 1059790173, guid: dab0e81abd5d51b449b16d962d9b35b0, type: 3}
+    - {fileID: 696952131, guid: dab0e81abd5d51b449b16d962d9b35b0, type: 3}
+    - {fileID: 484937876, guid: dab0e81abd5d51b449b16d962d9b35b0, type: 3}
+    - {fileID: -542441921, guid: dab0e81abd5d51b449b16d962d9b35b0, type: 3}
     work:
     - {fileID: 696952131, guid: dab0e81abd5d51b449b16d962d9b35b0, type: 3}
     - {fileID: 484937876, guid: dab0e81abd5d51b449b16d962d9b35b0, type: 3}
@@ -27,11 +29,11 @@ MonoBehaviour:
     fps: 2
   - buildingId: 1
     idle:
-    - {fileID: 6976104692879157769, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
+    - {fileID: 3537863782479569430, guid: 016bff2c4b8749d4d8f25da208f5b308, type: 3}
     work:
-    - {fileID: 8400017828380396618, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
+    - {fileID: -3071462116316324886, guid: 016bff2c4b8749d4d8f25da208f5b308, type: 3}
     damaged:
-    - {fileID: -4731934097121959063, guid: 4295148995ea5834c9419228e1e8562f, type: 3}
+    - {fileID: 7410580643713268245, guid: 016bff2c4b8749d4d8f25da208f5b308, type: 3}
     fps: 2
   - buildingId: 2
     idle:
@@ -47,7 +49,7 @@ MonoBehaviour:
     fps: 2
   - buildingId: 3
     idle:
-    - {fileID: 1861843434204879587, guid: 93e7607bdfbcb9140aa4c2fa17762cef, type: 3}
+    - {fileID: -957133558, guid: 998577311ca5df841b87e7eae9f123e7, type: 3}
     work:
     - {fileID: 566380488, guid: 998577311ca5df841b87e7eae9f123e7, type: 3}
     - {fileID: 536465548, guid: 998577311ca5df841b87e7eae9f123e7, type: 3}
@@ -71,27 +73,19 @@ MonoBehaviour:
     fps: 2
   - buildingId: 5
     idle:
-    - {fileID: -3830595927685147041, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
+    - {fileID: 2769006673510199063, guid: 73a86b82416a2f94fa8a3d02d0557639, type: 3}
     work:
-    - {fileID: -62738184921131762, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    - {fileID: -62738184921131762, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    - {fileID: -62738184921131762, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
+    - {fileID: -4735071906347841672, guid: 73a86b82416a2f94fa8a3d02d0557639, type: 3}
     damaged:
-    - {fileID: -1867768367122686015, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    - {fileID: -1867768367122686015, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
-    - {fileID: -1867768367122686015, guid: 84acedd5d202a994b8b95e7f33a6597f, type: 3}
+    - {fileID: -4082268436697892110, guid: 73a86b82416a2f94fa8a3d02d0557639, type: 3}
     fps: 2
   - buildingId: 6
     idle:
-    - {fileID: -882067482597136855, guid: c48e97970b731764f8b62deac90225b5, type: 3}
+    - {fileID: -52939704469838926, guid: dab3f96639fa5c442bfafed2f63a051d, type: 3}
     work:
-    - {fileID: 7540469686003286802, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    - {fileID: 7540469686003286802, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    - {fileID: 7540469686003286802, guid: c48e97970b731764f8b62deac90225b5, type: 3}
+    - {fileID: 5929206246171082500, guid: dab3f96639fa5c442bfafed2f63a051d, type: 3}
     damaged:
-    - {fileID: -8582381508967460864, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    - {fileID: -8582381508967460864, guid: c48e97970b731764f8b62deac90225b5, type: 3}
-    - {fileID: -8582381508967460864, guid: c48e97970b731764f8b62deac90225b5, type: 3}
+    - {fileID: -7123083972685125134, guid: dab3f96639fa5c442bfafed2f63a051d, type: 3}
     fps: 2
   - buildingId: 7
     idle:
@@ -119,13 +113,9 @@ MonoBehaviour:
     fps: 2
   - buildingId: 9
     idle:
-    - {fileID: -5490978786013816657, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
+    - {fileID: 6342201025961869703, guid: db282b4ee718a8e40bb04b392e1938c3, type: 3}
     work:
-    - {fileID: 1753362090059852363, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    - {fileID: 1753362090059852363, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    - {fileID: 1753362090059852363, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
+    - {fileID: 6342201025961869703, guid: db282b4ee718a8e40bb04b392e1938c3, type: 3}
     damaged:
-    - {fileID: -448482002348847286, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    - {fileID: -448482002348847286, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
-    - {fileID: -448482002348847286, guid: b29c2348bbe5b804ba83aa2fe559e39b, type: 3}
+    - {fileID: -2683803147021454532, guid: db282b4ee718a8e40bb04b392e1938c3, type: 3}
     fps: 2
