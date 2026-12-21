@@ -1,0 +1,19 @@
+<linker>
+  <!--
+    GorodTD: сохранение сборок от managed stripping (IL2CPP + Strip Engine Code).
+    Кладётся в Assets/link.xml (рядом с Assets/_Project).
+    Нужен, потому что конфиги — это ScriptableObject-ассеты: если линкер вырежет
+    тип, поле-ссылка в билде станет пустой, хотя сам .asset в билд попал.
+  -->
+  <assembly fullname="Game.Config" preserve="all" />
+  <assembly fullname="Game.Contracts" preserve="all" />
+  <assembly fullname="Game.Entities" preserve="all" />
+  <assembly fullname="Game.Bootstrap" preserve="all" />
+  <assembly fullname="Game.MapView" preserve="all" />
+  <assembly fullname="Game.UI" preserve="all" />
+  <assembly fullname="Game.Economy" preserve="all" />
+  <assembly fullname="Game.AI" preserve="all" />
+  <assembly fullname="Game.Combat" preserve="all" />
+  <assembly fullname="Game.MapGen" preserve="all" />
+  <assembly fullname="Game.Roads" preserve="all" />
+</linker>

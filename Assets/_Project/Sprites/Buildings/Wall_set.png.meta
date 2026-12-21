@@ -1,0 +1,342 @@
+fileFormatVersion: 2
+guid: b29c2348bbe5b804ba83aa2fe559e39b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5490978786013816657
+    second: Wall_set_0
+  - first:
+      213: 1753362090059852363
+    second: Wall_set_1
+  - first:
+      213: -448482002348847286
+    second: Wall_set_2
+  - first:
+      213: 4284022259223110986
+    second: Wall_set_3
+  - first:
+      213: -6130916439901291096
+    second: Wall_set_4
+  - first:
+      213: -5648109999429327431
+    second: Wall_set_5
+  - first:
+      213: -5968975171526446260
+    second: Wall_set_6
+  - first:
+      213: 3830263548194704
+    second: Wall_set_7
+  - first:
+      213: -8344940151609467021
+    second: Wall_set_8
+  - first:
+      213: -8943792570428460031
+    second: Wall_set_9
+  - first:
+      213: -2630392585425683257
+    second: Wall_set_10
+  - first:
+      213: 596420753165743703
+    second: Wall_set_11
+  - first:
+      213: 769462416782959406
+    second: Wall_set_12
+  - first:
+      213: -5658057951059892858
+    second: Wall_set_13
+  - first:
+      213: -8583925278994028213
+    second: Wall_set_14
+  - first:
+      213: -2450002028911974694
+    second: Wall_set_15
+  - first:
+      213: 8952383342155244812
+    second: Wall_set_16
+  - first:
+      213: -8469955288834171474
+    second: Wall_set_17
+  - first:
+      213: 532362169361958250
+    second: Wall_set_18
+  - first:
+      213: 4620303757404204317
+    second: Wall_set_19
+  - first:
+      213: 3336112801634222063
+    second: Wall_set_20
+  - first:
+      213: -353596501371372360
+    second: Wall_set_21
+  - first:
+      213: 8592279434059859179
+    second: Wall_set_22
+  - first:
+      213: 7507684714984461612
+    second: Wall_set_23
+  - first:
+      213: 4215782921360991355
+    second: Wall_set_24
+  - first:
+      213: 9033308394246708382
+    second: Wall_set_25
+  - first:
+      213: 2381880695743131749
+    second: Wall_set_26
+  - first:
+      213: -7970269093732995713
+    second: Wall_set_27
+  - first:
+      213: -1074551800127131188
+    second: Wall_set_28
+  - first:
+      213: -990061537907493903
+    second: Wall_set_29
+  - first:
+      213: -8358280826475651860
+    second: Wall_set_30
+  - first:
+      213: 5247255218176123494
+    second: Wall_set_31
+  - first:
+      213: -226514524323074109
+    second: Wall_set_32
+  - first:
+      213: 1390551158639960133
+    second: Wall_set_33
+  - first:
+      213: 3901857231478314435
+    second: Wall_set_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wall_set_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8d076f2ef1cc3b0800000000000000
+      internalID: -5490978786013816657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wall_set_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a67acf781355810800000000000000
+      internalID: 1753362090059852363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wall_set_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f47d9befba6c9f0800000000000000
+      internalID: -448482002348847286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wall_set_3
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a452cda0c87e37b30800000000000000
+      internalID: 4284022259223110986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d9f4a19c03f98604e9c064e04b0de877
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Wall_set_0: -5490978786013816657
+      Wall_set_1: 1753362090059852363
+      Wall_set_2: -448482002348847286
+      Wall_set_3: 4284022259223110986
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

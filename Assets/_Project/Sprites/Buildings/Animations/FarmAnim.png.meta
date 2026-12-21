@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 1f857311466f70a47bd92f0fbd326786
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4351382993741299062
+    second: FarmAnim_0
+  - first:
+      213: -149213417687171917
+    second: FarmAnim_1
+  - first:
+      213: 6940297902117340134
+    second: FarmAnim_2
+  - first:
+      213: -1014566267553579855
+    second: FarmAnim_3
+  - first:
+      213: 5634989970546518397
+    second: FarmAnim_4
+  - first:
+      213: 7818703228955237610
+    second: FarmAnim_5
+  - first:
+      213: -6373865296438403813
+    second: FarmAnim_6
+  - first:
+      213: -5451178238994007397
+    second: FarmAnim_7
+  - first:
+      213: -8852977188174330397
+    second: FarmAnim_8
+  - first:
+      213: -3759928409075814588
+    second: FarmAnim_9
+  - first:
+      213: -1714555752339268355
+    second: FarmAnim_10
+  - first:
+      213: 2960561660582868689
+    second: FarmAnim_11
+  - first:
+      213: 7929533674810393927
+    second: FarmAnim_12
+  - first:
+      213: 583788046105571297
+    second: FarmAnim_13
+  - first:
+      213: 4577552972486926491
+    second: FarmAnim_14
+  - first:
+      213: 6167508830644340274
+    second: FarmAnim_15
+  - first:
+      213: 3998410340376103624
+    second: FarmAnim_16
+  - first:
+      213: 8102452933491943631
+    second: FarmAnim_17
+  - first:
+      213: 8616900757400941470
+    second: FarmAnim_18
+  - first:
+      213: -6043541179144930763
+    second: FarmAnim_19
+  - first:
+      213: 880483011897682796
+    second: FarmAnim_20
+  - first:
+      213: -4684203279317413104
+    second: FarmAnim_21
+  - first:
+      213: -3763170174543433225
+    second: FarmAnim_22
+  - first:
+      213: 7482217447597404158
+    second: FarmAnim_23
+  - first:
+      213: 5651312929498330733
+    second: FarmAnim_24
+  - first:
+      213: 2543530085831094759
+    second: FarmAnim_25
+  - first:
+      213: 6454747880560115649
+    second: FarmAnim_26
+  - first:
+      213: -6246528227127437507
+    second: FarmAnim_27
+  - first:
+      213: -5167884308887434809
+    second: FarmAnim_28
+  - first:
+      213: 1085287953942608185
+    second: FarmAnim_29
+  - first:
+      213: -4521629000475303787
+    second: FarmAnim_30
+  - first:
+      213: -7274709121920249064
+    second: FarmAnim_31
+  - first:
+      213: 2925392070480928267
+    second: FarmAnim_32
+  - first:
+      213: -3704024090929740556
+    second: FarmAnim_33
+  - first:
+      213: 2771741009380597913
+    second: FarmAnim_34
+  - first:
+      213: 9117440235837828519
+    second: FarmAnim_35
+  - first:
+      213: 189072157496667840
+    second: FarmAnim_36
+  - first:
+      213: -4369268685138933305
+    second: FarmAnim_37
+  - first:
+      213: -4304891756478072404
+    second: FarmAnim_38
+  - first:
+      213: -235635325755423625
+    second: FarmAnim_39
+  - first:
+      213: -7323688846705855707
+    second: FarmAnim_40
+  - first:
+      213: 3736391101091104555
+    second: FarmAnim_41
+  - first:
+      213: 4284915027570314068
+    second: FarmAnim_42
+  - first:
+      213: -3358028853058850320
+    second: FarmAnim_43
+  - first:
+      213: -1872345543880058515
+    second: FarmAnim_44
+  - first:
+      213: -5658020878436775254
+    second: FarmAnim_45
+  - first:
+      213: -6350025470608759563
+    second: FarmAnim_46
+  - first:
+      213: -3638190424972126242
+    second: FarmAnim_47
+  - first:
+      213: -7343819278786994982
+    second: FarmAnim_48
+  - first:
+      213: -1796265733883901579
+    second: FarmAnim_49
+  - first:
+      213: -8681875522304328749
+    second: FarmAnim_50
+  - first:
+      213: 909779962154591323
+    second: FarmAnim_51
+  - first:
+      213: 5451540026252444656
+    second: FarmAnim_52
+  - first:
+      213: 8993744607947135162
+    second: FarmAnim_53
+  - first:
+      213: 5314640628505708953
+    second: FarmAnim_54
+  - first:
+      213: 5936620559628548620
+    second: FarmAnim_55
+  - first:
+      213: 9085032822440661036
+    second: FarmAnim_56
+  - first:
+      213: -8534534102175843668
+    second: FarmAnim_57
+  - first:
+      213: -7730116463397728809
+    second: FarmAnim_58
+  - first:
+      213: 5831350074482997950
+    second: FarmAnim_59
+  - first:
+      213: -1201250966188034810
+    second: FarmAnim_60
+  - first:
+      213: 4455531549291465717
+    second: FarmAnim_61
+  - first:
+      213: 641281666938016275
+    second: FarmAnim_62
+  - first:
+      213: 1635807139296041605
+    second: FarmAnim_63
+  - first:
+      213: -3045056862146490028
+    second: FarmAnim_64
+  - first:
+      213: 7573898001080569101
+    second: FarmAnim_65
+  - first:
+      213: 3102549756197439849
+    second: FarmAnim_66
+  - first:
+      213: 2453590930528275205
+    second: FarmAnim_67
+  - first:
+      213: -1914946599531732969
+    second: FarmAnim_68
+  - first:
+      213: 1927099448043756170
+    second: FarmAnim_69
+  - first:
+      213: -7273751343206562385
+    second: FarmAnim_70
+  - first:
+      213: 4414233674285607828
+    second: FarmAnim_71
+  - first:
+      213: 5322407374311711301
+    second: FarmAnim_72
+  - first:
+      213: -3911831668629450244
+    second: FarmAnim_73
+  - first:
+      213: -8533017630375742960
+    second: FarmAnim_74
+  - first:
+      213: -828678948450243722
+    second: FarmAnim_75
+  - first:
+      213: -5830977049940490723
+    second: FarmAnim_76
+  - first:
+      213: 2257835265099255900
+    second: FarmAnim_77
+  - first:
+      213: -2294770860808044656
+    second: FarmAnim_78
+  - first:
+      213: 3602450033664245737
+    second: FarmAnim_79
+  - first:
+      213: 6924171520611381529
+    second: FarmAnim_80
+  - first:
+      213: 5422785138171368934
+    second: FarmAnim_81
+  - first:
+      213: 7972396227130631006
+    second: FarmAnim_82
+  - first:
+      213: -3032008539202954778
+    second: FarmAnim_83
+  - first:
+      213: -661587993212431638
+    second: FarmAnim_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FarmAnim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82cf58c838cc93c0800000000000000
+      internalID: -4351382993741299062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcb80bef23ededf0800000000000000
+      internalID: -149213417687171917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3c713bb24e05060800000000000000
+      internalID: 6940297902117340134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bcff55ea598be1f0800000000000000
+      internalID: -1014566267553579855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d796053d581833e40800000000000000
+      internalID: 5634989970546518397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aec9316592d918c60800000000000000
+      internalID: 7818703228955237610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d5997784b7b87a0800000000000000
+      internalID: -6373865296438403813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_7
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a3c61f5468954b0800000000000000
+      internalID: -5451178238994007397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_8
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e58b360728e32580800000000000000
+      internalID: -8852977188174330397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44fe22c680d02dbc0800000000000000
+      internalID: -3759928409075814588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_10
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc173a90aca438e0800000000000000
+      internalID: -1714555752339268355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarmAnim_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6bea20527061920800000000000000
+      internalID: 2960561660582868689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a4679eaec73478f41b763239bb9622ca
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FarmAnim_0: -4351382993741299062
+      FarmAnim_1: -149213417687171917
+      FarmAnim_10: -1714555752339268355
+      FarmAnim_11: 2960561660582868689
+      FarmAnim_2: 6940297902117340134
+      FarmAnim_3: -1014566267553579855
+      FarmAnim_4: 5634989970546518397
+      FarmAnim_5: 7818703228955237610
+      FarmAnim_6: -6373865296438403813
+      FarmAnim_7: -5451178238994007397
+      FarmAnim_8: -8852977188174330397
+      FarmAnim_9: -3759928409075814588
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

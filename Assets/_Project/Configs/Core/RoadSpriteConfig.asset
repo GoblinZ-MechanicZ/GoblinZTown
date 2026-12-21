@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89522565533ef746bee516fa0c54db3, type: 3}
+  m_Name: RoadSpriteConfig
+  m_EditorClassIdentifier: Game.Config::Game.Config.RoadSpriteConfig
+  segmentSprites:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 2a6b9389f2f7a3640b249b5759c19160, type: 3}
+  - {fileID: 21300000, guid: efd7f4e07a79f0145af7a2a268071240, type: 3}
+  - {fileID: 21300000, guid: 09d739337fa08ab45a5371965bd64b5b, type: 3}
+  - {fileID: 21300000, guid: 25f3446a294e5f843b5ec98c7e8957d0, type: 3}
+  - {fileID: 21300000, guid: a78f3af29e8910743ab091b8600bdc67, type: 3}
+  - {fileID: 21300000, guid: e7e49d6862b04d140b90450ad0081ec6, type: 3}
+  - {fileID: 21300000, guid: 379afcb17b9b03340811aeae77ea3d3c, type: 3}
+  - {fileID: 21300000, guid: 37931a86e807e464fbdceaa03c17fb16, type: 3}
+  - {fileID: 21300000, guid: 859841dbfbc719f4187ff987c3bb6dbf, type: 3}
+  - {fileID: 21300000, guid: 00f5d49b9696d244a98d3d24289d3af9, type: 3}
+  - {fileID: 21300000, guid: 409e3cf5d3e69e94a8e25aa796416633, type: 3}
+  - {fileID: 21300000, guid: 6d68c36dec1504d4484a15e1094d479f, type: 3}
+  - {fileID: 21300000, guid: 8d1ab1ac42dcccd46b5b25d2d08e03e2, type: 3}
+  - {fileID: 21300000, guid: 386092ac57661454b8aaf70881ea51f0, type: 3}
+  - {fileID: 21300000, guid: bf5fa0146be676b4d80611ef3f8e5e6e, type: 3}

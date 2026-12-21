@@ -1,0 +1,25 @@
+{
+    "name": "Game.Bootstrap",
+    "rootNamespace": "",
+    "references": [
+        "Game.Contracts",
+        "Game.Config",
+        "Game.MapGen",
+        "Game.Roads",
+        "Game.Entities",
+        "Game.Combat",
+        "Game.Economy",
+        "Game.AI",
+        "Game.MapView",
+        "Game.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,901 @@
+fileFormatVersion: 2
+guid: dab097194d6da1d49965020294fdbd4a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6193754775120683866
+    second: _Aliens_SW_0
+  - first:
+      213: -167148285806553
+    second: _Aliens_SW_1
+  - first:
+      213: 7701624259117778460
+    second: _Aliens_SW_2
+  - first:
+      213: 2242777537899760518
+    second: _Aliens_SW_3
+  - first:
+      213: 5242898255516699599
+    second: _Aliens_SW_4
+  - first:
+      213: -1988174100663195727
+    second: _Aliens_SW_5
+  - first:
+      213: 2135356902222905425
+    second: _Aliens_SW_6
+  - first:
+      213: 23312180428066716
+    second: _Aliens_SW_7
+  - first:
+      213: 2410294882248672976
+    second: _Aliens_SW_8
+  - first:
+      213: 542667831156339420
+    second: _Aliens_SW_9
+  - first:
+      213: 8461474517538181713
+    second: _Aliens_SW_10
+  - first:
+      213: 1313912973403544601
+    second: _Aliens_SW_11
+  - first:
+      213: 227116278370434021
+    second: _Aliens_SW_12
+  - first:
+      213: 1464339710801293841
+    second: _Aliens_SW_13
+  - first:
+      213: -6829984098883373411
+    second: _Aliens_SW_14
+  - first:
+      213: 8615110180036877379
+    second: _Aliens_SW_15
+  - first:
+      213: 6673443999019039799
+    second: _Aliens_SW_16
+  - first:
+      213: -6690528106308490675
+    second: _Aliens_SW_17
+  - first:
+      213: -6115231938512825012
+    second: _Aliens_SW_18
+  - first:
+      213: 5109748996107076436
+    second: _Aliens_SW_19
+  - first:
+      213: -2951870146860058639
+    second: _Aliens_SW_20
+  - first:
+      213: 6411686812171815743
+    second: _Aliens_SW_21
+  - first:
+      213: 3579726548442249754
+    second: _Aliens_SW_22
+  - first:
+      213: 2781129977941217897
+    second: _Aliens_SW_23
+  - first:
+      213: -8354824586666894734
+    second: _Aliens_SW_24
+  - first:
+      213: -7035409192085276553
+    second: _Aliens_SW_25
+  - first:
+      213: -8134332467163650265
+    second: _Aliens_SW_26
+  - first:
+      213: -7873997887083028009
+    second: _Aliens_SW_27
+  - first:
+      213: 8664180062290676362
+    second: _Aliens_SW_28
+  - first:
+      213: -4016839530633062190
+    second: _Aliens_SW_29
+  - first:
+      213: -2119624194762050977
+    second: _Aliens_SW_30
+  - first:
+      213: -7261613871901642559
+    second: _Aliens_SW_31
+  - first:
+      213: 5663847252691214663
+    second: _Aliens_SW_32
+  - first:
+      213: 4017997359342035687
+    second: _Aliens_SW_33
+  - first:
+      213: -4699563156956933184
+    second: _Aliens_SW_34
+  - first:
+      213: -5565687783206108684
+    second: _Aliens_SW_35
+  - first:
+      213: -2057819804022748295
+    second: _Aliens_SW_36
+  - first:
+      213: 6091634435625250146
+    second: _Aliens_SW_37
+  - first:
+      213: -4088898340297541587
+    second: _Aliens_SW_38
+  - first:
+      213: -4410528390589793404
+    second: _Aliens_SW_39
+  - first:
+      213: -2815965132114917312
+    second: _Aliens_SW_40
+  - first:
+      213: 9211366369186106233
+    second: _Aliens_SW_41
+  - first:
+      213: 8574301148637962213
+    second: _Aliens_SW_42
+  - first:
+      213: -6027231460198320320
+    second: _Aliens_SW_43
+  - first:
+      213: -7833504098365505676
+    second: _Aliens_SW_44
+  - first:
+      213: -283813740766919756
+    second: _Aliens_SW_45
+  - first:
+      213: 5096450721176990062
+    second: _Aliens_SW_46
+  - first:
+      213: -6686555800319632627
+    second: _Aliens_SW_47
+  - first:
+      213: 891791349907475637
+    second: _Aliens_SW_48
+  - first:
+      213: -4872423049336860223
+    second: _Aliens_SW_49
+  - first:
+      213: 2215599743116302318
+    second: _Aliens_SW_50
+  - first:
+      213: 2600405866107727480
+    second: _Aliens_SW_51
+  - first:
+      213: -9128665991307263110
+    second: _Aliens_SW_52
+  - first:
+      213: -475226395734304467
+    second: _Aliens_SW_53
+  - first:
+      213: 6771686614444302150
+    second: _Aliens_SW_54
+  - first:
+      213: 7046963654319825655
+    second: _Aliens_SW_55
+  - first:
+      213: 2139886113683752540
+    second: _Aliens_SW_56
+  - first:
+      213: 7450498680272911063
+    second: _Aliens_SW_57
+  - first:
+      213: -7889367330805897973
+    second: _Aliens_SW_58
+  - first:
+      213: 672828475164141174
+    second: _Aliens_SW_59
+  - first:
+      213: 1601339721483850583
+    second: _Aliens_SW_60
+  - first:
+      213: -5521069321407984754
+    second: _Aliens_SW_61
+  - first:
+      213: 392741310170758163
+    second: _Aliens_SW_62
+  - first:
+      213: 2353839357446787964
+    second: _Aliens_SW_63
+  - first:
+      213: 7903702381170513905
+    second: _Aliens_SW_64
+  - first:
+      213: -814391502819095388
+    second: _Aliens_SW_65
+  - first:
+      213: 2827028514507406636
+    second: _Aliens_SW_66
+  - first:
+      213: -5797493277871980157
+    second: _Aliens_SW_67
+  - first:
+      213: 5911081595927903270
+    second: _Aliens_SW_68
+  - first:
+      213: -4488342634038750702
+    second: _Aliens_SW_69
+  - first:
+      213: 6049249634707974022
+    second: _Aliens_SW_70
+  - first:
+      213: 6666314874856038516
+    second: _Aliens_SW_71
+  - first:
+      213: -2955770320787834961
+    second: _Aliens_SW_72
+  - first:
+      213: 8755546375510761266
+    second: _Aliens_SW_73
+  - first:
+      213: 3171018329553817717
+    second: _Aliens_SW_74
+  - first:
+      213: -8209258749514454555
+    second: _Aliens_SW_75
+  - first:
+      213: -4418358805469722929
+    second: _Aliens_SW_76
+  - first:
+      213: -663593059167988084
+    second: _Aliens_SW_77
+  - first:
+      213: -5382994128565838219
+    second: _Aliens_SW_78
+  - first:
+      213: 6699923633192601842
+    second: _Aliens_SW_79
+  - first:
+      213: 6619000081547500764
+    second: _Aliens_SW_80
+  - first:
+      213: 4473944003343012646
+    second: _Aliens_SW_81
+  - first:
+      213: -3610210315315261714
+    second: _Aliens_SW_82
+  - first:
+      213: -1880081191177187992
+    second: _Aliens_SW_83
+  - first:
+      213: -1509605689767841027
+    second: _Aliens_SW_84
+  - first:
+      213: -5089391906618713181
+    second: _Aliens_SW_85
+  - first:
+      213: 2215800859314219469
+    second: _Aliens_SW_86
+  - first:
+      213: 4000138252187133409
+    second: _Aliens_SW_87
+  - first:
+      213: -5486445282221788263
+    second: _Aliens_SW_88
+  - first:
+      213: -4697356784303045535
+    second: _Aliens_SW_89
+  - first:
+      213: -6571514765039684368
+    second: _Aliens_SW_90
+  - first:
+      213: -7141553798235847933
+    second: _Aliens_SW_91
+  - first:
+      213: -5177314560979270686
+    second: _Aliens_SW_92
+  - first:
+      213: -6999924331123172634
+    second: _Aliens_SW_93
+  - first:
+      213: -8422233163108174431
+    second: _Aliens_SW_94
+  - first:
+      213: 6800761227727094031
+    second: _Aliens_SW_95
+  - first:
+      213: -506784247008452743
+    second: _Aliens_SW_96
+  - first:
+      213: -8158216189037398422
+    second: _Aliens_SW_97
+  - first:
+      213: 2026144619112635332
+    second: _Aliens_SW_98
+  - first:
+      213: 1890521501708811303
+    second: _Aliens_SW_99
+  - first:
+      213: 49243653638092325
+    second: _Aliens_SW_100
+  - first:
+      213: -9127723928103573722
+    second: _Aliens_SW_101
+  - first:
+      213: -2128869672224450894
+    second: _Aliens_SW_102
+  - first:
+      213: -8420892084000762183
+    second: _Aliens_SW_103
+  - first:
+      213: 339859821772150373
+    second: _Aliens_SW_104
+  - first:
+      213: 1552171883127973723
+    second: _Aliens_SW_105
+  - first:
+      213: -4655944241661147462
+    second: _Aliens_SW_106
+  - first:
+      213: 5158670073590066775
+    second: _Aliens_SW_107
+  - first:
+      213: -8099787213871502034
+    second: _Aliens_SW_108
+  - first:
+      213: 2643056686145637472
+    second: _Aliens_SW_109
+  - first:
+      213: -5765919439922872118
+    second: _Aliens_SW_110
+  - first:
+      213: 2578968990261595205
+    second: _Aliens_SW_111
+  - first:
+      213: -7596554528635012403
+    second: _Aliens_SW_112
+  - first:
+      213: -9097862712037043343
+    second: _Aliens_SW_113
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _Aliens_SW_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac5d0319dc5b0aa0800000000000000
+      internalID: -6193754775120683866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728bcc1caf76ffff0800000000000000
+      internalID: -167148285806553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_2
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c160f3e657aa1ea60800000000000000
+      internalID: 7701624259117778460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b8db8b942ff1f10800000000000000
+      internalID: 2242777537899760518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_4
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb86917f2482c840800000000000000
+      internalID: 5242898255516699599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7a65270369864e0800000000000000
+      internalID: -1988174100663195727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 150cca9f9cf42ad10800000000000000
+      internalID: 2135356902222905425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_7
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fca59fd42d25000800000000000000
+      internalID: 23312180428066716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_8
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6cf54dc66137120800000000000000
+      internalID: 2410294882248672976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2fa1b6481f78700800000000000000
+      internalID: 542667831156339420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_10
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15212ed2e323d6570800000000000000
+      internalID: 8461474517538181713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91cde7d43e4fb3210800000000000000
+      internalID: 1313912973403544601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb7af64d01e62300800000000000000
+      internalID: 227116278370434021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_13
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1123fc46531625410800000000000000
+      internalID: 1464339710801293841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_14
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d967d7c16a50731a0800000000000000
+      internalID: -6829984098883373411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34c13fd50150f8770800000000000000
+      internalID: 8615110180036877379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_16
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73cfdfda5f5dc9c50800000000000000
+      internalID: 6673443999019039799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_SW_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a27bf92287623a0800000000000000
+      internalID: -6690528106308490675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 62f2fb993e65cb04b87d60f32a477732
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":6.0},"gridSpriteSize":{"x":450.0,"y":250.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _Aliens_SW_0: -6193754775120683866
+      _Aliens_SW_1: -167148285806553
+      _Aliens_SW_10: 8461474517538181713
+      _Aliens_SW_11: 1313912973403544601
+      _Aliens_SW_12: 227116278370434021
+      _Aliens_SW_13: 1464339710801293841
+      _Aliens_SW_14: -6829984098883373411
+      _Aliens_SW_15: 8615110180036877379
+      _Aliens_SW_16: 6673443999019039799
+      _Aliens_SW_17: -6690528106308490675
+      _Aliens_SW_2: 7701624259117778460
+      _Aliens_SW_3: 2242777537899760518
+      _Aliens_SW_4: 5242898255516699599
+      _Aliens_SW_5: -1988174100663195727
+      _Aliens_SW_6: 2135356902222905425
+      _Aliens_SW_7: 23312180428066716
+      _Aliens_SW_8: 2410294882248672976
+      _Aliens_SW_9: 542667831156339420
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

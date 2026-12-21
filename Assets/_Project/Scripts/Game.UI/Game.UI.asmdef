@@ -1,0 +1,19 @@
+{
+    "name": "Game.UI",
+    "rootNamespace": "",
+    "references": [
+        "Game.Contracts",
+        "Game.Config",
+        "Game.Entities",
+        "Game.Economy"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,104 @@
+=== Аудит конфигов GorodTD ===
+Время: 2026-12-21 10:25:52
+Платформа: Android
+
+--- Сцены в Build Settings ---
+[x] 0: Assets/_Project/Scenes/MainMenu.unity
+[ ] 1: Assets/Scenes/SampleScene.unity
+[x] 2: Assets/_Project/Scenes/Game.unity
+
+--- ConfigRoot ---
+(1) Assets/_Project/Configs/Core/ConfigRoot.asset  guid=9857048142ec5e74c80b926a8223f34b
+  mapGenConfig → Assets/_Project/Configs/Core/MapGenConfig.asset (MapGenConfig)
+      тип объекта: MapGenConfig
+  roadConfig → Assets/_Project/Configs/Core/RoadConfig.asset (RoadConfig)
+      тип объекта: RoadConfig
+  viewConfig → Assets/_Project/Configs/Core/ViewConfig.asset (ViewConfig)
+      тип объекта: ViewConfig
+  ruleConfig → Assets/_Project/Configs/Core/RuleConfig.asset (RuleConfig)
+      тип объекта: RuleConfig
+  economyConfig → Assets/_Project/Configs/Core/EconomyConfig.asset (EconomyConfig)
+      тип объекта: EconomyConfig
+
+--- BuildingCatalog ---
+(1) Assets/_Project/Configs/Core/BuildingCatalog.asset
+  зданий: 10
+  buildings[0] 0_TownHall → Assets/_Project/Configs/Builds/0_TownHall.asset
+  buildings[1] 1_Hut → Assets/_Project/Configs/Builds/1_Hut.asset
+  buildings[2] 2_Sawwood → Assets/_Project/Configs/Builds/2_Sawwood.asset
+  buildings[3] 3_Mine → Assets/_Project/Configs/Builds/3_Mine.asset
+  buildings[4] 4_Farm → Assets/_Project/Configs/Builds/4_Farm.asset
+  buildings[5] 5_Storage → Assets/_Project/Configs/Builds/5_Storage.asset
+  buildings[6] 6_Storage → Assets/_Project/Configs/Builds/6_Storage.asset
+  buildings[7] 7_Barrack → Assets/_Project/Configs/Builds/7_Barrack.asset
+  buildings[8] 8_Tower → Assets/_Project/Configs/Builds/8_Tower.asset
+  buildings[9] 9_Wall → Assets/_Project/Configs/Builds/9_Wall.asset
+
+--- Скрипты у .asset в Assets/_Project/Configs ---
+ассетов найдено: 34
+  Assets/_Project/Configs/Biomes/0_Water.asset → BiomeConfig
+  Assets/_Project/Configs/Biomes/1_Sand.asset → BiomeConfig
+  Assets/_Project/Configs/Biomes/2_Grass.asset → BiomeConfig
+  Assets/_Project/Configs/Biomes/3_Forest.asset → BiomeConfig
+  Assets/_Project/Configs/Biomes/4_Mountain.asset → BiomeConfig
+  Assets/_Project/Configs/Biomes/5_Ruin.asset → BiomeConfig
+  Assets/_Project/Configs/Builds/0_TownHall.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/1_Hut.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/2_Sawwood.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/3_Mine.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/4_Farm.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/5_Storage.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/6_Storage.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/7_Barrack.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/8_Tower.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/9_Wall.asset → BuildingConfig
+  Assets/_Project/Configs/Core/BuildingAnimations.asset → BuildingAnimationLibrary
+  Assets/_Project/Configs/Core/BuildingCatalog.asset → BuildingCatalog
+  Assets/_Project/Configs/Core/ConfigRoot.asset → ConfigRoot
+  Assets/_Project/Configs/Core/EconomyConfig.asset → EconomyConfig
+  Assets/_Project/Configs/Core/HudConfig.asset → HudConfig
+  Assets/_Project/Configs/Core/MainMenuConfig.asset → MainMenuConfig
+  Assets/_Project/Configs/Core/MapGenConfig.asset → MapGenConfig
+  Assets/_Project/Configs/Core/ResourceCatalog.asset → ResourceConfig
+  Assets/_Project/Configs/Core/RoadConfig.asset → RoadConfig
+  Assets/_Project/Configs/Core/RoadSpriteConfig.asset → RoadSpriteConfig
+  Assets/_Project/Configs/Core/RuleConfig.asset → RuleConfig
+  Assets/_Project/Configs/Core/UnitAnimations.asset → UnitAnimationLibrary
+  Assets/_Project/Configs/Core/ViewConfig.asset → ViewConfig
+  Assets/_Project/Configs/Gates/GateAnimations.asset → GateAnimationLibrary
+  Assets/_Project/Configs/units/0_Goblin.asset → ProfessionConfig
+  Assets/_Project/Configs/units/1_Warrior.asset → ProfessionConfig
+  Assets/_Project/Configs/units/2_Watchman.asset → ProfessionConfig
+  Assets/_Project/Configs/units/3_Enemy.asset → ProfessionConfig
+  все ассеты с рабочим скриптом
+
+--- GameBootstrap в загруженных сценах ---
+Объект: Game / Game
+  config → Assets/_Project/Configs/Core/ConfigRoot.asset (ConfigRoot)
+  catalog → Assets/_Project/Configs/Core/BuildingCatalog.asset (BuildingCatalog)
+
+--- Зависимости сцен сборки ---
+Сцена Assets/_Project/Scenes/MainMenu.unity: зависимостей 17
+  сцена без GameBootstrap — ассеты конфигов ей не нужны
+Сцена Assets/_Project/Scenes/Game.unity: зависимостей 137
+  [ok] Assets/_Project/Configs/Core/ConfigRoot.asset
+  [ok] Assets/_Project/Configs/Core/MapGenConfig.asset
+  [ok] Assets/_Project/Configs/Core/RoadConfig.asset
+  [ok] Assets/_Project/Configs/Core/ViewConfig.asset
+  [ok] Assets/_Project/Configs/Core/RuleConfig.asset
+  [ok] Assets/_Project/Configs/Core/EconomyConfig.asset
+  [ok] Assets/_Project/Configs/Core/BuildingCatalog.asset
+
+--- ProjectSettings (сборка) ---
+  stripEngineCode: 0
+  scriptingBackend:
+      Android: 1
+  managedStrippingLevel:
+      Android: 4
+  apiCompatibilityLevel: 6
+  link.xml: C:/Storage/unity project/GorodTD_v2/Assets\link.xml
+
+--- Свежесть файла сборки ---
+[!] Файл сборки не найден: C:/Storage/unity project/GorodTD_v2/_Publish/GoblinTown_v1_0_1_24_2.apk
+
+Итог: ошибок 0, предупреждений 1

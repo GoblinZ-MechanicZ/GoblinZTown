@@ -1,0 +1,1407 @@
+using System.Collections.Generic;
+using System.Text;
+using Game.Config;
+using Game.Contracts;
+using Game.Economy;
+using Game.Entities;
+using UnityEngine;
+
+namespace Game.UI
+{
+    /// <summary>
+    /// HUD на IMGUI под мобильный ландшафт (GDD §17).
+    /// Раскладка: верхняя линейка (прогресс победы + таймер партии + иконки ресурсов),
+    /// справа колонка квадратных иконок постройки со скроллом, слева снизу одно
+    /// всплывающее окно — оно же карточка постройки, тайла, здания и юнита.
+    /// </summary>
+    public sealed class GameHud : MonoBehaviour, IResourceChanged, IGameOver, IWaveStarted
+    {
+        private enum PopupAction { None, StartBuilding, StopBuilding, RepairBuilding, Patrol, CancelPlacement }
+
+        private EntityRegistry _reg;
+        private EconomySystem _economy;
+        private EconomyConfig _ecoConfig;
+        private RuleConfig _rules;
+        private BuildingSystem _buildings;
+        private HudConfig _hud;
+        private IMobilization _mobilization;
+
+        /// <summary>Номер системного сообщения мобилизации: показываем один раз.</summary>
+        private int _mobMessageSerial = -1;
+
+        /// <summary>Каталог без ратуши: она одна и ставится автоматически.</summary>
+        private readonly List<BuildingConfig> _menu = new List<BuildingConfig>();
+
+        private readonly StringBuilder _sb = new StringBuilder(512);
+        private Vector2 _scroll;
+        private bool _listDragActive;
+        private bool _listDragged;
+        private float _listDragStartY;
+
+        private string _lastMessage = "";
+        private float _messageTimer;
+        private bool _gameOver;
+        private string _gameOverText;
+
+        private RuntimeBuilding _selected;
+        private RuntimeUnit _selectedUnit;
+        private GridPos _selectedCell;
+        private bool _hasCell;
+
+        private bool _patrolMode;
+        private int _placementId = -1;
+
+        /// <summary>Кадр и точка последнего нажатия: по ним рисуется состояние «нажата».</summary>
+        private int _pressFrame = -1;
+        private Vector2 _pressPos;
+
+        private string _popupTitle;
+        private string _popupBody;
+        private PopupAction _popupAction;
+
+        /// <summary>Снос требует второго нажатия: первый тап только предупреждает.</summary>
+        private int _demolishConfirmId = -1;
+        private float _demolishConfirmUntil;
+        private Rect _popupRect;
+
+        private GUIStyle _label;
+        private GUIStyle _title;
+        private GUIStyle _center;
+        private GUIStyle _status;
+
+        // Таймер партии: считается от старта сцены до GameOver.
+        private float _runSeconds;
+
+        // Предупреждения о нехватке: считаются раз в кадр в Update.
+        private bool _foodLow;
+        private bool _goldLow;
+
+        // Баннер начала волны.
+        private string _bannerText;
+        private float _bannerTimer;
+
+        public int PlacementBuildingId => _placementId;
+        public RuntimeUnit SelectedUnit => _selectedUnit;
+        public bool PatrolMode => _patrolMode;
+
+        /// <summary>Время текущей партии, секунд. Нужно и таймеру, и заглушке рекордов.</summary>
+        public float ElapsedSeconds => _runSeconds;
+
+        // ------------------------------------------------------------ геометрия
+
+        private HudConfig Cfg => _hud;
+        private float MX => Cfg != null ? Cfg.marginX : 8f;
+        private float MY => Cfg != null ? Cfg.marginY : 8f;
+        private float TopH => Cfg != null ? Cfg.topBarHeight : 54f;
+        private int FontSize => Cfg != null ? Cfg.fontSize : 14;
+        private float MenuPadX => Cfg != null ? Cfg.menuPaddingX : 6f;
+        private float MenuPadY => Cfg != null ? Cfg.menuPaddingY : 6f;
+        private float InfoPad => Cfg != null ? Cfg.infoPadding : 10f;
+        private float InfoButtonPad => Cfg != null ? Cfg.infoButtonPadding : 8f;
+        private TextAnchor InfoAnchor => Cfg != null ? Cfg.infoTextAnchor : TextAnchor.UpperLeft;
+        private bool InfoFit => Cfg != null && Cfg.infoFitToPanel;
+        private int InfoMinFont => Cfg != null ? Cfg.infoMinFontSize : 9;
+        private float TitleH => Cfg != null ? Cfg.infoTitleHeight : 26f;
+        private float MyTop => MY + TopH + MY;
+        private float StatusWidthFraction => Cfg != null ? Cfg.statusWidthFraction : 0.3f;
+        private float StatusHeight => Cfg != null ? Cfg.statusHeight : 30f;
+        private float StatusPad => Cfg != null ? Cfg.statusPadding : 6f;
+        private float StatusOffsetY => Cfg != null ? Cfg.statusOffsetY : 0f;
+        private float Icon => Mathf.Clamp(VW * (Cfg != null ? Cfg.menuItemFraction : 0.125f), 40f, 260f);
+        private float ResGap => Mathf.Max(2f, Mathf.Min(MX, MY) * 0.3f);
+        private float ResSide => Mathf.Max(12f, TopH - 2f * ResGap);
+        private float ResCellW => 2f * ResSide + 3f * ResGap;
+
+        /// <summary>Ширина плашки таймера партии — между шкалой прогресса и ресурсами.</summary>
+        private float TimerWidth => Mathf.Clamp(VW * 0.12f, 84f, 150f);
+
+        private float UiScale
+        {
+            get
+            {
+                if (Application.isMobilePlatform) return Mathf.Clamp(Screen.dpi / 160f, 1.15f, 2.2f);
+                if (Screen.width < 900) return 1.1f;
+                return 1f;
+            }
+        }
+
+        private float VW => Screen.width / UiScale;
+        private float VH => Screen.height / UiScale;
+
+        private const int ResourceCellCount = 7; // четыре ресурса + население: всего, свободные, войска
+
+        private Rect TopBarRect => new Rect(MX, MY, VW - 2f * MX, TopH);
+
+        private Rect ResourcesRect =>
+            new Rect(VW - MX - ResCellW * ResourceCellCount, MY, ResCellW * ResourceCellCount, TopH);
+
+        private Rect MenuPanelRect =>
+            new Rect(VW - MX - Icon - 2f * MenuPadX, MY + TopH + MY,
+                Icon + 2f * MenuPadX, Mathf.Max(0f, VH - TopH - 3f * MY));
+
+        private Rect MenuRect
+        {
+            get
+            {
+                var panel = MenuPanelRect;
+                return new Rect(panel.x + MenuPadX, panel.y + MenuPadY,
+                    Mathf.Max(0f, panel.width - 2f * MenuPadX),
+                    Mathf.Max(0f, panel.height - 2f * MenuPadY));
+            }
+        }
+
+        private float PopupWidth => Mathf.Min(VW * (Cfg != null ? Cfg.popupWidthFraction : 0.42f), VW - 2f * MX);
+
+        // ------------------------------------------------------------ публичное API
+
+        public void Initialize(EntityRegistry reg, EconomySystem eco, EconomyConfig ecoCfg,
+            RuleConfig rules, BuildingSystem buildings,
+            List<BuildingConfig> catalog, HudConfig hudCfg = null,
+            IMobilization mobilization = null)
+        {
+            _reg = reg;
+            _economy = eco;
+            _ecoConfig = ecoCfg;
+            _rules = rules;
+            _buildings = buildings;
+            _hud = hudCfg;
+            _mobilization = mobilization;
+            _runSeconds = 0f;
+
+            _menu.Clear();
+
+            if (catalog != null)
+            {
+                // 1. Явный порядок из HudConfig.buildMenuOrder: только существующие id,
+                //    без ратуши и без дублей. Пустой список — порядок каталога.
+                if (hudCfg != null && hudCfg.buildMenuOrder != null)
+                {
+                    for (int i = 0; i < hudCfg.buildMenuOrder.Length; i++)
+                    {
+                        var c = FindInCatalog(catalog, hudCfg.buildMenuOrder[i]);
+                        if (c == null || c.isTownHall) continue;
+                        if (_menu.Contains(c)) continue;
+                        _menu.Add(c);
+                    }
+                }
+
+                // 2. Остальные — в порядке каталога: новое здание видно, даже если его
+                //    забыли вписать в buildMenuOrder.
+                for (int i = 0; i < catalog.Count; i++)
+                {
+                    var c = catalog[i];
+                    if (c == null) continue;
+                    if (c.isTownHall) continue;
+                    if (_menu.Contains(c)) continue;
+                    _menu.Add(c);
+                }
+            }
+
+            Pointer.SetUiGuard(IsPointerOverUI);
+        }
+
+        public void Select(RuntimeBuilding b)
+        {
+            _selected = b;
+            if (b != null) { _selectedCell = b.cell; _hasCell = true; }
+        }
+
+        public void SelectUnit(RuntimeUnit u)
+        {
+            _selectedUnit = u;
+            if (u != null) { _selectedCell = u.cell; _hasCell = true; }
+        }
+
+        public void SelectTile(GridPos cell)
+        {
+            _selectedCell = cell;
+            _hasCell = true;
+        }
+
+        public void SetPatrolMode(bool on)
+        {
+            _patrolMode = on;
+            Message(on ? "Укажите клетку области патруля" : "Патруль отменён");
+        }
+
+        public void SetPlacement(int configId)
+        {
+            _placementId = configId;
+
+            if (configId < 0) return;
+
+            Message("Тапните клетку, чтобы поставить здание");
+
+            // Предупреждаем до траты ресурсов: добывающему зданию нужен не просто
+            // ресурс в радиусе, а клетка, к которой есть подход.
+            var cfg = FindConfig(configId);
+            if (cfg != null && cfg.productionMode == ProductionMode.Gather)
+            {
+                int range = cfg.hasMaxResourceRange ? Mathf.Max(1, cfg.maxResourceRange) : 8;
+                Message($"{cfg.displayName}: нужен ресурс в радиусе {range} " +
+                        "и свободный подход к клетке");
+            }
+        }
+
+        public void Message(string text)
+        {
+            _lastMessage = text;
+            _messageTimer = 4f;
+        }
+
+        public void OnResourceChanged(ResourceId r, int total) { }
+
+        public void OnGameOver(GameOverInfo info)
+        {
+            _gameOver = true;
+            _gameOverText = info.win
+                ? $"ПОБЕДА: в казне накоплено {_rules.winGoldTarget} золота\nВремя партии: {Clock(_runSeconds)}"
+                : $"ПОРАЖЕНИЕ: ратуша разрушена\nВремя партии: {Clock(_runSeconds)}";
+        }
+
+        /// <summary>Оповещение о начале волны (баг из теста в редакторе).</summary>
+        public void OnWaveStarted(int waveIndex)
+        {
+            _bannerText = $"ВОЛНА {waveIndex + 1}";
+            _bannerTimer = 3f;
+        }
+
+        private void Update()
+        {
+            if (_messageTimer > 0f) _messageTimer -= Time.deltaTime;
+            if (_bannerTimer > 0f) _bannerTimer -= Time.deltaTime;
+
+            if (!_gameOver) _runSeconds += Time.deltaTime;
+
+            UpdateShortage();
+            UpdateMobilization();
+        }
+
+        /// <summary>
+        /// Предупреждение до наступления голода и дезертирства: сравниваем запас
+        /// с ближайшим списанием, а не с нулём (GDD §17).
+        /// </summary>
+        private void UpdateShortage()
+        {
+            _foodLow = false;
+            _goldLow = false;
+
+            if (_reg == null || _economy == null) return;
+
+            int needFood = 0;
+            int needGold = 0;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy || u.cfg == null) continue;
+
+                needFood += u.cfg.upkeepFood;
+
+                // В казну уходит только часть зарплаты: остальное оседает в кармане
+                // и при списании из казны не снимается.
+                if (u.IsCombat)
+                {
+                    float share = 1f - Mathf.Clamp01(u.cfg.goldPocketFraction);
+                    needGold += Mathf.RoundToInt(u.cfg.upkeepGold * share);
+                }
+            }
+
+            _foodLow = needFood > 0 && _economy.Pool.Available(ResourceId.Food) < needFood;
+            _goldLow = needGold > 0 && _economy.Pool.Available(ResourceId.Gold) < needGold;
+        }
+
+        public bool IsPointerOverUI(Vector2 screenPosition)
+        {
+            if (_reg == null) return false;
+
+            float s = UiScale;
+            var p = new Vector2(screenPosition.x / s, (Screen.height - screenPosition.y) / s);
+
+            if (TopBarRect.Contains(p)) return true;
+            if (_mobilization != null && MobilizeRect.Contains(p)) return true;
+            if (MenuPanelRect.Contains(p)) return true;
+
+            return _popupRect.width > 0f && _popupRect.Contains(p);
+        }
+
+        // ------------------------------------------------------------ отрисовка
+
+        private void EnsureStyles()
+        {
+            int fs = Mathf.Max(8, FontSize);
+
+            if (_label == null)
+            {
+                _label = new GUIStyle(GUI.skin.label) { wordWrap = true };
+                _title = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, wordWrap = false };
+                _center = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false };
+                _status = new GUIStyle(GUI.skin.label) { wordWrap = false };
+            }
+
+            _label.fontSize = fs;
+            _title.fontSize = fs + 2;
+            _center.fontSize = fs;
+            _status.fontSize = fs;
+
+            var font = Cfg != null ? Cfg.font : null;
+            if (font != null)
+            {
+                _label.font = font;
+                _title.font = font;
+                _center.font = font;
+                _status.font = font;
+            }
+
+            _label.alignment = InfoAnchor;
+            _title.alignment = Cfg != null ? Cfg.infoTitleAnchor : TextAnchor.MiddleCenter;
+            _status.alignment = Cfg != null ? Cfg.statusTextAnchor : TextAnchor.MiddleCenter;
+
+            var c = Cfg != null ? Cfg.textColor : Color.white;
+            _label.normal.textColor = c;
+            _title.normal.textColor = c;
+            _center.normal.textColor = c;
+            _status.normal.textColor = c;
+        }
+
+        private void OnGUI()
+        {
+            if (_reg == null || _economy == null || _rules == null) return;
+
+            float s = UiScale;
+            var savedMatrix = GUI.matrix;
+            GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(s, s, 1f));
+
+            EnsureStyles();
+            RefreshPopup();
+
+            DrawTopBar();
+            DrawMobilizeButton();
+            DrawBuildMenu();
+
+            if (_popupTitle != null) DrawPopup();
+            else _popupRect = new Rect(0f, 0f, 0f, 0f);
+
+            DrawMessage();
+            DrawWaveBanner();
+            DrawAlarmBanner();
+
+            if (_gameOver) DrawGameOver();
+
+            GUI.matrix = savedMatrix;
+        }
+
+        private void DrawTopBar()
+        {
+            DrawPanel(TopBarRect, TopBarSprite, TopBarColor);
+
+            var res = ResourcesRect;
+            float padLeft = Cfg != null ? Cfg.progressPaddingLeft : 4f;
+            float padTop = Cfg != null ? Cfg.progressPaddingTop : 4f;
+            float padBottom = Cfg != null ? Cfg.progressPaddingBottom : 4f;
+
+            var bar = TopBarRect;
+            float barX = bar.x + padLeft;
+            float barY = bar.y + padTop;
+            float barH = Mathf.Max(6f, bar.height - padTop - padBottom);
+
+            // Таймер партии стоит между шкалой прогресса и линейкой ресурсов.
+            float timerW = TimerWidth;
+            float timerX = res.x - MX - timerW;
+            var timerRect = new Rect(timerX, barY, timerW, barH);
+
+            float barW = Mathf.Max(0f, timerX - MX - barX);
+            var barRect = new Rect(barX, barY, barW, barH);
+
+            if (barRect.width > 20f) DrawProgress(barRect);
+            if (timerRect.width > 10f) DrawTimer(timerRect);
+
+            DrawResources(res);
+        }
+
+        private void DrawTimer(Rect r)
+        {
+            DrawPanel(r, Cfg != null ? Cfg.iconBackground : null,
+                Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
+
+            GUI.Label(r, Clock(_runSeconds), _center);
+        }
+
+        private static string Clock(float seconds)
+        {
+            int total = Mathf.Max(0, Mathf.FloorToInt(seconds));
+            return $"{total / 60:00}:{total % 60:00}";
+        }
+
+        private void DrawProgress(Rect r)
+        {
+            int gold = _economy.Pool.Available(ResourceId.Gold);
+            int target = Mathf.Max(1, _rules.winGoldTarget);
+            float k = Mathf.Clamp01((float)gold / target);
+
+            var back = Cfg != null ? Cfg.barBackgroundColor : new Color(0.15f, 0.16f, 0.2f, 0.9f);
+            DrawPanel(r, Cfg != null ? Cfg.barBackground : null, back);
+
+            var fill = new Rect(r.x, r.y, r.width * k, r.height);
+            var fillColor = Cfg != null ? Cfg.barColor : new Color(0.95f, 0.78f, 0.25f, 1f);
+            DrawSprite(fill, Cfg != null ? Cfg.barFill : null, Color.white, fillColor);
+
+            string caption = _ecoConfig != null
+                ? $"{gold} / {target}   •   налог через {_economy.TimeToUpkeep:0} с"
+                : $"{gold} / {target}";
+
+            GUI.Label(r, caption, _center);
+        }
+
+        private void DrawResources(Rect row)
+        {
+            float cellW = ResCellW;
+            int i = 0;
+
+            foreach (ResourceId r in System.Enum.GetValues(typeof(ResourceId)))
+            {
+                var cell = new Rect(row.x + i * cellW, row.y, cellW, row.height);
+                DrawResourceCell(cell, ResourceIcon(r), _economy.Pool.Available(r), AlarmFor(r));
+                i++;
+            }
+
+            var pop = new Rect(row.x + i * cellW, row.y, cellW, row.height);
+            DrawResourceCell(pop, Cfg != null ? Cfg.populationIcon : null, Population(), HungryCount() > 0);
+            i++;
+
+            var free = new Rect(row.x + i * cellW, row.y, cellW, row.height);
+            DrawResourceCell(free, Cfg != null ? Cfg.freeResidentIcon : null, FreeResidents(), false);
+            i++;
+
+            var combat = new Rect(row.x + i * cellW, row.y, cellW, row.height);
+            DrawResourceCell(combat, Cfg != null ? Cfg.warriorIcon : null, CombatUnits(), false);
+        }
+
+        /// <summary>Мигает ли иконка этого ресурса: предупреждение до наступления нехватки.</summary>
+        private bool AlarmFor(ResourceId r)
+        {
+            if (r == ResourceId.Food) return _foodLow;
+            if (r == ResourceId.Gold) return _goldLow;
+            return false;
+        }
+
+        private int Population()
+        {
+            int total = 0;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy) continue;
+                total++;
+            }
+
+            return total;
+        }
+
+        /// <summary>Сколько своих юнитов сейчас голодает (hunger &gt; 0) — мигание ячейки населения.</summary>
+        private int HungryCount()
+        {
+            int count = 0;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy) continue;
+                if (u.hunger > 0) count++;
+            }
+
+            return count;
+        }
+
+        /// <summary>Свободные жители: не бойцы, не мобилизованы, ни на какой работе.</summary>
+        private int FreeResidents()
+        {
+            int count = 0;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy || u.cfg == null) continue;
+                if (u.IsCombat || u.mobilized) continue;
+                if (u.state != UnitState.Free) continue;
+                count++;
+            }
+
+            return count;
+        }
+
+        /// <summary>Войска: воины и дозорные — все не-вражеские юниты с признаком isCombat.</summary>
+        private int CombatUnits()
+        {
+            int count = 0;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy || u.cfg == null) continue;
+                if (!u.IsCombat) continue;
+                count++;
+            }
+
+            return count;
+        }
+
+        private void DrawResourceCell(Rect cell, Sprite icon, int value, bool alarm)
+        {
+            float side = Mathf.Min(ResSide, cell.height - 2f * ResGap);
+            float top = cell.y + (cell.height - side) * 0.5f;
+
+            var iconRect = new Rect(cell.x + ResGap, top, side, side);
+
+            Color tint = Color.white;
+            if (alarm)
+            {
+                // Мигание: красный раз в секунду, без резких скачков.
+                float k = Mathf.PingPong(Time.unscaledTime * 2f, 1f);
+                tint = Color.Lerp(Color.white, new Color(1f, 0.25f, 0.2f, 1f), k);
+            }
+
+            DrawSprite(iconRect, icon, tint, new Color(0.55f, 0.62f, 0.7f, 0.9f));
+
+            var valueRect = new Rect(iconRect.xMax + ResGap, top, side, side);
+            DrawPanel(valueRect,
+                Cfg != null ? Cfg.iconBackground : null,
+                Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
+
+            string text = value.ToString();
+            int baseFont = _center.fontSize;
+            int fs = baseFont;
+
+            while (fs > 7 && _center.CalcSize(new GUIContent(text)).x > valueRect.width - 4f)
+            {
+                fs--;
+                _center.fontSize = fs;
+            }
+
+            GUI.Label(valueRect, text, _center);
+            _center.fontSize = baseFont;
+        }
+
+        private void DrawWaveBanner()
+        {
+            if (_bannerTimer <= 0f || string.IsNullOrEmpty(_bannerText)) return;
+
+            float w = Mathf.Min(VW * 0.4f, 420f);
+            float y = MyTop + StatusHeight + MY;
+
+            // Баннер тревоги стоит выше: предупреждения не должны перекрываться.
+            if (_mobilization != null && _mobilization.AlarmActive) y += StatusHeight * 1.6f + MY;
+
+            var rect = new Rect((VW - w) * 0.5f, y, w, StatusHeight * 1.6f);
+
+            int baseFont = _title.fontSize;
+            _title.fontSize = baseFont + 8;
+
+            DrawPanel(rect, null, new Color(0.55f, 0.15f, 0.12f, 0.92f));
+            GUI.Label(rect, _bannerText, _title);
+
+            _title.fontSize = baseFont;
+        }
+
+        // ------------------------------------------------------------ тревога и мобилизация
+
+        /// <summary>Кнопка приказа: слева под верхней линейкой, вне окна и меню.</summary>
+        private Rect MobilizeRect
+        {
+            get
+            {
+                float fraction = Cfg != null ? Cfg.mobilizeWidthFraction : 0.17f;
+                float height = Cfg != null ? Cfg.mobilizeHeight : Mathf.Max(30f, StatusHeight);
+
+                return new Rect(MX, MyTop + StatusOffsetY,
+                    Mathf.Clamp(VW * fraction, 112f, 240f), Mathf.Max(24f, height));
+            }
+        }
+
+        private void UpdateMobilization()
+        {
+            if (_mobilization == null) return;
+            if (_mobilization.MessageSerial == _mobMessageSerial) return;
+
+            _mobMessageSerial = _mobilization.MessageSerial;
+
+            // Автоотбой и гибель ополчения приходят из системы, а не от нажатия.
+            if (!string.IsNullOrEmpty(_mobilization.LastMessage))
+                Message(_mobilization.LastMessage);
+        }
+
+        private void DrawMobilizeButton()
+        {
+            if (_mobilization == null) return;
+
+            var r = MobilizeRect;
+
+            Color fallback;
+            if (_mobilization.Active)
+                fallback = Cfg != null ? Cfg.mobilizeActiveColor : new Color(0.55f, 0.12f, 0.10f, 0.95f);
+            else if (_mobilization.Ready)
+                fallback = Cfg != null ? Cfg.mobilizeReadyColor : new Color(0.55f, 0.42f, 0.12f, 0.95f);
+            else
+                fallback = Cfg != null ? Cfg.mobilizeCooldownColor : new Color(0.18f, 0.20f, 0.24f, 0.95f);
+
+            DrawButtonSurface(r, Cfg != null ? Cfg.mobilizeButtonSprite : null,
+                Cfg != null ? Cfg.mobilizeButtonPressedSprite : null, fallback);
+
+            int baseFont = _center.fontSize;
+            if (_mobilization.Active) _center.fontSize = baseFont + 2;
+
+            GUI.Label(r, MobilizeLabel(), _center);
+            _center.fontSize = baseFont;
+
+            if (GUI.Button(r, GUIContent.none, GUIStyle.none)) ToggleMobilization();
+        }
+
+        private string MobilizeLabel()
+        {
+            if (_mobilization.Active) return "ОТБОЙ · " + _mobilization.MobilizedCount;
+
+            float cd = _mobilization.CooldownLeft;
+            if (cd > 0f) return "МОБИЛИЗАЦИЯ " + Mathf.CeilToInt(cd) + "с";
+
+            return "МОБИЛИЗАЦИЯ";
+        }
+
+        private void ToggleMobilization()
+        {
+            if (_mobilization.RequestToggle(out string msg) && !string.IsNullOrEmpty(msg))
+                Message(msg);
+        }
+
+        private void DrawAlarmBanner()
+        {
+            if (_mobilization == null || !_mobilization.AlarmActive) return;
+
+            float w = Mathf.Min(VW * 0.5f, 460f);
+            var rect = new Rect((VW - w) * 0.5f, MyTop + StatusHeight + MY, w, StatusHeight * 1.6f);
+
+            // Пульсация: тревога бросается в глаза, но не мешает читать цифры.
+            float alpha = 0.55f + 0.35f * Mathf.PingPong(Time.time * 1.6f, 1f);
+            DrawPanel(rect, null, new Color(0.62f, 0.10f, 0.08f, alpha));
+
+            string text = _mobilization.AlarmEnemyCount > 0
+                ? "БАЗА АТАКОВАНА · врагов: " + _mobilization.AlarmEnemyCount
+                : "ТРЕВОГА · враг рядом";
+
+            int baseFont = _title.fontSize;
+            _title.fontSize = baseFont + 6;
+            GUI.Label(rect, text, _title);
+            _title.fontSize = baseFont;
+        }
+
+        private void DrawBuildMenu()
+        {
+            if (_menu.Count == 0) return;
+
+            var view = MenuRect;
+            if (view.height < Icon * 0.5f) return;
+
+            float gap = Mathf.Max(4f, MX * 0.6f);
+            bool scroll = _menu.Count * (Icon + gap) > view.height;
+
+            float side = scroll ? Mathf.Min(Icon, view.width - 16f) : Mathf.Min(Icon, view.width);
+            var content = new Rect(0f, 0f, side, _menu.Count * (side + gap));
+            var listRect = new Rect(view.x, view.y, side + 16f, view.height);
+
+            DrawPanel(MenuPanelRect, BuildSprite, BuildColor);
+
+            if (scroll) HandleListDrag(listRect, content.height);
+
+            if (scroll) _scroll = GUI.BeginScrollView(listRect, _scroll, content, false, true);
+            else _scroll = Vector2.zero;
+
+            for (int i = 0; i < _menu.Count; i++)
+            {
+                var c = _menu[i];
+                var cell = new Rect(0f, i * (side + gap), side, side);
+
+                bool active = _placementId == c.id;
+                var bg = Cfg != null ? (active ? Cfg.iconBackgroundActive : Cfg.iconBackground) : null;
+                var bgColor = active
+                    ? (Cfg != null ? Cfg.iconColorActive : new Color(0.55f, 0.42f, 0.12f, 0.95f))
+                    : (Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
+
+                DrawButtonSurface(cell, bg, Cfg != null ? Cfg.iconBackgroundPressed : null,
+                    bgColor, IsPressedInList(cell, listRect, _scroll));
+
+                var icon = BuildingIcon(c.id);
+                if (icon != null) DrawSprite(cell, icon, Color.white, Color.white);
+                else GUI.Label(cell, ShortName(c.displayName), _center);
+
+                if (!GUI.Button(cell, GUIContent.none, GUIStyle.none)) continue;
+
+                _placementId = active ? -1 : c.id;
+
+                if (_placementId >= 0)
+                {
+                    _selected = null;
+                    _selectedUnit = null;
+                    _hasCell = false;
+                    Message("Тапните клетку, чтобы поставить здание");
+                }
+                else
+                {
+                    Message("Постройка отменена");
+                }
+            }
+
+            if (scroll) GUI.EndScrollView();
+        }
+
+        /// <summary>
+        /// Протяжка и колесо для списка зданий. IMGUI ScrollView сам так не умеет;
+        /// колесо перехватывается здесь, чтобы не уходило в зум камеры.
+        /// </summary>
+        private void HandleListDrag(Rect listRect, float contentHeight)
+        {
+            var e = Event.current;
+
+            if (e == null) return;
+
+            if (e.type == EventType.ScrollWheel && listRect.Contains(e.mousePosition))
+            {
+                _scroll.y = Mathf.Clamp(_scroll.y + e.delta.y * (Icon * 0.25f),
+                    0f, Mathf.Max(0f, contentHeight - listRect.height));
+                e.Use();
+                return;
+            }
+
+            if (e.type == EventType.MouseDown && listRect.Contains(e.mousePosition))
+            {
+                _listDragActive = true;
+                _listDragged = false;
+                _listDragStartY = e.mousePosition.y;
+                return;
+            }
+
+            if (!_listDragActive) return;
+
+            if (e.type == EventType.MouseDrag || e.type == EventType.MouseMove)
+            {
+                if (!_listDragged && Mathf.Abs(e.mousePosition.y - _listDragStartY) > 6f)
+                    _listDragged = true;
+
+                if (!_listDragged) return;
+
+                _scroll.y = Mathf.Clamp(_scroll.y - e.delta.y, 0f, Mathf.Max(0f, contentHeight - listRect.height));
+                e.Use();
+                return;
+            }
+
+            if (e.type != EventType.MouseUp) return;
+
+            _listDragActive = false;
+
+            if (!_listDragged) return;
+
+            _listDragged = false;
+            e.Use(); // иначе отпускание пальца «нажмёт» здание под ним
+        }
+
+        // ------------------------------------------------------------ единственное окно
+
+        private void RefreshPopup()
+        {
+            BuildPopup(out var title, out var body, out var action, out int lines);
+
+            _popupTitle = title;
+            _popupBody = body;
+            _popupAction = action;
+
+            if (string.IsNullOrEmpty(title)) { _popupRect = new Rect(0f, 0f, 0f, 0f); return; }
+
+            float lineH = Mathf.Max(12f, FontSize + 4f);
+            float maxH = VH * (Cfg != null ? Cfg.popupMaxHeightFraction : 0.5f);
+            bool demolish = CanDemolishSelected();
+            float footer = action != PopupAction.None || demolish ? 34f + 2f * InfoButtonPad : InfoPad;
+            float h = Mathf.Min(maxH, InfoPad + TitleH + lines * lineH + footer);
+
+            _popupRect = new Rect(MX, VH - h - MY, PopupWidth, Mathf.Max(TitleH + InfoPad * 2f, h));
+        }
+
+        private void DrawPopup()
+        {
+            var rect = _popupRect;
+            if (rect.width <= 0f) return;
+
+            DrawPanel(rect, InfoSprite, InfoColor);
+
+            float pad = InfoPad;
+            float titleH = TitleH;
+            var titleRect = new Rect(rect.x + pad * 0.5f, rect.y + pad * 0.3f,
+                rect.width - pad, titleH);
+
+            DrawPanel(titleRect, Cfg != null ? Cfg.infoTitleBackground : null, TitleColor);
+
+            GUI.Label(titleRect, _popupTitle, _title);
+
+            float bodyTop = titleRect.yMax + pad * 0.5f;
+            float bodyBottom = _popupAction != PopupAction.None || CanDemolishSelected()
+                ? rect.yMax - InfoButtonPad - 34f - InfoButtonPad
+                : rect.yMax - pad;
+            float maxW = Mathf.Max(0f, rect.width - 2f * pad);
+            float maxH = Mathf.Max(0f, bodyBottom - bodyTop);
+
+            float textW = Mathf.Clamp(maxW * (Cfg != null ? Cfg.infoTextWidth : 1f), 20f, maxW);
+            float textH = Mathf.Clamp(maxH * (Cfg != null ? Cfg.infoTextHeight : 1f), 8f, maxH);
+
+            var bodyRect = new Rect(rect.x + pad, bodyTop, textW, textH);
+
+            int baseFont = _label.fontSize;
+
+            if (InfoFit && bodyRect.height > 1f)
+            {
+                int fs = baseFont;
+
+                while (fs > InfoMinFont && _label.CalcHeight(new GUIContent(_popupBody), bodyRect.width) > bodyRect.height)
+                {
+                    fs--;
+                    _label.fontSize = fs;
+                }
+            }
+
+            GUI.Label(bodyRect, _popupBody, _label);
+            _label.fontSize = baseFont;
+
+            if (_popupAction == PopupAction.None && !CanDemolishSelected()) return;
+
+            DrawPopupButtons(rect, _popupAction);
+        }
+
+        private void DrawPopupButtons(Rect rect, PopupAction action)
+        {
+            const float h = 34f;
+            float pad = InfoButtonPad;
+            float y = rect.yMax - h - pad;
+
+            bool demolish = CanDemolishSelected();
+
+            // Две кнопки в одну строку: действие здания и «Разрушить».
+            if (action != PopupAction.None && demolish)
+            {
+                float width = rect.width - 2f * pad;
+                float demolishFraction = Cfg != null
+                    ? Mathf.Clamp(Cfg.demolishWidthFraction, 0.25f, 0.6f)
+                    : 0.38f;
+
+                float destroyW = Mathf.Round(width * demolishFraction);
+                float primaryW = Mathf.Max(40f, width - destroyW - pad);
+
+                var primary = new Rect(rect.x + pad, y, primaryW, h);
+                var destroy = new Rect(primary.xMax + pad, y, width - primaryW - pad, h);
+
+                if (DrawPopupButton(primary, action)) RunAction(action);
+                if (DrawDemolishButton(destroy)) DemolishSelected();
+                return;
+            }
+
+            var r = new Rect(rect.x + pad, y, rect.width - 2f * pad, h);
+
+            if (action != PopupAction.None)
+            {
+                if (DrawPopupButton(r, action)) RunAction(action);
+                return;
+            }
+
+            if (DrawDemolishButton(r)) DemolishSelected();
+        }
+
+        /// <summary>Ратушу сносить нельзя: это условие поражения.</summary>
+        private bool CanDemolishSelected()
+        {
+            return _selected != null && _selected.IsAlive && _selected.cfg != null && !_selected.cfg.isTownHall;
+        }
+
+        private bool DrawDemolishButton(Rect r)
+        {
+            bool confirm = _selected != null
+                           && _demolishConfirmId == _selected.id
+                           && Time.time < _demolishConfirmUntil;
+
+            Color confirmColor = Cfg != null ? Cfg.demolishConfirmColor : new Color(0.62f, 0.10f, 0.08f, 0.95f);
+            Color idleColor = Cfg != null ? Cfg.demolishColor : new Color(0.30f, 0.13f, 0.13f, 0.95f);
+
+            DrawButtonSurface(r, Cfg != null ? Cfg.demolishButtonSprite : null,
+                Cfg != null ? Cfg.demolishButtonPressedSprite : null, confirm ? confirmColor : idleColor);
+
+            GUI.Label(r, confirm ? "Точно?" : "Разрушить", _center);
+
+            return GUI.Button(r, GUIContent.none, GUIStyle.none);
+        }
+
+        private void DemolishSelected()
+        {
+            if (_buildings == null) { Message("Система зданий не готова"); return; }
+            if (_selected == null) return;
+            if (!CanDemolishSelected()) { Message("Ратушу разрушить нельзя"); return; }
+
+            // Снос необратим: первый тап — предупреждение, второй в течение 3 с — снос.
+            if (_demolishConfirmId != _selected.id || Time.time >= _demolishConfirmUntil)
+            {
+                _demolishConfirmId = _selected.id;
+                _demolishConfirmUntil = Time.time + 3f;
+                Message("Повторное нажатие «Точно?» разрушит здание");
+                return;
+            }
+
+            int id = _selected.id;
+            _demolishConfirmId = -1;
+
+            var refund = new List<ResourceAmount>();
+
+            if (!_buildings.Demolish(id, out var reason, refund))
+            {
+                Message(reason);
+                return;
+            }
+
+            _selected = null;
+
+            string list = "";
+            for (int i = 0; i < refund.Count; i++)
+            {
+                if (refund[i].amount <= 0) continue;
+                if (list.Length > 0) list += ", ";
+                list += ResourceName(refund[i].resource) + " " + refund[i].amount;
+            }
+
+            Message(list.Length > 0 ? "Здание разрушено. В казну: " + list : "Здание разрушено");
+        }
+
+        private bool DrawPopupButton(Rect r, PopupAction action)
+        {
+            DrawButtonSurface(r, Cfg != null ? Cfg.buttonBackground : null,
+                Cfg != null ? Cfg.buttonPressedBackground : null,
+                new Color(0.22f, 0.25f, 0.31f, 0.95f));
+            GUI.Label(r, ActionLabel(action), _center);
+
+            return GUI.Button(r, GUIContent.none, GUIStyle.none);
+        }
+
+        private string ActionLabel(PopupAction a)
+        {
+            switch (a)
+            {
+                case PopupAction.StartBuilding:
+                    return _selected != null && _selected.IsTower && _selected.workerId < 0
+                        ? "Посадить дозорного"
+                        : "Запустить";
+                case PopupAction.StopBuilding:
+                    return _selected != null && _selected.IsTower
+                        ? "Снять дозорного"
+                        : "Остановить";
+                case PopupAction.RepairBuilding: return "Ремонт";
+                case PopupAction.Patrol: return _patrolMode ? "Отменить патруль" : "Патрулировать";
+                case PopupAction.CancelPlacement: return "Отмена";
+                default: return "";
+            }
+        }
+
+        private void RunAction(PopupAction action)
+        {
+            switch (action)
+            {
+                case PopupAction.StartBuilding:
+                    if (_buildings == null) { Message("Система зданий не готова"); break; }
+                    if (_selected == null) break;
+
+                    if (_buildings.TryStart(_selected.id, out var startReason)) Message("Здание запущено");
+                    else Message(startReason);
+                    break;
+
+                case PopupAction.StopBuilding:
+                    if (_buildings == null) { Message("Система зданий не готова"); break; }
+                    if (_selected == null) break;
+
+                    if (_buildings.TryStop(_selected.id, out var stopReason)) Message("Работа остановлена");
+                    else Message(stopReason);
+                    break;
+
+                case PopupAction.RepairBuilding:
+                    if (_buildings == null) { Message("Система зданий не готова"); break; }
+                    if (_selected == null) break;
+
+                    if (_buildings.TryRepair(_selected.id, out var repairReason)) Message("Ремонт начат");
+                    else Message(repairReason);
+                    break;
+
+                case PopupAction.Patrol:
+                    SetPatrolMode(!_patrolMode);
+                    break;
+
+                case PopupAction.CancelPlacement:
+                    SetPlacement(-1);
+                    Message("Постройка отменена");
+                    break;
+            }
+        }
+
+        /// <summary>Какое действие доступно для выделенного здания (GDD §8.2, §13.4).</summary>
+        private PopupAction ActionForBuilding(RuntimeBuilding b)
+        {
+            if (b == null || !b.IsAlive) return PopupAction.None;
+
+            // Башня без дозорного: либо ремонт, либо посадить.
+            if (b.cfg.attackRequiresWorker)
+            {
+                if (b.workerId >= 0) return PopupAction.StopBuilding;
+                return b.hp < b.maxHp ? PopupAction.RepairBuilding : PopupAction.StartBuilding;
+            }
+
+            if (b.IsWall) return PopupAction.None;
+
+            if (b.hp < b.maxHp)
+                return b.workerId >= 0 ? PopupAction.StopBuilding : PopupAction.RepairBuilding;
+
+            // Непроизводящее здание (ратуша, склад, склад камней): «Запустить» ему нечего —
+            // кнопка только сыпала сообщением «Здание без производства» (правка 26c).
+            if (b.cfg.productionMode == ProductionMode.None) return PopupAction.None;
+
+            return b.state == BuildingState.InProgress ? PopupAction.StopBuilding : PopupAction.StartBuilding;
+        }
+
+        private void BuildPopup(out string title, out string body, out PopupAction action, out int lines)
+        {
+            _sb.Clear();
+            title = null;
+            action = PopupAction.None;
+
+            if (_placementId >= 0)
+            {
+                var cfg = FindConfig(_placementId);
+
+                if (cfg == null)
+                {
+                    title = "Постройка";
+                    _sb.AppendLine("Конфиг не найден");
+                    action = PopupAction.CancelPlacement;
+                }
+                else
+                {
+                    title = cfg.displayName;
+                    _sb.AppendLine($"Стоимость: {CostString(cfg)}");
+                    _sb.AppendLine($"Прочность: {cfg.maxHp}   Категория: {cfg.category}");
+
+                    if (cfg.hasProducedUnit || cfg.productionMode == ProductionMode.Timer)
+                        _sb.AppendLine($"Цикл: {cfg.productionTime:0.#} с   Склад: {cfg.maxStock}");
+                    else if (cfg.hasProducedResource)
+                        _sb.AppendLine($"Склад: {cfg.maxStock}");
+
+                    if (cfg.hasGatherResource)
+                        _sb.AppendLine($"Добывает: {ResourceName(cfg.gatherResource)} в радиусе {cfg.maxResourceRange}");
+
+                    if (cfg.attackDamage > 0)
+                        _sb.AppendLine($"Урон: {cfg.attackDamage}   Дальность: {cfg.attackRange:0.#}");
+
+                    _sb.Append("Тап по клетке — поставить. Тап по иконке — отмена.");
+                    action = PopupAction.CancelPlacement;
+                }
+            }
+            else if (_hasCell && _reg.map != null && _reg.map.InBounds(_selectedCell.x, _selectedCell.y))
+            {
+                title = $"Клетка {_selectedCell.x}, {_selectedCell.y}";
+                var tile = _reg.map.Get(_selectedCell);
+                var biome = _reg.map.biomeDefs != null && tile.biome >= 0 && tile.biome < _reg.map.biomeDefs.Length
+                    ? _reg.map.biomeDefs[tile.biome]
+                    : null;
+
+                _sb.AppendLine($"Биом: {(biome != null ? biome.name : "—")}");
+
+                var res = biome != null ? biome.resource : null;
+                if (res.HasValue && tile.stock > 0 && !tile.depleted)
+                    _sb.AppendLine($"Ресурс: {ResourceName(res.Value)} × {tile.stock}");
+                else
+                    _sb.AppendLine("Ресурс: нет");
+
+                _sb.AppendLine(tile.hasRoad ? "Дорога: есть" : "Дорога: нет");
+
+                var b = _reg.BuildingAt(_selectedCell);
+                if (b != null && b.IsAlive)
+                {
+                    _sb.AppendLine();
+                    _sb.AppendLine($"Здание: {b.cfg.displayName}");
+                    _sb.AppendLine($"Состояние: {b.state}   Прочность: {b.hp}/{b.maxHp}");
+                    _sb.AppendLine(b.workerId >= 0 ? "Работник: назначен" : "Работник: нет");
+
+                    // У склада (productionMode None) ресурс лежит в gatheredBuffer, а не в
+                    // productStock: иначе «Склад камней» показывал бы вечный ноль.
+                    if (b.cfg.hasProducedResource && b.cfg.productionMode == ProductionMode.None)
+                        _sb.AppendLine($"Хранится: {b.gatheredBuffer}/{b.cfg.maxStock}");
+                    else if (b.cfg.hasProducedResource)
+                        _sb.AppendLine($"Накоплено: {b.productStock}/{b.cfg.maxStock}");
+
+                    _selected = b;
+                    action = ActionForBuilding(b);
+                }
+                else
+                {
+                    _selected = null;
+                }
+
+                // Выделение юнита не привязано к клетке: пока игрок выбирает область
+                // патруля, боец успевает уйти с тайла. Раньше из-за этого гасла кнопка
+                // «Патрулировать» и приказ было не отдать.
+                var u = _selectedUnit;
+                if (u != null && u.IsDead) u = null;
+                _selectedUnit = u;
+
+                if (u != null && u.cfg != null)
+                {
+                    _sb.AppendLine();
+                    _sb.AppendLine($"Юнит: {u.profession}   Клетка: {u.cell.x}, {u.cell.y}");
+                    _sb.AppendLine($"Состояние: {u.state}   Прочность: {u.hp}/{u.cfg.maxHp}");
+                    _sb.AppendLine(u.carrying
+                        ? $"Несёт: {ResourceName(u.carriedResource)} × {u.carriedAmount}"
+                        : "Несёт: —");
+
+                    if (!u.IsEnemy && u.cfg.isCombat && action == PopupAction.None)
+                        action = PopupAction.Patrol;
+                }
+            }
+            else
+            {
+                _hasCell = false;
+                lines = 0;
+                body = "";
+                return;
+            }
+
+            body = _sb.ToString();
+            lines = Mathf.Max(1, CountLines(body));
+        }
+
+        private RuntimeUnit UnitOnTile(GridPos cell)
+        {
+            var tile = _reg.map.Get(cell);
+            if (tile.unitId < 0) return null;
+
+            return _reg.units.TryGetValue(tile.unitId, out var u) ? u : null;
+        }
+
+        private static int CountLines(string s)
+        {
+            int n = 1;
+            for (int i = 0; i < s.Length; i++) if (s[i] == '\n') n++;
+            return n;
+        }
+
+        private void DrawMessage()
+        {
+            if (_messageTimer <= 0f || string.IsNullOrEmpty(_lastMessage)) return;
+
+            float w = Mathf.Min(VW * StatusWidthFraction, VW - 2f * MX);
+            var rect = new Rect((VW - w) * 0.5f, MyTop + StatusOffsetY, w, StatusHeight);
+
+            DrawPanel(rect, StatusSprite, StatusColor);
+            GUI.Label(new Rect(rect.x + StatusPad, rect.y, rect.width - 2f * StatusPad, rect.height),
+                _lastMessage, _status);
+        }
+
+        private void DrawGameOver()
+        {
+            float w = Mathf.Min(460f, VW - 2f * MX);
+            float x = (VW - w) * 0.5f;
+            float y = VH * 0.5f - 70f;
+
+            DrawPanel(new Rect(x, y, w, 150f), InfoSprite, InfoColor);
+            GUI.Label(new Rect(x + 20f, y + 20f, w - 40f, 80f), _gameOverText, _label);
+
+            var btn = new Rect(x + (w - 160f) * 0.5f, y + 108f, 160f, 34f);
+            DrawButtonSurface(btn, Cfg != null ? Cfg.buttonBackground : null,
+                Cfg != null ? Cfg.buttonPressedBackground : null,
+                new Color(0.22f, 0.25f, 0.31f, 0.95f));
+            GUI.Label(btn, "Новая партия", _center);
+
+            if (!GUI.Button(btn, GUIContent.none, GUIStyle.none)) return;
+
+            RunContext.Seed = RunContext.RollNewSeed();
+            UnityEngine.SceneManagement.SceneManager.LoadScene(
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+        }
+
+        // ------------------------------------------------------------ рисование спрайтов
+
+        private static readonly Color PanelFallback = new Color(0.09f, 0.10f, 0.13f, 0.92f);
+
+        private Sprite PanelSprite(Sprite specific)
+        {
+            if (specific != null) return specific;
+            return Cfg != null ? Cfg.panelBackground : null;
+        }
+
+        private Sprite TopBarSprite => PanelSprite(Cfg != null ? Cfg.topBarBackground : null);
+        private Sprite InfoSprite => PanelSprite(Cfg != null ? Cfg.infoPanelBackground : null);
+        private Sprite BuildSprite => PanelSprite(Cfg != null ? Cfg.buildPanelBackground : null);
+        private Color TopBarColor => Cfg != null ? Cfg.topBarColor : PanelFallback;
+        private Color InfoColor => Cfg != null ? Cfg.infoPanelColor : PanelFallback;
+        private Color BuildColor => Cfg != null ? Cfg.buildPanelColor : PanelFallback;
+        private Color TitleColor => Cfg != null ? Cfg.infoTitleColor : new Color(0.16f, 0.18f, 0.22f, 0.95f);
+        private Sprite StatusSprite => PanelSprite(Cfg != null ? Cfg.statusPanelBackground : null);
+        private Color StatusColor => Cfg != null ? Cfg.statusPanelColor : PanelFallback;
+
+        private void DrawPanel(Rect r, Sprite sprite, Color fallback)
+        {
+            DrawSprite(r, sprite, Color.white, fallback);
+        }
+
+        /// <summary>
+        /// Кнопка HUD: спокойное состояние — как раньше, нажатое — отдельный спрайт
+        /// или затемнение текущего цвета. Нажатие читается из IMGUI-события до того,
+        /// как GUI.Button его заберёт, поэтому обработка клика не меняется.
+        /// </summary>
+        private void DrawButtonSurface(Rect r, Sprite idle, Sprite pressed, Color idleColor)
+        {
+            DrawButtonSurface(r, idle, pressed, idleColor, IsPressed(r));
+        }
+
+        private void DrawButtonSurface(Rect r, Sprite idle, Sprite pressed, Color idleColor, bool down)
+        {
+            if (!down)
+            {
+                DrawPanel(r, idle, idleColor);
+                return;
+            }
+
+            if (pressed != null)
+            {
+                DrawSprite(r, pressed, Color.white, idleColor);
+                return;
+            }
+
+            float k = Mathf.Clamp01(Cfg != null ? Cfg.pressedDarken : 0.82f);
+
+            if (idle != null) DrawSprite(r, idle, new Color(k, k, k, 1f), idleColor);
+            else DrawPanel(r, null, new Color(idleColor.r * k, idleColor.g * k, idleColor.b * k, idleColor.a));
+        }
+
+        /// <summary>
+        /// Нажатие запоминаем по кадру: MouseDown и Repaint приходят в одном кадре,
+        /// но разными событиями, поэтому одного Event.current.type недостаточно.
+        /// </summary>
+        private bool IsPressed(Rect r)
+        {
+            var e = Event.current;
+            if (e == null) return false;
+
+            if ((e.type == EventType.MouseDown || e.type == EventType.MouseDrag) && r.Contains(e.mousePosition))
+            {
+                _pressFrame = Time.frameCount;
+                _pressPos = e.mousePosition;
+                return true;
+            }
+
+            return _pressFrame == Time.frameCount && r.Contains(_pressPos);
+        }
+
+        /// <summary>
+        /// То же для иконок внутри ScrollView: содержимое списка сдвинуто на величину
+        /// прокрутки, поэтому точка нажатия пересчитывается в координаты содержимого.
+        /// </summary>
+        private bool IsPressedInList(Rect cell, Rect viewport, Vector2 scroll)
+        {
+            var e = Event.current;
+            if (e == null) return false;
+
+            if ((e.type == EventType.MouseDown || e.type == EventType.MouseDrag)
+                && viewport.Contains(e.mousePosition)
+                && cell.Contains(ToContent(e.mousePosition, viewport, scroll)))
+            {
+                _pressFrame = Time.frameCount;
+                _pressPos = e.mousePosition;
+                return true;
+            }
+
+            return _pressFrame == Time.frameCount
+                   && viewport.Contains(_pressPos)
+                   && cell.Contains(ToContent(_pressPos, viewport, scroll));
+        }
+
+        private static Vector2 ToContent(Vector2 point, Rect viewport, Vector2 scroll)
+        {
+            return new Vector2(point.x - viewport.x + scroll.x, point.y - viewport.y + scroll.y);
+        }
+
+        private static void DrawSprite(Rect r, Sprite sprite, Color tint, Color fallback)
+        {
+            var tex = sprite != null ? sprite.texture : null;
+            var saved = GUI.color;
+
+            if (tex == null)
+            {
+                GUI.color = fallback;
+                GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true);
+                GUI.color = saved;
+                return;
+            }
+
+            var tr = sprite.textureRect;
+            var uv = new Rect(tr.x / tex.width, tr.y / tex.height, tr.width / tex.width, tr.height / tex.height);
+
+            GUI.color = tint;
+            GUI.DrawTextureWithTexCoords(r, tex, uv, true);
+            GUI.color = saved;
+        }
+
+        private Sprite ResourceIcon(ResourceId r)
+        {
+            if (Cfg == null || Cfg.resourceIcons == null) return null;
+
+            int i = (int)r;
+            return i >= 0 && i < Cfg.resourceIcons.Length ? Cfg.resourceIcons[i] : null;
+        }
+
+        private Sprite BuildingIcon(int id)
+        {
+            if (Cfg == null || Cfg.buildingIcons == null) return null;
+            return id >= 0 && id < Cfg.buildingIcons.Length ? Cfg.buildingIcons[id] : null;
+        }
+
+        private BuildingConfig FindConfig(int id)
+        {
+            for (int i = 0; i < _menu.Count; i++)
+                if (_menu[i].id == id) return _menu[i];
+
+            return null;
+        }
+
+        private static BuildingConfig FindInCatalog(List<BuildingConfig> catalog, int id)
+        {
+            for (int i = 0; i < catalog.Count; i++)
+                if (catalog[i] != null && catalog[i].id == id) return catalog[i];
+
+            return null;
+        }
+
+        private static string ShortName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "?";
+            return name.Length <= 2 ? name : name.Substring(0, 2);
+        }
+
+        private static string ResourceName(ResourceId r)
+        {
+            switch (r)
+            {
+                case ResourceId.Stone: return "Камень";
+                case ResourceId.Wood: return "Дерево";
+                case ResourceId.Food: return "Пища";
+                default: return "Золото";
+            }
+        }
+
+        private static string CostString(BuildingConfig c)
+        {
+            if (c.buildCost == null || c.buildCost.Count == 0) return "бесплатно";
+
+            var sb = new StringBuilder();
+
+            foreach (var x in c.buildCost)
+            {
+                if (sb.Length > 0) sb.Append(", ");
+                sb.Append(x.amount).Append(' ').Append(ResourceName(x.resource));
+            }
+
+            return sb.ToString();
+        }
+    }
+}

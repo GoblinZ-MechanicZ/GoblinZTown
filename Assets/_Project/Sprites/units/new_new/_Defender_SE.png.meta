@@ -1,0 +1,934 @@
+fileFormatVersion: 2
+guid: e284a504f3c5c51499e8ad5b7cf81f78
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7762772488562343864
+    second: _Defender_SE_0
+  - first:
+      213: -1662716188679521454
+    second: _Defender_SE_1
+  - first:
+      213: 7680583467006797095
+    second: _Defender_SE_2
+  - first:
+      213: -3413300965731586872
+    second: _Defender_SE_3
+  - first:
+      213: 2093056972990488610
+    second: _Defender_SE_4
+  - first:
+      213: 3597855124130995383
+    second: _Defender_SE_5
+  - first:
+      213: 473840756112430290
+    second: _Defender_SE_6
+  - first:
+      213: 7514375283165840196
+    second: _Defender_SE_7
+  - first:
+      213: -6632537977561868579
+    second: _Defender_SE_8
+  - first:
+      213: -8806578443900932770
+    second: _Defender_SE_9
+  - first:
+      213: 4422839531703524782
+    second: _Defender_SE_10
+  - first:
+      213: -6387190408260882252
+    second: _Defender_SE_11
+  - first:
+      213: 6901810463511663178
+    second: _Defender_SE_12
+  - first:
+      213: -3389404003799518945
+    second: _Defender_SE_13
+  - first:
+      213: -1473694387287019904
+    second: _Defender_SE_14
+  - first:
+      213: -1376473322629120200
+    second: _Defender_SE_15
+  - first:
+      213: 8331144830751772551
+    second: _Defender_SE_16
+  - first:
+      213: -3790056423392964696
+    second: _Defender_SE_17
+  - first:
+      213: -8745535407837828631
+    second: _Defender_SE_18
+  - first:
+      213: -6603473225932504348
+    second: _Defender_SE_19
+  - first:
+      213: 1518989493385665094
+    second: _Defender_SE_20
+  - first:
+      213: -7415138699399056656
+    second: _Defender_SE_21
+  - first:
+      213: 5502712045494908897
+    second: _Defender_SE_22
+  - first:
+      213: 8109424415122189420
+    second: _Defender_SE_23
+  - first:
+      213: 3143617910682372180
+    second: _Defender_SE_24
+  - first:
+      213: 1711043076085013550
+    second: _Defender_SE_25
+  - first:
+      213: 1884167909067139456
+    second: _Defender_SE_26
+  - first:
+      213: -1503082946309280227
+    second: _Defender_SE_27
+  - first:
+      213: -3601212309639854603
+    second: _Defender_SE_28
+  - first:
+      213: 1919101342119009835
+    second: _Defender_SE_29
+  - first:
+      213: 1307276235744009437
+    second: _Defender_SE_30
+  - first:
+      213: -4854024287222828581
+    second: _Defender_SE_31
+  - first:
+      213: -2209824035671156574
+    second: _Defender_SE_32
+  - first:
+      213: 1815882058410833939
+    second: _Defender_SE_33
+  - first:
+      213: 8244349137394298321
+    second: _Defender_SE_34
+  - first:
+      213: -1462046656172803385
+    second: _Defender_SE_35
+  - first:
+      213: 8320083984351868166
+    second: _Defender_SE_36
+  - first:
+      213: -8988370382763510912
+    second: _Defender_SE_37
+  - first:
+      213: -8958579877263784916
+    second: _Defender_SE_38
+  - first:
+      213: -6799062549814237158
+    second: _Defender_SE_39
+  - first:
+      213: 9209677009034507688
+    second: _Defender_SE_40
+  - first:
+      213: -2967658206609516650
+    second: _Defender_SE_41
+  - first:
+      213: 135062471702566201
+    second: _Defender_SE_42
+  - first:
+      213: 3117756009724215527
+    second: _Defender_SE_43
+  - first:
+      213: -8215516249187993389
+    second: _Defender_SE_44
+  - first:
+      213: 6904450821559313846
+    second: _Defender_SE_45
+  - first:
+      213: -8198126161981935657
+    second: _Defender_SE_46
+  - first:
+      213: 466967665607101036
+    second: _Defender_SE_47
+  - first:
+      213: 4354684955566440910
+    second: _Defender_SE_48
+  - first:
+      213: -6737420081647694374
+    second: _Defender_SE_49
+  - first:
+      213: 5980994660323529493
+    second: _Defender_SE_50
+  - first:
+      213: -2193028572147504718
+    second: _Defender_SE_51
+  - first:
+      213: 5897592322059778662
+    second: _Defender_SE_52
+  - first:
+      213: 2855303815843264707
+    second: _Defender_SE_53
+  - first:
+      213: 3432739294237680879
+    second: _Defender_SE_54
+  - first:
+      213: -1065044881023643922
+    second: _Defender_SE_55
+  - first:
+      213: -578001195092243810
+    second: _Defender_SE_56
+  - first:
+      213: 1699824938677599707
+    second: _Defender_SE_57
+  - first:
+      213: 2918281130803784895
+    second: _Defender_SE_58
+  - first:
+      213: 3912674639538690905
+    second: _Defender_SE_59
+  - first:
+      213: 2487414589499205115
+    second: _Defender_SE_60
+  - first:
+      213: -7223798607961537200
+    second: _Defender_SE_61
+  - first:
+      213: 2807446233751677476
+    second: _Defender_SE_62
+  - first:
+      213: -7298316230541651156
+    second: _Defender_SE_63
+  - first:
+      213: 7971869227489409975
+    second: _Defender_SE_64
+  - first:
+      213: -3437934059032565217
+    second: _Defender_SE_65
+  - first:
+      213: 3221169795471325065
+    second: _Defender_SE_66
+  - first:
+      213: 1905281347351629589
+    second: _Defender_SE_67
+  - first:
+      213: -5987397194145150523
+    second: _Defender_SE_68
+  - first:
+      213: -6559312244019966891
+    second: _Defender_SE_69
+  - first:
+      213: 1363573335037207746
+    second: _Defender_SE_70
+  - first:
+      213: 6954709009204869538
+    second: _Defender_SE_71
+  - first:
+      213: 8120069295628185726
+    second: _Defender_SE_72
+  - first:
+      213: -4178224229972213689
+    second: _Defender_SE_73
+  - first:
+      213: -7388454950023251974
+    second: _Defender_SE_74
+  - first:
+      213: 6071783426712829498
+    second: _Defender_SE_75
+  - first:
+      213: -5814124148561683417
+    second: _Defender_SE_76
+  - first:
+      213: -4133826317864417543
+    second: _Defender_SE_77
+  - first:
+      213: 4163115335438365810
+    second: _Defender_SE_78
+  - first:
+      213: -6756442928968469680
+    second: _Defender_SE_79
+  - first:
+      213: -6694666206233099490
+    second: _Defender_SE_80
+  - first:
+      213: -2133829383361984919
+    second: _Defender_SE_81
+  - first:
+      213: -7399190234978637047
+    second: _Defender_SE_82
+  - first:
+      213: -3845064287684192504
+    second: _Defender_SE_83
+  - first:
+      213: 1669834071723656643
+    second: _Defender_SE_84
+  - first:
+      213: -7013571859387399213
+    second: _Defender_SE_85
+  - first:
+      213: -4127657536509921267
+    second: _Defender_SE_86
+  - first:
+      213: 5344414199614485929
+    second: _Defender_SE_87
+  - first:
+      213: -3612986637856949025
+    second: _Defender_SE_88
+  - first:
+      213: -1715305403467182127
+    second: _Defender_SE_89
+  - first:
+      213: -5280716969330381950
+    second: _Defender_SE_90
+  - first:
+      213: 3935690565919069924
+    second: _Defender_SE_91
+  - first:
+      213: -5019387168989734884
+    second: _Defender_SE_92
+  - first:
+      213: -6442285172420209549
+    second: _Defender_SE_93
+  - first:
+      213: 8360266189093485470
+    second: _Defender_SE_94
+  - first:
+      213: 8043971380687917369
+    second: _Defender_SE_95
+  - first:
+      213: 4074354552733391990
+    second: _Defender_SE_96
+  - first:
+      213: -834396281454018926
+    second: _Defender_SE_97
+  - first:
+      213: 8014495621204712861
+    second: _Defender_SE_98
+  - first:
+      213: 774136054272771419
+    second: _Defender_SE_99
+  - first:
+      213: 1827039976962583005
+    second: _Defender_SE_100
+  - first:
+      213: 9116086936130853876
+    second: _Defender_SE_101
+  - first:
+      213: 3010308603972832978
+    second: _Defender_SE_102
+  - first:
+      213: 1440751329081628386
+    second: _Defender_SE_103
+  - first:
+      213: -2668494959966799743
+    second: _Defender_SE_104
+  - first:
+      213: -595557057865079097
+    second: _Defender_SE_105
+  - first:
+      213: -6850712732257165907
+    second: _Defender_SE_106
+  - first:
+      213: 1760190832234721941
+    second: _Defender_SE_107
+  - first:
+      213: 666640008964996457
+    second: _Defender_SE_108
+  - first:
+      213: 4622686085577946515
+    second: _Defender_SE_109
+  - first:
+      213: -3389352860133484921
+    second: _Defender_SE_110
+  - first:
+      213: -3646845390308799867
+    second: _Defender_SE_111
+  - first:
+      213: 8206137584691960878
+    second: _Defender_SE_112
+  - first:
+      213: -933553774368018387
+    second: _Defender_SE_113
+  - first:
+      213: -822430248629837323
+    second: _Defender_SE_114
+  - first:
+      213: 8268807505832470344
+    second: _Defender_SE_115
+  - first:
+      213: -6062507135087045367
+    second: _Defender_SE_116
+  - first:
+      213: 2409351777984941234
+    second: _Defender_SE_117
+  - first:
+      213: 1831253775084902143
+    second: _Defender_SE_118
+  - first:
+      213: -4934761790675858829
+    second: _Defender_SE_119
+  - first:
+      213: -5565751854332271208
+    second: _Defender_SE_120
+  - first:
+      213: 4670280627868830594
+    second: _Defender_SE_121
+  - first:
+      213: 3762186935405776396
+    second: _Defender_SE_122
+  - first:
+      213: -7879428966308169553
+    second: _Defender_SE_123
+  - first:
+      213: -8676578674711736070
+    second: _Defender_SE_124
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _Defender_SE_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8400113fc87154490800000000000000
+      internalID: -7762772488562343864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b37739f68dce8e0800000000000000
+      internalID: -1662716188679521454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_2
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725ada248f9e69a60800000000000000
+      internalID: 7680583467006797095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc221a2bd481a0d0800000000000000
+      internalID: -3413300965731586872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_4
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 220a0c93a380c0d10800000000000000
+      internalID: 2093056972990488610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc95235c262ee130800000000000000
+      internalID: 3597855124130995383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d41f2c38ab639600800000000000000
+      internalID: 473840756112430290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_7
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4434316d18c684860800000000000000
+      internalID: 7514375283165840196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_8
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd61320a9dd74f3a0800000000000000
+      internalID: -6632537977561868579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d2ca4809fb8c580800000000000000
+      internalID: -8806578443900932770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_10
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead5eb1fe15116d30800000000000000
+      internalID: 4422839531703524782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b0f3da1a242c57a0800000000000000
+      internalID: -6387190408260882252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42dfa89c0828cf50800000000000000
+      internalID: 6901810463511663178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_13
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f113e31340b66f0d0800000000000000
+      internalID: -3389404003799518945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_14
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e254243c26c8be0800000000000000
+      internalID: -1473694387287019904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83fb3e15ec8c5ece0800000000000000
+      internalID: -1376473322629120200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_16
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f8a41551c2e9370800000000000000
+      internalID: 8331144830751772551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Defender_SE_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af89f473c3076bc0800000000000000
+      internalID: -3790056423392964696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f67648c9061e52d4dad5037e5a7bdc4e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":6.0},"gridSpriteSize":{"x":450.0,"y":250.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _Defender_SE_0: -7762772488562343864
+      _Defender_SE_1: -1662716188679521454
+      _Defender_SE_10: 4422839531703524782
+      _Defender_SE_11: -6387190408260882252
+      _Defender_SE_12: 6901810463511663178
+      _Defender_SE_13: -3389404003799518945
+      _Defender_SE_14: -1473694387287019904
+      _Defender_SE_15: -1376473322629120200
+      _Defender_SE_16: 8331144830751772551
+      _Defender_SE_17: -3790056423392964696
+      _Defender_SE_2: 7680583467006797095
+      _Defender_SE_3: -3413300965731586872
+      _Defender_SE_4: 2093056972990488610
+      _Defender_SE_5: 3597855124130995383
+      _Defender_SE_6: 473840756112430290
+      _Defender_SE_7: 7514375283165840196
+      _Defender_SE_8: -6632537977561868579
+      _Defender_SE_9: -8806578443900932770
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

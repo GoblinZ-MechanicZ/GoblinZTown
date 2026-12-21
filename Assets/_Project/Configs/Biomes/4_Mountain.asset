@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e0e429fb8363c4488bccf91c870cdbc, type: 3}
+  m_Name: 4_Mountain
+  m_EditorClassIdentifier: Game.Config::Game.Config.BiomeConfig
+  name: "\u0413\u041E\u0420\u042B"
+  hasResource: 1
+  resource: 0
+  durability: 15
+  resourceWeight: 10
+  passability: 3
+  buildable: 0
+  isRuin: 0
+  isClearing: 0

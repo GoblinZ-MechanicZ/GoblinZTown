@@ -1,0 +1,940 @@
+fileFormatVersion: 2
+guid: 950c6d3ea2d53bc4b90992dfba5b7fb7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -806672282185018528
+    second: _Warrior_SW_0
+  - first:
+      213: -8312438547219197286
+    second: _Warrior_SW_1
+  - first:
+      213: -7218955556552286732
+    second: _Warrior_SW_2
+  - first:
+      213: 3774094748845624661
+    second: _Warrior_SW_3
+  - first:
+      213: 1367868309315768309
+    second: _Warrior_SW_4
+  - first:
+      213: 8153858360777556116
+    second: _Warrior_SW_5
+  - first:
+      213: 581865250277942514
+    second: _Warrior_SW_6
+  - first:
+      213: 805220987970104750
+    second: _Warrior_SW_7
+  - first:
+      213: 7361896223283006936
+    second: _Warrior_SW_8
+  - first:
+      213: 885353773371562478
+    second: _Warrior_SW_9
+  - first:
+      213: 1185794489563003442
+    second: _Warrior_SW_10
+  - first:
+      213: -7047471939055401172
+    second: _Warrior_SW_11
+  - first:
+      213: -344075492965878874
+    second: _Warrior_SW_12
+  - first:
+      213: -5975662421952581670
+    second: _Warrior_SW_13
+  - first:
+      213: 1330572513357380855
+    second: _Warrior_SW_14
+  - first:
+      213: -7786749259132846361
+    second: _Warrior_SW_15
+  - first:
+      213: -3894800298551408579
+    second: _Warrior_SW_16
+  - first:
+      213: -6283417638396614936
+    second: _Warrior_SW_17
+  - first:
+      213: 2631718167650676079
+    second: _Warrior_SW_18
+  - first:
+      213: 7904346599213404424
+    second: _Warrior_SW_19
+  - first:
+      213: -3563818436137182160
+    second: _Warrior_SW_20
+  - first:
+      213: 453615132858806998
+    second: _Warrior_SW_21
+  - first:
+      213: 4121710388427725415
+    second: _Warrior_SW_22
+  - first:
+      213: -2485508839479652217
+    second: _Warrior_SW_23
+  - first:
+      213: -471071737155953059
+    second: _Warrior_SW_24
+  - first:
+      213: 9019750941878973430
+    second: _Warrior_SW_25
+  - first:
+      213: -1740464543084724085
+    second: _Warrior_SW_26
+  - first:
+      213: -3804912299715097105
+    second: _Warrior_SW_27
+  - first:
+      213: -7723523821240972057
+    second: _Warrior_SW_28
+  - first:
+      213: 3812457944409087878
+    second: _Warrior_SW_29
+  - first:
+      213: -1387529275275870019
+    second: _Warrior_SW_30
+  - first:
+      213: 3006701674697432469
+    second: _Warrior_SW_31
+  - first:
+      213: 7359919578790135889
+    second: _Warrior_SW_32
+  - first:
+      213: 3082158272448719294
+    second: _Warrior_SW_33
+  - first:
+      213: 1691172112162448818
+    second: _Warrior_SW_34
+  - first:
+      213: -3874504391680992510
+    second: _Warrior_SW_35
+  - first:
+      213: -823108411123777837
+    second: _Warrior_SW_36
+  - first:
+      213: -4641358532540055194
+    second: _Warrior_SW_37
+  - first:
+      213: 3369850672158239444
+    second: _Warrior_SW_38
+  - first:
+      213: -5761016667626448033
+    second: _Warrior_SW_39
+  - first:
+      213: 5086479218597393930
+    second: _Warrior_SW_40
+  - first:
+      213: 7913277663406703246
+    second: _Warrior_SW_41
+  - first:
+      213: -5320274422826202047
+    second: _Warrior_SW_42
+  - first:
+      213: -5234842832115626807
+    second: _Warrior_SW_43
+  - first:
+      213: -5678412541706883390
+    second: _Warrior_SW_44
+  - first:
+      213: 4448891769633380802
+    second: _Warrior_SW_45
+  - first:
+      213: 4936047009523015481
+    second: _Warrior_SW_46
+  - first:
+      213: -6385278671907395420
+    second: _Warrior_SW_47
+  - first:
+      213: 779325705851768316
+    second: _Warrior_SW_48
+  - first:
+      213: -4595409211939112582
+    second: _Warrior_SW_49
+  - first:
+      213: 5925424516742287615
+    second: _Warrior_SW_50
+  - first:
+      213: -3735115083015026683
+    second: _Warrior_SW_51
+  - first:
+      213: -5132762315639401918
+    second: _Warrior_SW_52
+  - first:
+      213: -5023365628109628442
+    second: _Warrior_SW_53
+  - first:
+      213: 4294224895386225338
+    second: _Warrior_SW_54
+  - first:
+      213: 6885362885809223164
+    second: _Warrior_SW_55
+  - first:
+      213: 2319526800922670334
+    second: _Warrior_SW_56
+  - first:
+      213: 3421641314788624269
+    second: _Warrior_SW_57
+  - first:
+      213: 7707854837725982376
+    second: _Warrior_SW_58
+  - first:
+      213: -8030754362820860943
+    second: _Warrior_SW_59
+  - first:
+      213: -7176791542189702297
+    second: _Warrior_SW_60
+  - first:
+      213: 1006792796901530620
+    second: _Warrior_SW_61
+  - first:
+      213: 899731791191112209
+    second: _Warrior_SW_62
+  - first:
+      213: -7490933799519916925
+    second: _Warrior_SW_63
+  - first:
+      213: 1652878467208688793
+    second: _Warrior_SW_64
+  - first:
+      213: -8240267991537840867
+    second: _Warrior_SW_65
+  - first:
+      213: 5480968094361262236
+    second: _Warrior_SW_66
+  - first:
+      213: -520493950693203547
+    second: _Warrior_SW_67
+  - first:
+      213: 343274321293215407
+    second: _Warrior_SW_68
+  - first:
+      213: -7773616422225782795
+    second: _Warrior_SW_69
+  - first:
+      213: 8698340197040484325
+    second: _Warrior_SW_70
+  - first:
+      213: 7339224906299587306
+    second: _Warrior_SW_71
+  - first:
+      213: -6811991628127972081
+    second: _Warrior_SW_72
+  - first:
+      213: 4379417791162572253
+    second: _Warrior_SW_73
+  - first:
+      213: 5662535619733501465
+    second: _Warrior_SW_74
+  - first:
+      213: 1417687709388073948
+    second: _Warrior_SW_75
+  - first:
+      213: 6129752986897233436
+    second: _Warrior_SW_76
+  - first:
+      213: 7457196864859085445
+    second: _Warrior_SW_77
+  - first:
+      213: -3563735535408814072
+    second: _Warrior_SW_78
+  - first:
+      213: 4660484214870369863
+    second: _Warrior_SW_79
+  - first:
+      213: -8541856658731073457
+    second: _Warrior_SW_80
+  - first:
+      213: -9101271071965540304
+    second: _Warrior_SW_81
+  - first:
+      213: 1409759219347241799
+    second: _Warrior_SW_82
+  - first:
+      213: -6736170636856310093
+    second: _Warrior_SW_83
+  - first:
+      213: -4722777751779034202
+    second: _Warrior_SW_84
+  - first:
+      213: 4965360637248215410
+    second: _Warrior_SW_85
+  - first:
+      213: -7304189690822038225
+    second: _Warrior_SW_86
+  - first:
+      213: 8209919501991732981
+    second: _Warrior_SW_87
+  - first:
+      213: 9161154196598372744
+    second: _Warrior_SW_88
+  - first:
+      213: 5489425983599023813
+    second: _Warrior_SW_89
+  - first:
+      213: 2346104666009733909
+    second: _Warrior_SW_90
+  - first:
+      213: 9168209679974067972
+    second: _Warrior_SW_91
+  - first:
+      213: -8447520663425740812
+    second: _Warrior_SW_92
+  - first:
+      213: -107559280492753282
+    second: _Warrior_SW_93
+  - first:
+      213: -6240859532136546800
+    second: _Warrior_SW_94
+  - first:
+      213: -519488174898646915
+    second: _Warrior_SW_95
+  - first:
+      213: 6889468583682819954
+    second: _Warrior_SW_96
+  - first:
+      213: -2516833191948257252
+    second: _Warrior_SW_97
+  - first:
+      213: -8594978868917491879
+    second: _Warrior_SW_98
+  - first:
+      213: 7206871812326473533
+    second: _Warrior_SW_99
+  - first:
+      213: 4668565498384669227
+    second: _Warrior_SW_100
+  - first:
+      213: -6637243153229787943
+    second: _Warrior_SW_101
+  - first:
+      213: -6680615922694613449
+    second: _Warrior_SW_102
+  - first:
+      213: 2884326215602366197
+    second: _Warrior_SW_103
+  - first:
+      213: 8708594135528178348
+    second: _Warrior_SW_104
+  - first:
+      213: 7767609266678574567
+    second: _Warrior_SW_105
+  - first:
+      213: 9127125775287712425
+    second: _Warrior_SW_106
+  - first:
+      213: -4989732341085354161
+    second: _Warrior_SW_107
+  - first:
+      213: -3075796325065664245
+    second: _Warrior_SW_108
+  - first:
+      213: 927361912215258095
+    second: _Warrior_SW_109
+  - first:
+      213: -8314110423345615506
+    second: _Warrior_SW_110
+  - first:
+      213: -6231076654918570450
+    second: _Warrior_SW_111
+  - first:
+      213: 2577422210307323266
+    second: _Warrior_SW_112
+  - first:
+      213: 6766684182720967418
+    second: _Warrior_SW_113
+  - first:
+      213: 7252516029587896478
+    second: _Warrior_SW_114
+  - first:
+      213: -7717271539383930649
+    second: _Warrior_SW_115
+  - first:
+      213: 3859759788472010504
+    second: _Warrior_SW_116
+  - first:
+      213: -4135352323942458686
+    second: _Warrior_SW_117
+  - first:
+      213: -5913883934671392034
+    second: _Warrior_SW_118
+  - first:
+      213: 4909628947471339792
+    second: _Warrior_SW_119
+  - first:
+      213: 2255839894290626811
+    second: _Warrior_SW_120
+  - first:
+      213: 7394502042044839251
+    second: _Warrior_SW_121
+  - first:
+      213: -4730777824000039478
+    second: _Warrior_SW_122
+  - first:
+      213: -2697937623305781171
+    second: _Warrior_SW_123
+  - first:
+      213: -5283735801796649359
+    second: _Warrior_SW_124
+  - first:
+      213: -4647111009363295403
+    second: _Warrior_SW_125
+  - first:
+      213: 6344013803051094262
+    second: _Warrior_SW_126
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _Warrior_SW_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063553255df1ec4f0800000000000000
+      internalID: -806672282185018528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a925cb7be2944ac80800000000000000
+      internalID: -8312438547219197286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_2
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd5e524b2e11db90800000000000000
+      internalID: -7218955556552286732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d4c959d27406430800000000000000
+      internalID: 3774094748845624661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_4
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ffc744eaf4abf210800000000000000
+      internalID: 1367868309315768309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1000
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490cef66af2582170800000000000000
+      internalID: 8153858360777556116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4e5fdbc53331800800000000000000
+      internalID: 581865250277942514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_7
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eada5a9e838bc2b00800000000000000
+      internalID: 805220987970104750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_8
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 750
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddc21e2c95ba2660800000000000000
+      internalID: 7361896223283006936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee91d5ae098694c00800000000000000
+      internalID: 885353773371562478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_10
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ab40f3ec9c47010800000000000000
+      internalID: 1185794489563003442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 500
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27c11c4c99523e90800000000000000
+      internalID: -7047471939055401172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3f9d18929993bf0800000000000000
+      internalID: -344075492965878874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_13
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfadd900be221da0800000000000000
+      internalID: -5975662421952581670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_14
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 250
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcb096b6a4277210800000000000000
+      internalID: 1330572513357380855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eeb9560ec8efe390800000000000000
+      internalID: -7786749259132846361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_16
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3802c593c3e2f9c0800000000000000
+      internalID: -3894800298551408579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Warrior_SW_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 450
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e622f7e2f0dcc8a0800000000000000
+      internalID: -6283417638396614936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7f03c1b6b5c60004e8cf6c3a534bba77
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":6.0},"gridSpriteSize":{"x":450.0,"y":250.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _Warrior_SW_0: -806672282185018528
+      _Warrior_SW_1: -8312438547219197286
+      _Warrior_SW_10: 1185794489563003442
+      _Warrior_SW_11: -7047471939055401172
+      _Warrior_SW_12: -344075492965878874
+      _Warrior_SW_13: -5975662421952581670
+      _Warrior_SW_14: 1330572513357380855
+      _Warrior_SW_15: -7786749259132846361
+      _Warrior_SW_16: -3894800298551408579
+      _Warrior_SW_17: -6283417638396614936
+      _Warrior_SW_2: -7218955556552286732
+      _Warrior_SW_3: 3774094748845624661
+      _Warrior_SW_4: 1367868309315768309
+      _Warrior_SW_5: 8153858360777556116
+      _Warrior_SW_6: 581865250277942514
+      _Warrior_SW_7: 805220987970104750
+      _Warrior_SW_8: 7361896223283006936
+      _Warrior_SW_9: 885353773371562478
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

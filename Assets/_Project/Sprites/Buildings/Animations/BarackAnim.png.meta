@@ -1,0 +1,616 @@
+fileFormatVersion: 2
+guid: 1a2a0b220bc44f0428377f3fed6db18b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1353337826187368077
+    second: BarackAnim_0
+  - first:
+      213: 2382413056297961236
+    second: BarackAnim_1
+  - first:
+      213: -6742282005739975796
+    second: BarackAnim_2
+  - first:
+      213: -1123355454850260636
+    second: BarackAnim_3
+  - first:
+      213: -207904052992669578
+    second: BarackAnim_4
+  - first:
+      213: 4368766119098219448
+    second: BarackAnim_5
+  - first:
+      213: -5839018748340976555
+    second: BarackAnim_6
+  - first:
+      213: -2500592304171666648
+    second: BarackAnim_7
+  - first:
+      213: 5069834917810403368
+    second: BarackAnim_8
+  - first:
+      213: -3911364827804623675
+    second: BarackAnim_9
+  - first:
+      213: 8193944167643129437
+    second: BarackAnim_10
+  - first:
+      213: -1231297447677500147
+    second: BarackAnim_11
+  - first:
+      213: -1045455887073885778
+    second: BarackAnim_12
+  - first:
+      213: -4662686592581157382
+    second: BarackAnim_13
+  - first:
+      213: 7889753190610456924
+    second: BarackAnim_14
+  - first:
+      213: -1094211343669833594
+    second: BarackAnim_15
+  - first:
+      213: -1043848298366354795
+    second: BarackAnim_16
+  - first:
+      213: -1037154504630974866
+    second: BarackAnim_17
+  - first:
+      213: -1832965923285406831
+    second: BarackAnim_18
+  - first:
+      213: 1638546361304655437
+    second: BarackAnim_19
+  - first:
+      213: -6885308358052309558
+    second: BarackAnim_20
+  - first:
+      213: -5504182893720976186
+    second: BarackAnim_21
+  - first:
+      213: -6597691593849445286
+    second: BarackAnim_22
+  - first:
+      213: -8763574934625283207
+    second: BarackAnim_23
+  - first:
+      213: 1163864360494664706
+    second: BarackAnim_24
+  - first:
+      213: 473721517123440838
+    second: BarackAnim_25
+  - first:
+      213: 1177843891983726129
+    second: BarackAnim_26
+  - first:
+      213: -1706895979746116703
+    second: BarackAnim_27
+  - first:
+      213: 1600888178001059019
+    second: BarackAnim_28
+  - first:
+      213: 2726083900028557972
+    second: BarackAnim_29
+  - first:
+      213: 8822198687200204160
+    second: BarackAnim_30
+  - first:
+      213: 384202290248790135
+    second: BarackAnim_31
+  - first:
+      213: 4216027461129623339
+    second: BarackAnim_32
+  - first:
+      213: 6679623320411859638
+    second: BarackAnim_33
+  - first:
+      213: -5180092648733570626
+    second: BarackAnim_34
+  - first:
+      213: 6580869359170226798
+    second: BarackAnim_35
+  - first:
+      213: 319806982450005555
+    second: BarackAnim_36
+  - first:
+      213: 4153024120428075520
+    second: BarackAnim_37
+  - first:
+      213: -8482952174833794121
+    second: BarackAnim_38
+  - first:
+      213: -2247617663344911769
+    second: BarackAnim_39
+  - first:
+      213: -6609066858206447724
+    second: BarackAnim_40
+  - first:
+      213: -2310860334523358342
+    second: BarackAnim_41
+  - first:
+      213: 4968494265024063009
+    second: BarackAnim_42
+  - first:
+      213: -7508180800131678034
+    second: BarackAnim_43
+  - first:
+      213: 2492227476315580834
+    second: BarackAnim_44
+  - first:
+      213: 7664407096656590313
+    second: BarackAnim_45
+  - first:
+      213: -1165016483523398730
+    second: BarackAnim_46
+  - first:
+      213: -2105034126018447021
+    second: BarackAnim_47
+  - first:
+      213: -1731259057987764607
+    second: BarackAnim_48
+  - first:
+      213: -5264771019531597305
+    second: BarackAnim_49
+  - first:
+      213: -5872155978715183168
+    second: BarackAnim_50
+  - first:
+      213: 3034621882293331225
+    second: BarackAnim_51
+  - first:
+      213: 3679199923424962614
+    second: BarackAnim_52
+  - first:
+      213: 2371338183370191716
+    second: BarackAnim_53
+  - first:
+      213: -1312074758034896735
+    second: BarackAnim_54
+  - first:
+      213: -1690382649289113088
+    second: BarackAnim_55
+  - first:
+      213: -5318401749419420915
+    second: BarackAnim_56
+  - first:
+      213: -3606880853859740543
+    second: BarackAnim_57
+  - first:
+      213: -8707925186871289305
+    second: BarackAnim_58
+  - first:
+      213: -2468142513646771918
+    second: BarackAnim_59
+  - first:
+      213: -8393787578751352886
+    second: BarackAnim_60
+  - first:
+      213: 6264860780317422099
+    second: BarackAnim_61
+  - first:
+      213: -5667342659312266808
+    second: BarackAnim_62
+  - first:
+      213: 8126418229446390776
+    second: BarackAnim_63
+  - first:
+      213: -6397111498131886928
+    second: BarackAnim_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BarackAnim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d865ff6259508c210800000000000000
+      internalID: 1353337826187368077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41784e85d08001120800000000000000
+      internalID: 2382413056297961236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b4c58ec3a9e62a0800000000000000
+      internalID: -6742282005739975796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46127256a2a0960f0800000000000000
+      internalID: -1123355454850260636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67802068d506d1df0800000000000000
+      internalID: -207904052992669578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb7c9b73a9f0ac30800000000000000
+      internalID: 4368766119098219448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5544a448263a7fea0800000000000000
+      internalID: -5839018748340976555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_7
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823b5cd4c8c1c4dd0800000000000000
+      internalID: -2500592304171666648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_8
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828f5f12ffbab5640800000000000000
+      internalID: 5069834917810403368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc9fb3996a08b9c0800000000000000
+      internalID: -3911364827804623675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_10
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56a0cd9eccb6b170800000000000000
+      internalID: 8193944167643129437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BarackAnim_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d05665abe7d89eee0800000000000000
+      internalID: -1231297447677500147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 626a04b369025cb45bea4b69130904dc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      BarackAnim_0: 1353337826187368077
+      BarackAnim_1: 2382413056297961236
+      BarackAnim_10: 8193944167643129437
+      BarackAnim_11: -1231297447677500147
+      BarackAnim_2: -6742282005739975796
+      BarackAnim_3: -1123355454850260636
+      BarackAnim_4: -207904052992669578
+      BarackAnim_5: 4368766119098219448
+      BarackAnim_6: -5839018748340976555
+      BarackAnim_7: -2500592304171666648
+      BarackAnim_8: 5069834917810403368
+      BarackAnim_9: -3911364827804623675
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

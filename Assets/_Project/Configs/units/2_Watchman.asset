@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e510b198bbe64e45b47825028f47a70, type: 3}
+  m_Name: 2_Watchman
+  m_EditorClassIdentifier: Game.Config::Game.Config.ProfessionConfig
+  name: "\u0414\u041E\u0417\u041E\u0420\u041D\u042B\u0419"
+  canWork: 0
+  isCombat: 1
+  maxHp: 12
+  moveSpeed: 2.5
+  visionRange: 6
+  patrolRadius: 2
+  attackDamage: 2
+  attackRange: 3
+  attackCooldown: 1.5
+  upkeepFood: 1
+  upkeepGold: 1
+  goldPocketFraction: 0.5

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbafe474becae0419ae3afbfac2a93b, type: 3}
+  m_Name: ConfigRoot
+  m_EditorClassIdentifier: Game.Config::Game.Config.ConfigRoot
+  mapGenConfig: {fileID: 11400000, guid: 07f949dbdda828b4781b33e4260ee7cc, type: 2}
+  roadConfig: {fileID: 11400000, guid: 8b548ccb37508ac448a1801f73df72d5, type: 2}
+  viewConfig: {fileID: 11400000, guid: b221443751a45164b97a7c0152125e7c, type: 2}
+  ruleConfig: {fileID: 11400000, guid: fd3175340dad09a489ec5a68cc1b067c, type: 2}
+  economyConfig: {fileID: 11400000, guid: 94b2a8641b5599649aab106f8581db94, type: 2}
+  resourceConfig: {fileID: 11400000, guid: 01c9c868b352d994c93aef8352e43bda, type: 2}
+  professionConfig: {fileID: 0}
+  buildings:
+  - {fileID: 11400000, guid: b8b3b383065238d41994226fbfea413e, type: 2}
+  - {fileID: 11400000, guid: 8f562416a867efc4cb35ff06bf2d90e9, type: 2}
+  - {fileID: 11400000, guid: 703ae098d77f71c4983bd5be481575ed, type: 2}
+  - {fileID: 11400000, guid: 807bd1b764e5f784caaef971263d859f, type: 2}
+  - {fileID: 11400000, guid: 8a00a6c7df17e2740a705e9a3b75e929, type: 2}
+  - {fileID: 11400000, guid: 2208d85b91a25b942bb84cc898e76f59, type: 2}
+  - {fileID: 11400000, guid: 6724ad9d88263db4184ad41ad16e1116, type: 2}
+  - {fileID: 11400000, guid: fc7de3fed17f96e4b99c38dd4fca1f61, type: 2}
+  - {fileID: 11400000, guid: 6df55bc463d36de4ab42c025c903a74f, type: 2}
+  - {fileID: 11400000, guid: df56b2ee45fe9a24ebecc25e2b17d23f, type: 2}
+  biomes:
+  - {fileID: 11400000, guid: 983bc13a1d03f3042a7256c492c0249c, type: 2}
+  - {fileID: 11400000, guid: 79ed6cb3f062e5a4a8f45b5262fe008d, type: 2}
+  - {fileID: 11400000, guid: 16dd81112f33ddb4198c6a3f1253640b, type: 2}
+  - {fileID: 11400000, guid: 04af1de705db47849919359d81ab960e, type: 2}
+  - {fileID: 11400000, guid: c6ba945506f6b0c4ebf11d6523ea7181, type: 2}
+  - {fileID: 11400000, guid: e5cbd5699f01bad49ab97335cd723b35, type: 2}
+  roadSpriteConfig: {fileID: 11400000, guid: 435288a166c8936449cc9ac2d8491339, type: 2}
+  hudConfig: {fileID: 11400000, guid: c352aff50efbd304d9d8fd843baeba54, type: 2}
+  professions:
+  - {fileID: 11400000, guid: 76c705b9a30648c4fa9587cccd4a49de, type: 2}
+  - {fileID: 11400000, guid: c02528bfaa5df834082f1954b0adcc61, type: 2}
+  - {fileID: 11400000, guid: 714c4edc324f2ae4dad63ade0d0f7888, type: 2}
+  enemyProfession: {fileID: 11400000, guid: 1fefe6e5ab5f8824ca260e74fc6096d4, type: 2}

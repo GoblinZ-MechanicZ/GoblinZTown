@@ -1,0 +1,123 @@
+using System.Collections.Generic;
+using Game.Config;
+using Game.Contracts;
+
+namespace Game.Entities
+{
+    public struct DamageTicket
+    {
+        public int buildingId;
+        public int amount;
+    }
+
+    /// <summary>Реестр сущностей забега. Зависит только от Contracts и Config.</summary>
+    public sealed class EntityRegistry
+    {
+        private int _nextBuildingId = 1;
+        private int _nextUnitId = 1;
+        private int _nextLootId = 1;
+
+        public readonly Dictionary<int, RuntimeBuilding> buildings = new Dictionary<int, RuntimeBuilding>();
+        public readonly Dictionary<int, RuntimeUnit> units = new Dictionary<int, RuntimeUnit>();
+        public readonly List<LootEntity> loots = new List<LootEntity>();
+        public readonly List<DamageTicket> buildingDamageQueue = new List<DamageTicket>();
+
+        public ConfigRoot config;
+        public MapState map;
+        public int townHallId = -1;
+
+        /// <summary>Профессии из GameBootstrap — приоритетнее конфига, чтобы не мутировать SO (P1).</summary>
+        public ProfessionConfig[] professions;
+
+        public IEnumerable<RuntimeBuilding> AliveBuildings()
+        {
+            foreach (var b in buildings.Values)
+                if (b != null && b.IsAlive) yield return b;
+        }
+
+        public IEnumerable<RuntimeUnit> AliveUnits()
+        {
+            foreach (var u in units.Values)
+                if (u != null && !u.IsDead) yield return u;
+        }
+
+        public int NewBuildingId() => _nextBuildingId++;
+        public int NewUnitId() => _nextUnitId++;
+        public int NewLootId() => _nextLootId++;
+
+        public RuntimeBuilding TownHall =>
+            townHallId >= 0 && buildings.TryGetValue(townHallId, out var b) ? b : null;
+
+        /// <summary>Настройки профессии: сначала массив из Bootstrap, затем каталог ConfigRoot.</summary>
+        public ProfessionConfig ProfessionOf(ProfessionId id)
+        {
+            int i = (int)id;
+            if (professions != null && i >= 0 && i < professions.Length && professions[i] != null)
+                return professions[i];
+
+            return config != null ? config.Profession(id) : null;
+        }
+
+        /// <summary>Настройки врага: отдельный ассет, иначе профессия воина.</summary>
+        public ProfessionConfig EnemyProfession
+        {
+            get
+            {
+                if (config != null && config.enemyProfession != null) return config.enemyProfession;
+                return ProfessionOf(ProfessionId.Warrior);
+            }
+        }
+
+        public RuntimeBuilding BuildingAt(GridPos p)
+        {
+            if (map == null || !map.InBounds(p.x, p.y)) return null;
+
+            var t = map.Get(p);
+            if (t.buildingId < 0) return null;
+
+            return buildings.TryGetValue(t.buildingId, out var b) && b.IsAlive ? b : null;
+        }
+
+        public RuntimeUnit UnitAt(GridPos p)
+        {
+            if (map == null || !map.InBounds(p.x, p.y)) return null;
+
+            var t = map.Get(p);
+            if (t.unitId < 0) return null;
+
+            return units.TryGetValue(t.unitId, out var u) && !u.IsDead ? u : null;
+        }
+
+        public void MoveUnit(RuntimeUnit u, GridPos to)
+        {
+            var from = map.Get(u.cell);
+            if (from.unitId == u.id) from.unitId = -1;
+
+            u.cell = to;
+            map.Get(to).unitId = u.id;
+        }
+
+        public void RegisterBuilding(RuntimeBuilding b)
+        {
+            buildings[b.id] = b;
+            map.Get(b.cell).buildingId = b.id;
+            if (b.cfg.isTownHall) townHallId = b.id;
+        }
+
+        public void RegisterUnit(RuntimeUnit u)
+        {
+            units[u.id] = u;
+            map.Get(u.cell).unitId = u.id;
+        }
+
+        /// <summary>Снимает юнита с клетки и из реестра (смерть, расход в казарме).</summary>
+        public void RemoveUnit(RuntimeUnit u)
+        {
+            if (u == null) return;
+
+            var tile = map.Get(u.cell);
+            if (tile.unitId == u.id) tile.unitId = -1;
+            units.Remove(u.id);
+        }
+    }
+}

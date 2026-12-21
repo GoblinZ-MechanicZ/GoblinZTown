@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b8ac8cc25e0a248a35dca79650b3c7, type: 3}
+  m_Name: 7_Barrack
+  m_EditorClassIdentifier: Game.Config::Game.Config.BuildingConfig
+  id: 7
+  displayName: "\u0422\u0420\u0415\u041D\u0418\u0420\u041E\u0412\u041E\u041D\u042B\u0419
+    \u0426\u0415\u041D\u0422\u0420"
+  isTownHall: 0
+  category: 2
+  maxHp: 90
+  destructionTime: 0.5
+  repairSpeed: 10
+  productionMode: 0
+  hasProducedResource: 0
+  producedResource: 0
+  hasProducedUnit: 1
+  producedUnit: 1
+  buildCost:
+  - resource: 1
+    amount: 5
+  - resource: 0
+    amount: 20
+  productionCost:
+  - resource: 3
+    amount: 5
+  consumesWorker: 1
+  stopAfterProducedUnit: 1
+  productionTime: 15
+  maxStock: 50
+  hasWorkerProfession: 1
+  workerProfession: 0
+  hasGatherResource: 0
+  gatherResource: 0
+  hasMaxResourceRange: 0
+  maxResourceRange: 6
+  hasMaxDistanceFromTownHall: 0
+  maxDistanceFromTownHall: 0
+  allowedBiomes: 0100000002000000
+  harvestOnBuild: 0
+  attackDamage: 0
+  attackRange: 4
+  attackCooldown: 1
+  visionRange: 4
+  attackRequiresWorker: 0
+  isWall: 0
+  hasUpgrade: 0
+  upgradeTo: -1
+  upgradeCost: []

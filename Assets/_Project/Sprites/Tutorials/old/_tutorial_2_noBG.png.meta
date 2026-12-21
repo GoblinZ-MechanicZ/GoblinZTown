@@ -1,0 +1,5889 @@
+fileFormatVersion: 2
+guid: 9979ce186ec443d438e9d9b0ab95e19d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1220110841856113771
+    second: _tutorial_2_noBG_0
+  - first:
+      213: -9199791942280315271
+    second: _tutorial_2_noBG_1
+  - first:
+      213: 3483977440337799679
+    second: _tutorial_2_noBG_2
+  - first:
+      213: 5233526622700875985
+    second: _tutorial_2_noBG_3
+  - first:
+      213: -1505410017713266422
+    second: _tutorial_2_noBG_4
+  - first:
+      213: -4874094637608036009
+    second: _tutorial_2_noBG_5
+  - first:
+      213: -2969052201303948464
+    second: _tutorial_2_noBG_6
+  - first:
+      213: -1760493745425759942
+    second: _tutorial_2_noBG_7
+  - first:
+      213: 5023574454849347287
+    second: _tutorial_2_noBG_8
+  - first:
+      213: 3409556061818991004
+    second: _tutorial_2_noBG_9
+  - first:
+      213: 2613517548771197441
+    second: _tutorial_2_noBG_10
+  - first:
+      213: 3671631984355695486
+    second: _tutorial_2_noBG_11
+  - first:
+      213: 4032267645425106469
+    second: _tutorial_2_noBG_12
+  - first:
+      213: -1731755487068860261
+    second: _tutorial_2_noBG_13
+  - first:
+      213: 8254781143249919655
+    second: _tutorial_2_noBG_14
+  - first:
+      213: 2371139241937971936
+    second: _tutorial_2_noBG_15
+  - first:
+      213: 5669933963356788144
+    second: _tutorial_2_noBG_16
+  - first:
+      213: 113834520247511986
+    second: _tutorial_2_noBG_17
+  - first:
+      213: -9132165505756156374
+    second: _tutorial_2_noBG_18
+  - first:
+      213: 2935495656886668543
+    second: _tutorial_2_noBG_19
+  - first:
+      213: -8220877855082185629
+    second: _tutorial_2_noBG_20
+  - first:
+      213: 5578872539614920500
+    second: _tutorial_2_noBG_21
+  - first:
+      213: -4317914104181943401
+    second: _tutorial_2_noBG_22
+  - first:
+      213: 6649541547202108866
+    second: _tutorial_2_noBG_23
+  - first:
+      213: -2480490046745584002
+    second: _tutorial_2_noBG_24
+  - first:
+      213: -5552361199829173966
+    second: _tutorial_2_noBG_25
+  - first:
+      213: 1288709198359460086
+    second: _tutorial_2_noBG_26
+  - first:
+      213: 3883044812758715292
+    second: _tutorial_2_noBG_27
+  - first:
+      213: -3652644628563901126
+    second: _tutorial_2_noBG_28
+  - first:
+      213: 6711211880847372096
+    second: _tutorial_2_noBG_29
+  - first:
+      213: 1705268381740885067
+    second: _tutorial_2_noBG_30
+  - first:
+      213: -2667660828399262819
+    second: _tutorial_2_noBG_31
+  - first:
+      213: 2985183673520235809
+    second: _tutorial_2_noBG_32
+  - first:
+      213: -3820299484684729956
+    second: _tutorial_2_noBG_33
+  - first:
+      213: 2565117546864573917
+    second: _tutorial_2_noBG_34
+  - first:
+      213: 8100147494044369459
+    second: _tutorial_2_noBG_35
+  - first:
+      213: 34799209196832294
+    second: _tutorial_2_noBG_36
+  - first:
+      213: -8023492777994207017
+    second: _tutorial_2_noBG_37
+  - first:
+      213: 3724158918872778164
+    second: _tutorial_2_noBG_38
+  - first:
+      213: 636157330691667097
+    second: _tutorial_2_noBG_39
+  - first:
+      213: -9092049861756674358
+    second: _tutorial_2_noBG_40
+  - first:
+      213: 8705178379096285260
+    second: _tutorial_2_noBG_41
+  - first:
+      213: -1908447483567124953
+    second: _tutorial_2_noBG_42
+  - first:
+      213: 1317707797891312689
+    second: _tutorial_2_noBG_43
+  - first:
+      213: -8291680787302962895
+    second: _tutorial_2_noBG_44
+  - first:
+      213: -5071257904815960059
+    second: _tutorial_2_noBG_45
+  - first:
+      213: 2557297054133202751
+    second: _tutorial_2_noBG_46
+  - first:
+      213: -4384887223326491728
+    second: _tutorial_2_noBG_47
+  - first:
+      213: -1574448206205609817
+    second: _tutorial_2_noBG_48
+  - first:
+      213: -5645180108856219002
+    second: _tutorial_2_noBG_49
+  - first:
+      213: -8999486521157422530
+    second: _tutorial_2_noBG_50
+  - first:
+      213: -4094963708581835502
+    second: _tutorial_2_noBG_51
+  - first:
+      213: -126329953121730290
+    second: _tutorial_2_noBG_52
+  - first:
+      213: -5035314503496874514
+    second: _tutorial_2_noBG_53
+  - first:
+      213: -6980136577596809942
+    second: _tutorial_2_noBG_54
+  - first:
+      213: 1108050287900356823
+    second: _tutorial_2_noBG_55
+  - first:
+      213: 5837535332002979343
+    second: _tutorial_2_noBG_56
+  - first:
+      213: -8755553136447212569
+    second: _tutorial_2_noBG_57
+  - first:
+      213: -4927709429535387836
+    second: _tutorial_2_noBG_58
+  - first:
+      213: 2237279406199933649
+    second: _tutorial_2_noBG_59
+  - first:
+      213: -467652258383153222
+    second: _tutorial_2_noBG_60
+  - first:
+      213: 1581728714483693001
+    second: _tutorial_2_noBG_61
+  - first:
+      213: -8953147359841294679
+    second: _tutorial_2_noBG_62
+  - first:
+      213: 3939673055971938682
+    second: _tutorial_2_noBG_63
+  - first:
+      213: 372714097695395441
+    second: _tutorial_2_noBG_64
+  - first:
+      213: -7549180436745837739
+    second: _tutorial_2_noBG_65
+  - first:
+      213: -3030615052303007989
+    second: _tutorial_2_noBG_66
+  - first:
+      213: 4213336499053305911
+    second: _tutorial_2_noBG_67
+  - first:
+      213: 6436867572612081484
+    second: _tutorial_2_noBG_68
+  - first:
+      213: -813730209685967815
+    second: _tutorial_2_noBG_69
+  - first:
+      213: -1832247514746609979
+    second: _tutorial_2_noBG_70
+  - first:
+      213: -6488745018095886403
+    second: _tutorial_2_noBG_71
+  - first:
+      213: -7206583557016873477
+    second: _tutorial_2_noBG_72
+  - first:
+      213: 6925142204734378342
+    second: _tutorial_2_noBG_73
+  - first:
+      213: 8868255700524615914
+    second: _tutorial_2_noBG_74
+  - first:
+      213: 262633475818024491
+    second: _tutorial_2_noBG_75
+  - first:
+      213: 4121978683753130479
+    second: _tutorial_2_noBG_76
+  - first:
+      213: -8844461035361799278
+    second: _tutorial_2_noBG_77
+  - first:
+      213: 3944249380835697851
+    second: _tutorial_2_noBG_78
+  - first:
+      213: -5503673802258188908
+    second: _tutorial_2_noBG_79
+  - first:
+      213: 194805718478161906
+    second: _tutorial_2_noBG_80
+  - first:
+      213: 5997623408662745207
+    second: _tutorial_2_noBG_81
+  - first:
+      213: -816248620429167192
+    second: _tutorial_2_noBG_82
+  - first:
+      213: 2031319519728887593
+    second: _tutorial_2_noBG_83
+  - first:
+      213: -3808681364885709709
+    second: _tutorial_2_noBG_84
+  - first:
+      213: -7917430469819434114
+    second: _tutorial_2_noBG_85
+  - first:
+      213: 5438817313758963343
+    second: _tutorial_2_noBG_86
+  - first:
+      213: 2329827678060858533
+    second: _tutorial_2_noBG_87
+  - first:
+      213: -2791052212981139549
+    second: _tutorial_2_noBG_88
+  - first:
+      213: 5884039954698847150
+    second: _tutorial_2_noBG_89
+  - first:
+      213: 1395599869993950022
+    second: _tutorial_2_noBG_90
+  - first:
+      213: 6468466831520919164
+    second: _tutorial_2_noBG_91
+  - first:
+      213: 2859267937229868124
+    second: _tutorial_2_noBG_92
+  - first:
+      213: 7976135996673221276
+    second: _tutorial_2_noBG_93
+  - first:
+      213: -2049050006071772207
+    second: _tutorial_2_noBG_94
+  - first:
+      213: 1469553648360088789
+    second: _tutorial_2_noBG_95
+  - first:
+      213: 7932401860324718951
+    second: _tutorial_2_noBG_96
+  - first:
+      213: 3351280179642044738
+    second: _tutorial_2_noBG_97
+  - first:
+      213: 6998950096390892612
+    second: _tutorial_2_noBG_98
+  - first:
+      213: 2797106197324472388
+    second: _tutorial_2_noBG_99
+  - first:
+      213: 6244384489613195930
+    second: _tutorial_2_noBG_100
+  - first:
+      213: -5427292022158834106
+    second: _tutorial_2_noBG_101
+  - first:
+      213: -4442940546139492658
+    second: _tutorial_2_noBG_102
+  - first:
+      213: 6769199052616353008
+    second: _tutorial_2_noBG_103
+  - first:
+      213: -7587757857528120038
+    second: _tutorial_2_noBG_104
+  - first:
+      213: -3268650344859110440
+    second: _tutorial_2_noBG_105
+  - first:
+      213: 698267086157127943
+    second: _tutorial_2_noBG_106
+  - first:
+      213: 7592003711621964701
+    second: _tutorial_2_noBG_107
+  - first:
+      213: 170897347273030116
+    second: _tutorial_2_noBG_108
+  - first:
+      213: -9085891217427752668
+    second: _tutorial_2_noBG_109
+  - first:
+      213: 1023796345225878185
+    second: _tutorial_2_noBG_110
+  - first:
+      213: 6655752289180023434
+    second: _tutorial_2_noBG_111
+  - first:
+      213: 2625774545195936305
+    second: _tutorial_2_noBG_112
+  - first:
+      213: -5380749496032710224
+    second: _tutorial_2_noBG_113
+  - first:
+      213: 5335451522206107606
+    second: _tutorial_2_noBG_114
+  - first:
+      213: 4356279145329177050
+    second: _tutorial_2_noBG_115
+  - first:
+      213: -1045508596190196900
+    second: _tutorial_2_noBG_116
+  - first:
+      213: 3945974399580067705
+    second: _tutorial_2_noBG_117
+  - first:
+      213: -4937126443807434145
+    second: _tutorial_2_noBG_118
+  - first:
+      213: -690442133001996240
+    second: _tutorial_2_noBG_119
+  - first:
+      213: -8628067746286190331
+    second: _tutorial_2_noBG_120
+  - first:
+      213: 26313288390714133
+    second: _tutorial_2_noBG_121
+  - first:
+      213: -1736741331486561803
+    second: _tutorial_2_noBG_122
+  - first:
+      213: 1826686352097019219
+    second: _tutorial_2_noBG_123
+  - first:
+      213: 1695100094284206922
+    second: _tutorial_2_noBG_124
+  - first:
+      213: 8333533754297783688
+    second: _tutorial_2_noBG_125
+  - first:
+      213: -6999915556834554623
+    second: _tutorial_2_noBG_126
+  - first:
+      213: -7970303817720335975
+    second: _tutorial_2_noBG_127
+  - first:
+      213: -3404497713616287733
+    second: _tutorial_2_noBG_128
+  - first:
+      213: -4024417720296276817
+    second: _tutorial_2_noBG_129
+  - first:
+      213: -7575494663057184108
+    second: _tutorial_2_noBG_130
+  - first:
+      213: -4056893185147243451
+    second: _tutorial_2_noBG_131
+  - first:
+      213: 3528147422753873870
+    second: _tutorial_2_noBG_132
+  - first:
+      213: 7327847739996949201
+    second: _tutorial_2_noBG_133
+  - first:
+      213: 4630783654557419099
+    second: _tutorial_2_noBG_134
+  - first:
+      213: 8541306988241563421
+    second: _tutorial_2_noBG_135
+  - first:
+      213: -3945346197278741963
+    second: _tutorial_2_noBG_136
+  - first:
+      213: 1998559351323538752
+    second: _tutorial_2_noBG_137
+  - first:
+      213: -6294219582594159773
+    second: _tutorial_2_noBG_138
+  - first:
+      213: -8812049859074089219
+    second: _tutorial_2_noBG_139
+  - first:
+      213: -3301878822002244741
+    second: _tutorial_2_noBG_140
+  - first:
+      213: 335539341660792275
+    second: _tutorial_2_noBG_141
+  - first:
+      213: 7510747954094863683
+    second: _tutorial_2_noBG_142
+  - first:
+      213: 8829671835240636026
+    second: _tutorial_2_noBG_143
+  - first:
+      213: 4828707717589371184
+    second: _tutorial_2_noBG_144
+  - first:
+      213: -3766992411559055174
+    second: _tutorial_2_noBG_145
+  - first:
+      213: 2147295785098856866
+    second: _tutorial_2_noBG_146
+  - first:
+      213: -2120043457665366980
+    second: _tutorial_2_noBG_147
+  - first:
+      213: -2865295880343182368
+    second: _tutorial_2_noBG_148
+  - first:
+      213: 3694574728391815974
+    second: _tutorial_2_noBG_149
+  - first:
+      213: -5446884097273688156
+    second: _tutorial_2_noBG_150
+  - first:
+      213: 4795998705415957323
+    second: _tutorial_2_noBG_151
+  - first:
+      213: 6053890434542239964
+    second: _tutorial_2_noBG_152
+  - first:
+      213: 4026440620686004984
+    second: _tutorial_2_noBG_153
+  - first:
+      213: -4839446427404597937
+    second: _tutorial_2_noBG_154
+  - first:
+      213: -8558718558538174440
+    second: _tutorial_2_noBG_155
+  - first:
+      213: -5418628440402651823
+    second: _tutorial_2_noBG_156
+  - first:
+      213: -8036035121173135868
+    second: _tutorial_2_noBG_157
+  - first:
+      213: 1536068036261332471
+    second: _tutorial_2_noBG_158
+  - first:
+      213: -2675235103746326917
+    second: _tutorial_2_noBG_159
+  - first:
+      213: -2806256219351789881
+    second: _tutorial_2_noBG_160
+  - first:
+      213: 9191863459400743118
+    second: _tutorial_2_noBG_161
+  - first:
+      213: -5657585031242958289
+    second: _tutorial_2_noBG_162
+  - first:
+      213: 6124836423937975940
+    second: _tutorial_2_noBG_163
+  - first:
+      213: -4661043894456755436
+    second: _tutorial_2_noBG_164
+  - first:
+      213: 1688075212917908868
+    second: _tutorial_2_noBG_165
+  - first:
+      213: 6518587383266407085
+    second: _tutorial_2_noBG_166
+  - first:
+      213: 3354055906075987618
+    second: _tutorial_2_noBG_167
+  - first:
+      213: -8165462054881288996
+    second: _tutorial_2_noBG_168
+  - first:
+      213: 1314867157923426445
+    second: _tutorial_2_noBG_169
+  - first:
+      213: -257853291268391422
+    second: _tutorial_2_noBG_170
+  - first:
+      213: 1186251565274825096
+    second: _tutorial_2_noBG_171
+  - first:
+      213: -7619796972523932395
+    second: _tutorial_2_noBG_172
+  - first:
+      213: -684427318947957701
+    second: _tutorial_2_noBG_173
+  - first:
+      213: 1606413787970608794
+    second: _tutorial_2_noBG_174
+  - first:
+      213: 1877900213294991326
+    second: _tutorial_2_noBG_175
+  - first:
+      213: 5873175386810306305
+    second: _tutorial_2_noBG_176
+  - first:
+      213: -1689687273975553086
+    second: _tutorial_2_noBG_177
+  - first:
+      213: -5957791221638492692
+    second: _tutorial_2_noBG_178
+  - first:
+      213: -3255394389156944232
+    second: _tutorial_2_noBG_179
+  - first:
+      213: -3418968774422408749
+    second: _tutorial_2_noBG_180
+  - first:
+      213: 8575622572133210578
+    second: _tutorial_2_noBG_181
+  - first:
+      213: 5711815581515788264
+    second: _tutorial_2_noBG_182
+  - first:
+      213: 3179777733828654453
+    second: _tutorial_2_noBG_183
+  - first:
+      213: 712493779317340581
+    second: _tutorial_2_noBG_184
+  - first:
+      213: -4538123925313951846
+    second: _tutorial_2_noBG_185
+  - first:
+      213: -2866123702480289603
+    second: _tutorial_2_noBG_186
+  - first:
+      213: 6556422299473863436
+    second: _tutorial_2_noBG_187
+  - first:
+      213: 3946444660945306611
+    second: _tutorial_2_noBG_188
+  - first:
+      213: 785077721397602308
+    second: _tutorial_2_noBG_189
+  - first:
+      213: -8768343943577609447
+    second: _tutorial_2_noBG_190
+  - first:
+      213: 6817885127329904310
+    second: _tutorial_2_noBG_191
+  - first:
+      213: -4340573151070491250
+    second: _tutorial_2_noBG_192
+  - first:
+      213: -270655028741998953
+    second: _tutorial_2_noBG_193
+  - first:
+      213: -3122848699421995248
+    second: _tutorial_2_noBG_194
+  - first:
+      213: 3680048781972848427
+    second: _tutorial_2_noBG_195
+  - first:
+      213: 4035379268163350878
+    second: _tutorial_2_noBG_196
+  - first:
+      213: -3976907791037452438
+    second: _tutorial_2_noBG_197
+  - first:
+      213: 417069636292975887
+    second: _tutorial_2_noBG_198
+  - first:
+      213: 3361997857532735835
+    second: _tutorial_2_noBG_199
+  - first:
+      213: -9073361174426307559
+    second: _tutorial_2_noBG_200
+  - first:
+      213: -1963355470074056687
+    second: _tutorial_2_noBG_201
+  - first:
+      213: 5226213080510228363
+    second: _tutorial_2_noBG_202
+  - first:
+      213: 3761529601014789224
+    second: _tutorial_2_noBG_203
+  - first:
+      213: 24618063448230278
+    second: _tutorial_2_noBG_204
+  - first:
+      213: -6283569808107920790
+    second: _tutorial_2_noBG_205
+  - first:
+      213: -270029562824226158
+    second: _tutorial_2_noBG_206
+  - first:
+      213: 9130415011543058334
+    second: _tutorial_2_noBG_207
+  - first:
+      213: -1901472208339006141
+    second: _tutorial_2_noBG_208
+  - first:
+      213: -5934702770960388087
+    second: _tutorial_2_noBG_209
+  - first:
+      213: -31778486099180004
+    second: _tutorial_2_noBG_210
+  - first:
+      213: -3400746195773153708
+    second: _tutorial_2_noBG_211
+  - first:
+      213: 1858219077666432155
+    second: _tutorial_2_noBG_212
+  - first:
+      213: 8404764965270131289
+    second: _tutorial_2_noBG_213
+  - first:
+      213: -1545900325589866444
+    second: _tutorial_2_noBG_214
+  - first:
+      213: -2086593905417851045
+    second: _tutorial_2_noBG_215
+  - first:
+      213: 1830578884077468638
+    second: _tutorial_2_noBG_216
+  - first:
+      213: -3697664489016751218
+    second: _tutorial_2_noBG_217
+  - first:
+      213: 1301914581585503635
+    second: _tutorial_2_noBG_218
+  - first:
+      213: 7765602350966434753
+    second: _tutorial_2_noBG_219
+  - first:
+      213: 41143531837987060
+    second: _tutorial_2_noBG_220
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 939
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593409c57ab411fe0800000000000000
+      internalID: -1220110841856113771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_1
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 946
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e71e898f5c35080800000000000000
+      internalID: -9199791942280315271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_2
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 884
+        width: 37
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff92fc8e503995030800000000000000
+      internalID: 3483977440337799679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_3
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 949
+        width: 42
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0b2a42cb831a840800000000000000
+      internalID: 5233526622700875985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_4
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 949
+        width: 26
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01e2ec9095bb1be0800000000000000
+      internalID: -1505410017713266422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_5
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 890
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7599cbb40ccbb5cb0800000000000000
+      internalID: -4874094637608036009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_6
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 894
+        width: 40
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053cfade0cecbc6d0800000000000000
+      internalID: -2969052201303948464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_7
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 896
+        width: 41
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31c99a14487197e0800000000000000
+      internalID: -1760493745425759942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_8
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 898
+        width: 34
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de9504c95257b540800000000000000
+      internalID: 5023574454849347287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_9
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 905
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9130827c2d215f20800000000000000
+      internalID: 3409556061818991004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 881
+        width: 38
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102c1c41d54154420800000000000000
+      internalID: 2613517548771197441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_11
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 883
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bdb7d26d144f230800000000000000
+      internalID: 3671631984355695486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_12
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 887
+        width: 39
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e3dd44f0e75f730800000000000000
+      internalID: 4032267645425106469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_13
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 888
+        width: 35
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b905d6b4f8197f7e0800000000000000
+      internalID: -1731755487068860261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_14
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 892
+        width: 36
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae110ec6bfde8270800000000000000
+      internalID: 8254781143249919655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_15
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 861
+        width: 370
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eaa3b4e39af7e020800000000000000
+      internalID: 2371139241937971936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_16
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 774
+        width: 19
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5ddc926e6afae40800000000000000
+      internalID: 5669933963356788144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_17
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 819
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bba78e94eb649100800000000000000
+      internalID: 113834520247511986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_18
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 817
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e24575bd7044180800000000000000
+      internalID: -9132165505756156374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_19
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 818
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc8e6c3fb9fcb820800000000000000
+      internalID: 2935495656886668543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_20
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 819
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c73f9952399ed80800000000000000
+      internalID: -8220877855082185629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_21
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 819
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fbde244032c6d40800000000000000
+      internalID: 5578872539614920500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_22
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 831
+        width: 30
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7931691efffa314c0800000000000000
+      internalID: -4317914104181943401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_23
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 810
+        width: 105
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cdde207ecae74c50800000000000000
+      internalID: 6649541547202108866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_24
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 776
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e56d6d177839dd0800000000000000
+      internalID: -2480490046745584002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_25
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 774
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239358b08ec02f2b0800000000000000
+      internalID: -5552361199829173966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_26
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 774
+        width: 52
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f87ef2203a62e110800000000000000
+      internalID: 1288709198359460086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_27
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 774
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b08671fa853e530800000000000000
+      internalID: 3883044812758715292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_28
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 777
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35c5b710133f4dc0800000000000000
+      internalID: -3652644628563901126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_29
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 777
+        width: 53
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04fe94ae5a3032d50800000000000000
+      internalID: 6711211880847372096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_30
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 789
+        width: 29
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44ee5cee845aa710800000000000000
+      internalID: 1705268381740885067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_31
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 781
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93a9064c909afad0800000000000000
+      internalID: -2667660828399262819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_32
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 782
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12528712cb08d6920800000000000000
+      internalID: 2985183673520235809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_33
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 776
+        width: 82
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9142c70cd19bfac0800000000000000
+      internalID: -3820299484684729956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_34
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 785
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddfbfb71d0299320800000000000000
+      internalID: 2565117546864573917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_35
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 773
+        width: 43
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33209caba31896070800000000000000
+      internalID: 8100147494044369459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_36
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 760
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62644a642b1ab7000800000000000000
+      internalID: 34799209196832294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_37
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 730
+        width: 54
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d04eb524d3d6a090800000000000000
+      internalID: -8023492777994207017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_38
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 731
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5c3862ecedea330800000000000000
+      internalID: 3724158918872778164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_39
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 732
+        width: 48
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9943325c8b514d800800000000000000
+      internalID: 636157330691667097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_40
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 744
+        width: 29
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace9add82dc82d180800000000000000
+      internalID: -9092049861756674358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_41
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 723
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40e1702d910fc870800000000000000
+      internalID: 8705178379096285260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_42
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 687
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e4e750025d385e0800000000000000
+      internalID: -1908447483567124953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_43
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 685
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ce21bb240794210800000000000000
+      internalID: 1317707797891312689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_44
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 687
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13920e151480eec80800000000000000
+      internalID: -8291680787302962895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_45
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 675
+        width: 57
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5009d03edc54f99b0800000000000000
+      internalID: -5071257904815960059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_46
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 702
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f23c02f185d7320800000000000000
+      internalID: 2557297054133202751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_47
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 690
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbb9717d40c523c0800000000000000
+      internalID: -4384887223326491728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_48
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 691
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a81ddfb2bf662ae0800000000000000
+      internalID: -1574448206205609817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_49
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 686
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a2686b99a48a1b0800000000000000
+      internalID: -5645180108856219002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_50
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 702
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32fe79b0b66b1380800000000000000
+      internalID: -8999486521157422530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_51
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 694
+        width: 34
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d0dddf334cb27c0800000000000000
+      internalID: -4094963708581835502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_52
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 683
+        width: 86
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0100b3b39f2f3ef0800000000000000
+      internalID: -126329953121730290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_53
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 698
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee542b62328fe1ab0800000000000000
+      internalID: -5035314503496874514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_54
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 686
+        width: 51
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d91a8d3c2912f90800000000000000
+      internalID: -6980136577596809942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_55
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 710
+        width: 29
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0f19bbdd5906f00800000000000000
+      internalID: 1108050287900356823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_56
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 696
+        width: 43
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e54d3b477130150800000000000000
+      internalID: 5837535332002979343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_57
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 703
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3b102bfc60e7680800000000000000
+      internalID: -8755553136447212569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_58
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 704
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f4338c1624d9bb0800000000000000
+      internalID: -4927709429535387836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_59
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 704
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da08dd24c96c0f10800000000000000
+      internalID: 2237279406199933649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_60
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 686
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7b9acafb09289f0800000000000000
+      internalID: -467652258383153222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_61
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 690
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5f5dda2ed63f510800000000000000
+      internalID: 1581728714483693001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_62
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 694
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a6eeea79e700c380800000000000000
+      internalID: -8953147359841294679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_63
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 604
+        width: 32
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71926865c78ca630800000000000000
+      internalID: 3939673055971938682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_64
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 606
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e0ae34f752c2500800000000000000
+      internalID: 372714097695395441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_65
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 607
+        width: 33
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553af6ad36ceb3790800000000000000
+      internalID: -7549180436745837739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_66
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 609
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ff684baa711f5d0800000000000000
+      internalID: -3030615052303007989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_67
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 610
+        width: 36
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 730a2410937c87a30800000000000000
+      internalID: 4213336499053305911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_68
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 611
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4726cb04f8545950800000000000000
+      internalID: 6436867572612081484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_69
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 613
+        width: 39
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ce9a48fac05b4f0800000000000000
+      internalID: -813730209685967815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_70
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 616
+        width: 37
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce9feec79c8296e0800000000000000
+      internalID: -1832247514746609979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_71
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 618
+        width: 34
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf1f4ee8c853f5a0800000000000000
+      internalID: -6488745018095886403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_72
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 619
+        width: 35
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf596dfdf621dfb90800000000000000
+      internalID: -7206583557016873477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_73
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 621
+        width: 57
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661124ce42c0b1060800000000000000
+      internalID: 6925142204734378342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_74
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 624
+        width: 31
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae84a17d29f521b70800000000000000
+      internalID: 8868255700524615914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_75
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 643
+        width: 42
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e624831cf05a300800000000000000
+      internalID: 262633475818024491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_76
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 645
+        width: 36
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe966d016c5343930800000000000000
+      internalID: 4121978683753130479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_77
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 584
+        width: 438
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293f97d5c89224580800000000000000
+      internalID: -8844461035361799278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_78
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 551
+        width: 19
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb424421ae9ccb630800000000000000
+      internalID: 3944249380835697851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_79
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 553
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495f6c826d50f93b0800000000000000
+      internalID: -5503673802258188908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_80
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 555
+        width: 54
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f70b12d4c614b200800000000000000
+      internalID: 194805718478161906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_81
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 543
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77019e1a6b6db3350800000000000000
+      internalID: 5997623408662745207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_82
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 543
+        width: 68
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5bae2543a1ca4f0800000000000000
+      internalID: -816248620429167192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_83
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 545
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927e1ce3752b03c10800000000000000
+      internalID: 2031319519728887593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_84
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 546
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c56575a78d42bc0800000000000000
+      internalID: -3808681364885709709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_85
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 546
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bfe80afe2af1290800000000000000
+      internalID: -7917430469819434114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_86
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 558
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86e8d0e78f8a7b40800000000000000
+      internalID: 5438817313758963343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_87
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 542
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5acc0b2ede5355020800000000000000
+      internalID: 2329827678060858533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_88
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 549
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7f0b7ccc03449d0800000000000000
+      internalID: -2791052212981139549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_89
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 502
+        width: 33
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea3c700f92f48a150800000000000000
+      internalID: 5884039954698847150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_90
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 550
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b129300ba2e5310800000000000000
+      internalID: 1395599869993950022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_91
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 551
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e6336df4c94c950800000000000000
+      internalID: 6468466831520919164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_92
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 562
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c00443a092ea720800000000000000
+      internalID: 2859267937229868124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_93
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 540
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92e9e9fd6de0be60800000000000000
+      internalID: 7976135996673221276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_94
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 554
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db741530ef4093e0800000000000000
+      internalID: -2049050006071772207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_95
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 565
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4e1e4d147e46410800000000000000
+      internalID: 1469553648360088789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_96
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 557
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7697d4cd67d851e60800000000000000
+      internalID: 7932401860324718951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_97
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 558
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2411f5a4193228e20800000000000000
+      internalID: 3351280179642044738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_98
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 559
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ca018d704412160800000000000000
+      internalID: 6998950096390892612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_99
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 499
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440a19a444151d620800000000000000
+      internalID: 2797106197324472388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_100
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 498
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a7a50fb9288a650800000000000000
+      internalID: 6244384489613195930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_101
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 499
+        width: 51
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64649ee29a26ea4b0800000000000000
+      internalID: -5427292022158834106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_102
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 500
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eceec2dec118752c0800000000000000
+      internalID: -4442940546139492658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_103
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 501
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4cb117ca601fd50800000000000000
+      internalID: 6769199052616353008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_104
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 501
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d7b542e6ed2b690800000000000000
+      internalID: -7587757857528120038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_105
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 515
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3f6b354db63a2d0800000000000000
+      internalID: -3268650344859110440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_106
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 503
+        width: 47
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7012ebc173eb0b900800000000000000
+      internalID: 698267086157127943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_107
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 502
+        width: 23
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93acacc6273c5960800000000000000
+      internalID: 7592003711621964701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_108
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 506
+        width: 80
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9f34d5b362f5200800000000000000
+      internalID: 170897347273030116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_109
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 494
+        width: 21
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 429906da31e68e180800000000000000
+      internalID: -9085891217427752668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_110
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 509
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa18870a51453e00800000000000000
+      internalID: 1023796345225878185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_111
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 509
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a719d717bfd5c50800000000000000
+      internalID: 6655752289180023434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_112
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 510
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13aaaa27900a07420800000000000000
+      internalID: 2625774545195936305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_113
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 508
+        width: 23
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1bb9f77dcb355b0800000000000000
+      internalID: -5380749496032710224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_114
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 512
+        width: 52
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7896914e45b0a40800000000000000
+      internalID: 5335451522206107606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_115
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 513
+        width: 50
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1b9c75dcc947c30800000000000000
+      internalID: 4356279145329177050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_116
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 502
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b477a987b9d71f0800000000000000
+      internalID: -1045508596190196900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_117
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 453
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97751cb4fcae2c630800000000000000
+      internalID: 3945974399580067705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_118
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 454
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a9ba948adcb7bb0800000000000000
+      internalID: -4937126443807434145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_119
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 455
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038f374c98e0b66f0800000000000000
+      internalID: -690442133001996240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_120
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 477
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5014b942912f24880800000000000000
+      internalID: -8628067746286190331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_121
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 456
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 513a66fdbcb7d5000800000000000000
+      internalID: 26313288390714133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_122
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 442
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9210ee5fad5e7e0800000000000000
+      internalID: -1736741331486561803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_123
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 458
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3550ccc1f81b95910800000000000000
+      internalID: 1826686352097019219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_124
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 459
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a439a820e84368710800000000000000
+      internalID: 1695100094284206922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_125
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 445
+        width: 23
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88595acebc8a6a370800000000000000
+      internalID: 8333533754297783688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_126
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 460
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d452163ed4bde90800000000000000
+      internalID: -6999915556834554623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_127
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 461
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991f6d008eac36190800000000000000
+      internalID: -7970303817720335975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_128
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 462
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0885450e5bc0c0d0800000000000000
+      internalID: -3404497713616287733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_129
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 440
+        width: 46
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: facf3f9d7656628c0800000000000000
+      internalID: -4024417720296276817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_130
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 443
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49aeb9a9dbf6ed690800000000000000
+      internalID: -7575494663057184108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_131
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 454
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5447897742503b7c0800000000000000
+      internalID: -4056893185147243451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_132
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 409
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf5478536f76f030800000000000000
+      internalID: 3528147422753873870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_133
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 409
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dacaa6e1beb1b560800000000000000
+      internalID: 7327847739996949201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_134
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 410
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b568499e239d34040800000000000000
+      internalID: 4630783654557419099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_135
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 410
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f23b7b371d88670800000000000000
+      internalID: 8541306988241563421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_136
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 411
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a234379805f39c0800000000000000
+      internalID: -3945346197278741963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_137
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 411
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045bc26242f4cbb10800000000000000
+      internalID: 1998559351323538752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_138
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 412
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bea2943a076a8a0800000000000000
+      internalID: -6294219582594159773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_139
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 413
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe9bd6675f45b580800000000000000
+      internalID: -8812049859074089219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_140
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 414
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b73cb2b94be5d22d0800000000000000
+      internalID: -3301878822002244741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_141
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 415
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d52cd3e04318a400800000000000000
+      internalID: 335539341660792275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_142
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 415
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345f05978798b3860800000000000000
+      internalID: 7510747954094863683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_143
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 416
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e1ac6a0cb498a70800000000000000
+      internalID: 8829671835240636026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_144
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 402
+        width: 21
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0390a17e514030340800000000000000
+      internalID: 4828707717589371184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_145
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 417
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab03e6d2c54f8bbc0800000000000000
+      internalID: -3766992411559055174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_146
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 382
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9c282c32abccd10800000000000000
+      internalID: 2147295785098856866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_147
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 388
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34077d25b71492e0800000000000000
+      internalID: -2120043457665366980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_148
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 384
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e321cbe39c6c38d0800000000000000
+      internalID: -2865295880343182368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_149
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 382
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623fde90424c54330800000000000000
+      internalID: 3694574728391815974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_150
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 294
+        width: 35
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af0749b5c7c864b0800000000000000
+      internalID: -5446884097273688156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_151
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 373
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b2d8b896fce8240800000000000000
+      internalID: 4795998705415957323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_152
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 376
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0860c764db30450800000000000000
+      internalID: 6053890434542239964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_153
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 376
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f25139596ac0e730800000000000000
+      internalID: 4026440620686004984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_154
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 376
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4504016d15d6dcb0800000000000000
+      internalID: -4839446427404597937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_155
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 376
+        width: 69
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810f9c921d2593980800000000000000
+      internalID: -8558718558538174440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_156
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 376
+        width: 23
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15598ff742a2dc4b0800000000000000
+      internalID: -5418628440402651823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_157
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 376
+        width: 59
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e79ef42a44a7090800000000000000
+      internalID: -8036035121173135868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_158
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 376
+        width: 44
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f540349db5315510800000000000000
+      internalID: 1536068036261332471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_159
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 376
+        width: 15
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e7b8ed8d7afdad0800000000000000
+      internalID: -2675235103746326917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_160
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 376
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce4ec036dc2e09d0800000000000000
+      internalID: -2806256219351789881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_161
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 376
+        width: 71
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec87971ad1f009f70800000000000000
+      internalID: 9191863459400743118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_162
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 376
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a3236a3683c71b0800000000000000
+      internalID: -5657585031242958289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_163
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 377
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486623cd64acff450800000000000000
+      internalID: 6124836423937975940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_164
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 376
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41bd664f545a05fb0800000000000000
+      internalID: -4661043894456755436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_165
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 376
+        width: 128
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4852d1c567f3d6710800000000000000
+      internalID: 1688075212917908868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_166
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 376
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2ffe820bca67a50800000000000000
+      internalID: 6518587383266407085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_167
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 376
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aec57673100c8e20800000000000000
+      internalID: 3354055906075987618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_168
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 376
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc9ed706837eae80800000000000000
+      internalID: -8165462054881288996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_169
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 376
+        width: 58
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d807ad2b6b85f3210800000000000000
+      internalID: 1314867157923426445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_170
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 338
+        width: 163
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e38c93ccbeb6cf0800000000000000
+      internalID: -257853291268391422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_171
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 335
+        width: 23
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881057a7389667010800000000000000
+      internalID: 1186251565274825096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_172
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 366
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5153d10660b014690800000000000000
+      internalID: -7619796972523932395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_173
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 314
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34b88bcafc6086f0800000000000000
+      internalID: -684427318947957701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_174
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 270
+        width: 6
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e174a34d02b4610800000000000000
+      internalID: 1606413787970608794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_175
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 220
+        width: 245
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed704116b44af0a10800000000000000
+      internalID: 1877900213294991326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_176
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 222
+        width: 92
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f456a95e5b18150800000000000000
+      internalID: 5873175386810306305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_177
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 221
+        width: 186
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3603d60660d88e0800000000000000
+      internalID: -1689687273975553086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_178
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 220
+        width: 94
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced0c4c137ca15da0800000000000000
+      internalID: -5957791221638492692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_179
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 222
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89620860d0482d2d0800000000000000
+      internalID: -3255394389156944232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_180
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 244
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1566e93026d80d0800000000000000
+      internalID: -3418968774422408749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_181
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 257
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d952d33b4bb20770800000000000000
+      internalID: 8575622572133210578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_182
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 88
+        width: 176
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef2ac64202744f40800000000000000
+      internalID: 5711815581515788264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_183
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 231
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575bd817007d02c20800000000000000
+      internalID: 3179777733828654453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_184
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 219
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9b2ec315943e900800000000000000
+      internalID: 712493779317340581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_185
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 225
+        width: 52
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a97e5fc75585501c0800000000000000
+      internalID: -4538123925313951846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_186
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 206
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0c55f8dab7938d0800000000000000
+      internalID: -2866123702480289603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_187
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 191
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c03e69d08571dfa50800000000000000
+      internalID: 6556422299473863436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_188
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 142
+        width: 14
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3c16d828694c630800000000000000
+      internalID: 3946444660945306611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_189
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 168
+        width: 88
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4082af0370825ea00800000000000000
+      internalID: 785077721397602308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_190
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 169
+        width: 42
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91bdb96d3a5905680800000000000000
+      internalID: -8768343943577609447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_191
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 170
+        width: 104
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6faed866efd9e50800000000000000
+      internalID: 6817885127329904310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_192
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 185
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d68d867bf23c3c0800000000000000
+      internalID: -4340573151070491250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_193
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 171
+        width: 130
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796f8237fa07e3cf0800000000000000
+      internalID: -270655028741998953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_194
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 154
+        width: 44
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f49a747a969a4d0800000000000000
+      internalID: -3122848699421995248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_195
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 128
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2fb9959ed8221330800000000000000
+      internalID: 3680048781972848427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_196
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 114
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e513ad4601c800830800000000000000
+      internalID: 4035379268163350878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_197
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 121
+        width: 829
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6faab24f6f2fc8c0800000000000000
+      internalID: -3976907791037452438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_198
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 104
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d18dddf9ab9c500800000000000000
+      internalID: 417069636292975887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_199
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 96
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51fcd12d3738ae20800000000000000
+      internalID: 3361997857532735835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_200
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 90
+        width: 120
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914bf77a512f41280800000000000000
+      internalID: -9073361174426307559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_201
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 86
+        width: 123
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1107a6e2a92c0c4e0800000000000000
+      internalID: -1963355470074056687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_202
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 90
+        width: 37
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87ef486b1d378840800000000000000
+      internalID: 5226213080510228363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_203
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 95
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8647a902e33a33430800000000000000
+      internalID: 3761529601014789224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_204
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 93
+        width: 23
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689c3ee8ff5775000800000000000000
+      internalID: 24618063448230278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_205
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 91
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62ab522d864cc8a0800000000000000
+      internalID: -6283569808107920790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_206
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 93
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a02051b89a04cf0800000000000000
+      internalID: -270029562824226158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_207
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 95
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e970be6f310c5be70800000000000000
+      internalID: 9130415011543058334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_208
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 95
+        width: 37
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d0da7d91d9c95e0800000000000000
+      internalID: -1901472208339006141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_209
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 95
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9003161f543b3ada0800000000000000
+      internalID: -5934702770960388087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_210
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 95
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c160f80a2a91f8ff0800000000000000
+      internalID: -31778486099180004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_211
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 95
+        width: 62
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e1ea55a5f1ec0d0800000000000000
+      internalID: -3400746195773153708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_212
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 95
+        width: 20
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b946927e768b9c910800000000000000
+      internalID: 1858219077666432155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_213
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 95
+        width: 32
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952139f9439b3a470800000000000000
+      internalID: 8404764965270131289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_214
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 95
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4382e0b28dbdb8ae0800000000000000
+      internalID: -1545900325589866444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_215
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 87
+        width: 36
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fe215f5edea03e0800000000000000
+      internalID: -2086593905417851045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_216
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 95
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edbb4c6dbc5876910800000000000000
+      internalID: 1830578884077468638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_217
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 93
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b84910db14facc0800000000000000
+      internalID: -3697664489016751218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_218
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 84
+        width: 80
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3952e430a64511210800000000000000
+      internalID: 1301914581585503635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_219
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 95
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cbea4cb136f4cb60800000000000000
+      internalID: 7765602350966434753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tutorial_2_noBG_220
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 84
+        width: 40
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8120003db229000800000000000000
+      internalID: 41143531837987060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      _tutorial_2_noBG_0: -1220110841856113771
+      _tutorial_2_noBG_1: -9199791942280315271
+      _tutorial_2_noBG_10: 2613517548771197441
+      _tutorial_2_noBG_100: 6244384489613195930
+      _tutorial_2_noBG_101: -5427292022158834106
+      _tutorial_2_noBG_102: -4442940546139492658
+      _tutorial_2_noBG_103: 6769199052616353008
+      _tutorial_2_noBG_104: -7587757857528120038
+      _tutorial_2_noBG_105: -3268650344859110440
+      _tutorial_2_noBG_106: 698267086157127943
+      _tutorial_2_noBG_107: 7592003711621964701
+      _tutorial_2_noBG_108: 170897347273030116
+      _tutorial_2_noBG_109: -9085891217427752668
+      _tutorial_2_noBG_11: 3671631984355695486
+      _tutorial_2_noBG_110: 1023796345225878185
+      _tutorial_2_noBG_111: 6655752289180023434
+      _tutorial_2_noBG_112: 2625774545195936305
+      _tutorial_2_noBG_113: -5380749496032710224
+      _tutorial_2_noBG_114: 5335451522206107606
+      _tutorial_2_noBG_115: 4356279145329177050
+      _tutorial_2_noBG_116: -1045508596190196900
+      _tutorial_2_noBG_117: 3945974399580067705
+      _tutorial_2_noBG_118: -4937126443807434145
+      _tutorial_2_noBG_119: -690442133001996240
+      _tutorial_2_noBG_12: 4032267645425106469
+      _tutorial_2_noBG_120: -8628067746286190331
+      _tutorial_2_noBG_121: 26313288390714133
+      _tutorial_2_noBG_122: -1736741331486561803
+      _tutorial_2_noBG_123: 1826686352097019219
+      _tutorial_2_noBG_124: 1695100094284206922
+      _tutorial_2_noBG_125: 8333533754297783688
+      _tutorial_2_noBG_126: -6999915556834554623
+      _tutorial_2_noBG_127: -7970303817720335975
+      _tutorial_2_noBG_128: -3404497713616287733
+      _tutorial_2_noBG_129: -4024417720296276817
+      _tutorial_2_noBG_13: -1731755487068860261
+      _tutorial_2_noBG_130: -7575494663057184108
+      _tutorial_2_noBG_131: -4056893185147243451
+      _tutorial_2_noBG_132: 3528147422753873870
+      _tutorial_2_noBG_133: 7327847739996949201
+      _tutorial_2_noBG_134: 4630783654557419099
+      _tutorial_2_noBG_135: 8541306988241563421
+      _tutorial_2_noBG_136: -3945346197278741963
+      _tutorial_2_noBG_137: 1998559351323538752
+      _tutorial_2_noBG_138: -6294219582594159773
+      _tutorial_2_noBG_139: -8812049859074089219
+      _tutorial_2_noBG_14: 8254781143249919655
+      _tutorial_2_noBG_140: -3301878822002244741
+      _tutorial_2_noBG_141: 335539341660792275
+      _tutorial_2_noBG_142: 7510747954094863683
+      _tutorial_2_noBG_143: 8829671835240636026
+      _tutorial_2_noBG_144: 4828707717589371184
+      _tutorial_2_noBG_145: -3766992411559055174
+      _tutorial_2_noBG_146: 2147295785098856866
+      _tutorial_2_noBG_147: -2120043457665366980
+      _tutorial_2_noBG_148: -2865295880343182368
+      _tutorial_2_noBG_149: 3694574728391815974
+      _tutorial_2_noBG_15: 2371139241937971936
+      _tutorial_2_noBG_150: -5446884097273688156
+      _tutorial_2_noBG_151: 4795998705415957323
+      _tutorial_2_noBG_152: 6053890434542239964
+      _tutorial_2_noBG_153: 4026440620686004984
+      _tutorial_2_noBG_154: -4839446427404597937
+      _tutorial_2_noBG_155: -8558718558538174440
+      _tutorial_2_noBG_156: -5418628440402651823
+      _tutorial_2_noBG_157: -8036035121173135868
+      _tutorial_2_noBG_158: 1536068036261332471
+      _tutorial_2_noBG_159: -2675235103746326917
+      _tutorial_2_noBG_16: 5669933963356788144
+      _tutorial_2_noBG_160: -2806256219351789881
+      _tutorial_2_noBG_161: 9191863459400743118
+      _tutorial_2_noBG_162: -5657585031242958289
+      _tutorial_2_noBG_163: 6124836423937975940
+      _tutorial_2_noBG_164: -4661043894456755436
+      _tutorial_2_noBG_165: 1688075212917908868
+      _tutorial_2_noBG_166: 6518587383266407085
+      _tutorial_2_noBG_167: 3354055906075987618
+      _tutorial_2_noBG_168: -8165462054881288996
+      _tutorial_2_noBG_169: 1314867157923426445
+      _tutorial_2_noBG_17: 113834520247511986
+      _tutorial_2_noBG_170: -257853291268391422
+      _tutorial_2_noBG_171: 1186251565274825096
+      _tutorial_2_noBG_172: -7619796972523932395
+      _tutorial_2_noBG_173: -684427318947957701
+      _tutorial_2_noBG_174: 1606413787970608794
+      _tutorial_2_noBG_175: 1877900213294991326
+      _tutorial_2_noBG_176: 5873175386810306305
+      _tutorial_2_noBG_177: -1689687273975553086
+      _tutorial_2_noBG_178: -5957791221638492692
+      _tutorial_2_noBG_179: -3255394389156944232
+      _tutorial_2_noBG_18: -9132165505756156374
+      _tutorial_2_noBG_180: -3418968774422408749
+      _tutorial_2_noBG_181: 8575622572133210578
+      _tutorial_2_noBG_182: 5711815581515788264
+      _tutorial_2_noBG_183: 3179777733828654453
+      _tutorial_2_noBG_184: 712493779317340581
+      _tutorial_2_noBG_185: -4538123925313951846
+      _tutorial_2_noBG_186: -2866123702480289603
+      _tutorial_2_noBG_187: 6556422299473863436
+      _tutorial_2_noBG_188: 3946444660945306611
+      _tutorial_2_noBG_189: 785077721397602308
+      _tutorial_2_noBG_19: 2935495656886668543
+      _tutorial_2_noBG_190: -8768343943577609447
+      _tutorial_2_noBG_191: 6817885127329904310
+      _tutorial_2_noBG_192: -4340573151070491250
+      _tutorial_2_noBG_193: -270655028741998953
+      _tutorial_2_noBG_194: -3122848699421995248
+      _tutorial_2_noBG_195: 3680048781972848427
+      _tutorial_2_noBG_196: 4035379268163350878
+      _tutorial_2_noBG_197: -3976907791037452438
+      _tutorial_2_noBG_198: 417069636292975887
+      _tutorial_2_noBG_199: 3361997857532735835
+      _tutorial_2_noBG_2: 3483977440337799679
+      _tutorial_2_noBG_20: -8220877855082185629
+      _tutorial_2_noBG_200: -9073361174426307559
+      _tutorial_2_noBG_201: -1963355470074056687
+      _tutorial_2_noBG_202: 5226213080510228363
+      _tutorial_2_noBG_203: 3761529601014789224
+      _tutorial_2_noBG_204: 24618063448230278
+      _tutorial_2_noBG_205: -6283569808107920790
+      _tutorial_2_noBG_206: -270029562824226158
+      _tutorial_2_noBG_207: 9130415011543058334
+      _tutorial_2_noBG_208: -1901472208339006141
+      _tutorial_2_noBG_209: -5934702770960388087
+      _tutorial_2_noBG_21: 5578872539614920500
+      _tutorial_2_noBG_210: -31778486099180004
+      _tutorial_2_noBG_211: -3400746195773153708
+      _tutorial_2_noBG_212: 1858219077666432155
+      _tutorial_2_noBG_213: 8404764965270131289
+      _tutorial_2_noBG_214: -1545900325589866444
+      _tutorial_2_noBG_215: -2086593905417851045
+      _tutorial_2_noBG_216: 1830578884077468638
+      _tutorial_2_noBG_217: -3697664489016751218
+      _tutorial_2_noBG_218: 1301914581585503635
+      _tutorial_2_noBG_219: 7765602350966434753
+      _tutorial_2_noBG_22: -4317914104181943401
+      _tutorial_2_noBG_220: 41143531837987060
+      _tutorial_2_noBG_23: 6649541547202108866
+      _tutorial_2_noBG_24: -2480490046745584002
+      _tutorial_2_noBG_25: -5552361199829173966
+      _tutorial_2_noBG_26: 1288709198359460086
+      _tutorial_2_noBG_27: 3883044812758715292
+      _tutorial_2_noBG_28: -3652644628563901126
+      _tutorial_2_noBG_29: 6711211880847372096
+      _tutorial_2_noBG_3: 5233526622700875985
+      _tutorial_2_noBG_30: 1705268381740885067
+      _tutorial_2_noBG_31: -2667660828399262819
+      _tutorial_2_noBG_32: 2985183673520235809
+      _tutorial_2_noBG_33: -3820299484684729956
+      _tutorial_2_noBG_34: 2565117546864573917
+      _tutorial_2_noBG_35: 8100147494044369459
+      _tutorial_2_noBG_36: 34799209196832294
+      _tutorial_2_noBG_37: -8023492777994207017
+      _tutorial_2_noBG_38: 3724158918872778164
+      _tutorial_2_noBG_39: 636157330691667097
+      _tutorial_2_noBG_4: -1505410017713266422
+      _tutorial_2_noBG_40: -9092049861756674358
+      _tutorial_2_noBG_41: 8705178379096285260
+      _tutorial_2_noBG_42: -1908447483567124953
+      _tutorial_2_noBG_43: 1317707797891312689
+      _tutorial_2_noBG_44: -8291680787302962895
+      _tutorial_2_noBG_45: -5071257904815960059
+      _tutorial_2_noBG_46: 2557297054133202751
+      _tutorial_2_noBG_47: -4384887223326491728
+      _tutorial_2_noBG_48: -1574448206205609817
+      _tutorial_2_noBG_49: -5645180108856219002
+      _tutorial_2_noBG_5: -4874094637608036009
+      _tutorial_2_noBG_50: -8999486521157422530
+      _tutorial_2_noBG_51: -4094963708581835502
+      _tutorial_2_noBG_52: -126329953121730290
+      _tutorial_2_noBG_53: -5035314503496874514
+      _tutorial_2_noBG_54: -6980136577596809942
+      _tutorial_2_noBG_55: 1108050287900356823
+      _tutorial_2_noBG_56: 5837535332002979343
+      _tutorial_2_noBG_57: -8755553136447212569
+      _tutorial_2_noBG_58: -4927709429535387836
+      _tutorial_2_noBG_59: 2237279406199933649
+      _tutorial_2_noBG_6: -2969052201303948464
+      _tutorial_2_noBG_60: -467652258383153222
+      _tutorial_2_noBG_61: 1581728714483693001
+      _tutorial_2_noBG_62: -8953147359841294679
+      _tutorial_2_noBG_63: 3939673055971938682
+      _tutorial_2_noBG_64: 372714097695395441
+      _tutorial_2_noBG_65: -7549180436745837739
+      _tutorial_2_noBG_66: -3030615052303007989
+      _tutorial_2_noBG_67: 4213336499053305911
+      _tutorial_2_noBG_68: 6436867572612081484
+      _tutorial_2_noBG_69: -813730209685967815
+      _tutorial_2_noBG_7: -1760493745425759942
+      _tutorial_2_noBG_70: -1832247514746609979
+      _tutorial_2_noBG_71: -6488745018095886403
+      _tutorial_2_noBG_72: -7206583557016873477
+      _tutorial_2_noBG_73: 6925142204734378342
+      _tutorial_2_noBG_74: 8868255700524615914
+      _tutorial_2_noBG_75: 262633475818024491
+      _tutorial_2_noBG_76: 4121978683753130479
+      _tutorial_2_noBG_77: -8844461035361799278
+      _tutorial_2_noBG_78: 3944249380835697851
+      _tutorial_2_noBG_79: -5503673802258188908
+      _tutorial_2_noBG_8: 5023574454849347287
+      _tutorial_2_noBG_80: 194805718478161906
+      _tutorial_2_noBG_81: 5997623408662745207
+      _tutorial_2_noBG_82: -816248620429167192
+      _tutorial_2_noBG_83: 2031319519728887593
+      _tutorial_2_noBG_84: -3808681364885709709
+      _tutorial_2_noBG_85: -7917430469819434114
+      _tutorial_2_noBG_86: 5438817313758963343
+      _tutorial_2_noBG_87: 2329827678060858533
+      _tutorial_2_noBG_88: -2791052212981139549
+      _tutorial_2_noBG_89: 5884039954698847150
+      _tutorial_2_noBG_9: 3409556061818991004
+      _tutorial_2_noBG_90: 1395599869993950022
+      _tutorial_2_noBG_91: 6468466831520919164
+      _tutorial_2_noBG_92: 2859267937229868124
+      _tutorial_2_noBG_93: 7976135996673221276
+      _tutorial_2_noBG_94: -2049050006071772207
+      _tutorial_2_noBG_95: 1469553648360088789
+      _tutorial_2_noBG_96: 7932401860324718951
+      _tutorial_2_noBG_97: 3351280179642044738
+      _tutorial_2_noBG_98: 6998950096390892612
+      _tutorial_2_noBG_99: 2797106197324472388
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

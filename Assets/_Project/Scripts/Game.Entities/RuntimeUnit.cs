@@ -1,0 +1,75 @@
+using Game.Config;
+using Game.Contracts;
+
+namespace Game.Entities
+{
+    public sealed class RuntimeUnit
+    {
+        public int id;
+        public ProfessionId profession;
+        public ProfessionConfig cfg;
+
+        public GridPos cell;
+        public int hp;
+        public UnitState state = UnitState.Free;
+
+        public int homeBuildingId = -1;
+
+        // Память боя: куда вернуться после драки.
+        public UnitState preCombatState = UnitState.Free;
+        public int preCombatBuildingId = -1;
+        public bool preCombatWasPatrolling;
+
+        // Добыча
+        public bool hasTaskTile;
+        public GridPos taskTile;
+        /// <summary>Клетка, на которую надо встать, чтобы добывать taskTile (может совпадать с ним).</summary>
+        public bool hasTaskStand;
+        public GridPos taskStand;
+
+        // Перенос ресурса
+        public bool carrying;
+        public ResourceId carriedResource;
+        public int carriedAmount = 1;
+        public GridPos carryTarget;
+
+        public float actionTimer;
+        public float moveTimer;
+        public int targetId = -1;
+        public bool targetIsBuilding;
+        public float attackTimer;
+
+        // Патруль
+        public bool hasPatrol;
+        public GridPos patrolCenter;
+        public int patrolIndex;
+
+        // Мобилизация: житель бросил работу и защищает базу.
+        public bool mobilized;
+        /// <summary>До какого момента действует приказ (Time.time). 0 — бессрочно, до отбоя.</summary>
+        public float mobilizeUntil;
+
+        public float upkeepTimer;
+        public int pocketGold;
+        // Голод по циклам (ред. 26): 0 — сыт, 1 — голоден, 2 — истощён, ...; смерть на hungerCyclesToDeath.
+        public int hunger;
+        /// <summary>Множитель скорости добычи и хода от голода (1 — сыт). Ставит EconomySystem.</summary>
+        public float efficiency = 1f;
+
+        public bool IsEnemy;
+
+        // Лут и поведение
+        public int lootTargetId = -1;
+        public GridPos lootTargetCell;
+        public float lootCooldown;
+        public bool seekLoot;    // работник донёс ресурс и ищет лут рядом
+        public bool fleeing;     // мирный житель убегает к ратуше
+
+        public bool IsFree => state == UnitState.Free;
+        public bool IsDead => state == UnitState.Dead;
+        public bool CanWork => cfg != null && cfg.canWork;
+        public bool IsCombat => cfg != null && cfg.isCombat;
+        public bool IsAggressive => profession == ProfessionId.Warrior && HasAttack;
+        public bool HasAttack => cfg != null && cfg.attackDamage > 0;
+    }
+}

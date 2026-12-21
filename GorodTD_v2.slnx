@@ -1,0 +1,15 @@
+﻿<Solution>
+  <Project Path="Game.MapView.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Game.Entities.csproj" />
+  <Project Path="Game.Config.csproj" />
+  <Project Path="Game.Roads.csproj" />
+  <Project Path="Game.Contracts.csproj" />
+  <Project Path="Game.UI.csproj" />
+  <Project Path="Game.Bootstrap.csproj" />
+  <Project Path="Game.Combat.csproj" />
+  <Project Path="Game.Economy.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Game.MapGen.csproj" />
+  <Project Path="Game.AI.csproj" />
+</Solution>

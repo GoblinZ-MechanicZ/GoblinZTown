@@ -1,0 +1,494 @@
+using System;
+using System.Collections.Generic;
+using Game.Config;
+using Game.Contracts;
+using Game.Entities;
+
+namespace Game.Combat
+{
+    public sealed class CombatSystem
+    {
+        private readonly EntityRegistry _reg;
+        private readonly IEventBus _bus;
+        private readonly BuildingSystem _buildings;
+        private readonly RuleConfig _rules;
+        private readonly EconomyConfig _eco;
+
+        public Action<RuntimeUnit> OnUnitKilled;
+        public Action<RuntimeBuilding> OnBuildingKilled;
+
+        /// <summary>Запрос шага к цели: назначается Bootstrap → UnitSystem.MoveTowards.</summary>
+        public Action<RuntimeUnit, GridPos> MoveRequest;
+
+        /// <summary>Куда нести добычу: назначается Bootstrap → AiSystem.FindReceiver (с учётом юнита).</summary>
+        public Func<RuntimeUnit, ResourceId, GridPos, GridPos> FindReceiver;
+
+        public CombatSystem(EntityRegistry reg, IEventBus bus, BuildingSystem buildings, RuleConfig rules)
+        {
+            _reg = reg;
+            _bus = bus;
+            _buildings = buildings;
+            _rules = rules;
+            _eco = reg.config != null ? reg.config.economyConfig : null;
+        }
+
+        public void Tick(float dt)
+        {
+            TickUnitCombat(dt);
+            TickTowers(dt);
+            TickGathering(dt);
+        }
+
+        private void TickUnitCombat(float dt)
+        {
+            var units = new List<RuntimeUnit>(_reg.AliveUnits());
+
+            for (int i = 0; i < units.Count; i++)
+            {
+                var u = units[i];
+                if (!u.HasAttack || u.IsDead) continue;
+
+                bool inPost = u.profession == ProfessionId.Watchman && IsInTower(u);
+
+                bool found = FindTarget(u, out var targetUnit, out var targetBuilding);
+
+                // Голодный житель нападает на своих (EconomyConfig.hungerAttackAllies, по умолчанию выкл.).
+                bool hungryFrenzy = false;
+                if (!u.IsEnemy && _eco != null && _eco.hungerEnabled && _eco.hungerAttackAllies
+                    && u.hunger >= Math.Max(1, _eco.hungerAttackAlliesFromLevel))
+                {
+                    var allyVictim = FindAllyVictim(u);
+                    if (allyVictim != null)
+                    {
+                        targetUnit = allyVictim;
+                        targetBuilding = null;
+                        found = true;
+                        hungryFrenzy = true;
+                    }
+                }
+
+                bool shouldEngage;
+                if (u.IsEnemy) shouldEngage = found && targetUnit != null; // здания враг бьёт через ИИ
+                else if (u.IsAggressive) shouldEngage = found;
+                // Мобилизованный житель бросается на врага в радиусе обороны,
+                // не дожидаясь, пока тот ударит по конкретному зданию.
+                else if (u.mobilized) shouldEngage = found;
+                else if (inPost) shouldEngage = found;
+                else shouldEngage = hungryFrenzy || (found && IsThreatNearby(u));
+
+                if (shouldEngage && found)
+                {
+                    if (u.state != UnitState.Fighting)
+                    {
+                        u.preCombatState = u.state;
+                        u.preCombatBuildingId = u.homeBuildingId;
+                        u.preCombatWasPatrolling = u.state == UnitState.Patrolling;
+                        SetState(u, UnitState.Fighting);
+                    }
+
+                    var targetCell = targetUnit != null ? targetUnit.cell : targetBuilding.cell;
+                    int dist = MapRules.Distance(u.cell, targetCell);
+                    int range = Math.Max(1, (int)Math.Ceiling(u.cfg.attackRange));
+
+                    if (dist > range)
+                    {
+                        // Дозорный в башне не покидает пост. Остальные подходят на дистанцию удара,
+                        // а не бьют через всю карту.
+                        if (!inPost) MoveRequest?.Invoke(u, targetCell);
+                        continue;
+                    }
+
+                    u.attackTimer -= dt;
+                    if (u.attackTimer > 0f) continue;
+
+                    u.attackTimer = Math.Max(0.05f, u.cfg.attackCooldown);
+
+                    // Дозорный в башне стреляет той же навесной стрелой (визуал в Game.MapView).
+                    if (inPost) _bus.PublishTowerShot(u.cell, targetCell);
+
+                    if (targetUnit != null) DamageUnit(targetUnit, u.cfg.attackDamage);
+                    else if (targetBuilding != null) _buildings.ApplyDamage(targetBuilding, u.cfg.attackDamage);
+                }
+                else if (u.state == UnitState.Fighting)
+                {
+                    u.targetId = -1;
+                    u.hasTaskTile = false; // тайл мог быть исчерпан, пока шёл бой
+                    u.attackTimer = 0f;
+
+                    if (u.mobilized)
+                    {
+                        // Возвращаться некуда: место работы брошено при мобилизации.
+                        u.homeBuildingId = -1;
+                        SetState(u, UnitState.Free);
+                    }
+                    else if (u.preCombatWasPatrolling && u.hasPatrol)
+                    {
+                        SetState(u, UnitState.Patrolling);
+                    }
+                    else if (u.preCombatBuildingId >= 0
+                             && _reg.buildings.TryGetValue(u.preCombatBuildingId, out var home)
+                             && home.IsAlive
+                             && home.workerId == u.id)
+                    {
+                        // Возвращаемся только в своё здание: если за время боя его работником
+                        // стал кто-то другой (или работника сняли), юнит «повисал» в чужом
+                        // здании без задания навсегда. Груз, который несли до боя, несём дальше.
+                        u.homeBuildingId = u.preCombatBuildingId;
+                        SetState(u, u.carrying && u.preCombatState == UnitState.Hauling
+                            ? UnitState.Hauling
+                            : UnitState.Assigned);
+                    }
+                    else
+                    {
+                        u.homeBuildingId = -1;
+                        SetState(u, UnitState.Free);
+                    }
+                }
+            }
+        }
+
+        /// <summary>Ближайший свой юнит в радиусе обзора — цель голодного (hungerAttackAllies).</summary>
+        private RuntimeUnit FindAllyVictim(RuntimeUnit u)
+        {
+            int range = Math.Max(1, u.cfg.visionRange);
+            RuntimeUnit best = null;
+            int bestD = int.MaxValue;
+
+            foreach (var e in _reg.AliveUnits())
+            {
+                if (e == null || e == u || e.IsDead || e.IsEnemy) continue;
+
+                int d = MapRules.Distance(u.cell, e.cell);
+                if (d > range) continue;
+                if (d >= bestD) continue;
+
+                bestD = d;
+                best = e;
+            }
+
+            return best;
+        }
+
+        private bool IsInTower(RuntimeUnit u)
+        {
+            if (u.homeBuildingId < 0) return false;
+            if (!_reg.buildings.TryGetValue(u.homeBuildingId, out var b)) return false;
+
+            return b.IsAlive && b.cfg.attackRequiresWorker
+                   && u.cell.x == b.cell.x && u.cell.y == b.cell.y;
+        }
+
+        private bool IsThreatNearby(RuntimeUnit u)
+        {
+            int range = Math.Max(1, u.cfg.visionRange);
+
+            foreach (var e in _reg.AliveUnits())
+            {
+                if (!e.IsEnemy || e.IsDead) continue;
+                if (MapRules.Distance(u.cell, e.cell) > range) continue;
+                if (e.state == UnitState.Fighting) return true;
+
+                // §13.1: угроза — это и враг, бьющий здание рядом (ратушу, башню, своё место работы).
+                foreach (var b in _reg.AliveBuildings())
+                {
+                    if (b == null || !b.IsAlive) continue;
+                    if (MapRules.Distance(u.cell, b.cell) > range) continue;
+                    if (MapRules.Distance(e.cell, b.cell) <= 1) return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool FindTarget(RuntimeUnit attacker, out RuntimeUnit unit, out RuntimeBuilding building)
+        {
+            unit = null;
+            building = null;
+
+            int range = Math.Max(1, attacker.cfg.visionRange);
+
+            // Мобилизованный ищет цель на весь радиус обороны вокруг ратуши
+            // (RuleConfig.mobilizeRadius), а не на свой visionRange.
+            var hall = attacker.mobilized ? _reg.TownHall : null;
+            bool defendBase = attacker.mobilized && hall != null && hall.IsAlive;
+
+            if (attacker.mobilized)
+            {
+                if (!defendBase) return false;
+                range = Math.Max(range, Math.Max(1, _rules.mobilizeRadius));
+            }
+
+            int bestDist = int.MaxValue;
+            int bestPriority = int.MaxValue;
+
+            foreach (var e in _reg.AliveUnits())
+            {
+                if (e.IsEnemy == attacker.IsEnemy) continue;
+                if (e.IsDead) continue;
+
+                // Ополчение защищает базу, а не гоняется за врагом по всей карте.
+                if (defendBase && MapRules.Distance(e.cell, hall.cell) > range) continue;
+
+                int d = MapRules.Distance(attacker.cell, e.cell);
+                if (d > range) continue;
+
+                int priority = e.IsCombat ? 0 : 1;
+                if (d < bestDist || (d == bestDist && priority < bestPriority))
+                {
+                    bestDist = d;
+                    bestPriority = priority;
+                    unit = e;
+                }
+            }
+
+            // Здания — цели только для врагов, иначе свои бойцы ломали свою же ратушу.
+            if (attacker.IsEnemy)
+            {
+                foreach (var b in _reg.AliveBuildings())
+                {
+                    int d = MapRules.Distance(attacker.cell, b.cell);
+                    if (d > range) continue;
+
+                    const int priority = 2;
+                    if (d < bestDist || (d == bestDist && priority < bestPriority))
+                    {
+                        bestDist = d;
+                        bestPriority = priority;
+                        building = b;
+                    }
+                }
+            }
+
+            return unit != null || building != null;
+        }
+
+        public void DamageUnit(RuntimeUnit u, int dmg)
+        {
+            if (u == null || u.IsDead) return;
+
+            u.hp = Math.Max(0, u.hp - dmg);
+            if (u.hp <= 0) KillUnit(u);
+        }
+
+        private void KillUnit(RuntimeUnit u)
+        {
+            if (u.IsDead) return;
+            SetState(u, UnitState.Dead);
+
+            // То, что юнит нёс, остаётся на месте смерти (§10.5).
+            if (u.carrying)
+            {
+                _reg.loots.Add(new LootEntity
+                {
+                    id = _reg.NewLootId(),
+                    resource = u.carriedResource,
+                    amount = Math.Max(1, u.carriedAmount),
+                    cell = u.cell,
+                    picked = false,
+                    lifetime = -_rules.lootAppearDelay
+                });
+
+                u.carrying = false;
+                u.carriedAmount = 1;
+            }
+
+            // Плюс золото из кармана: доля зарплаты, которая не дошла до казны.
+            if (u.pocketGold > 0)
+            {
+                _reg.loots.Add(new LootEntity
+                {
+                    id = _reg.NewLootId(),
+                    resource = ResourceId.Gold,
+                    amount = u.pocketGold,
+                    cell = u.cell,
+                    picked = false,
+                    lifetime = -_rules.lootAppearDelay
+                });
+                u.pocketGold = 0;
+            }
+
+            if (u.homeBuildingId >= 0 && _reg.buildings.TryGetValue(u.homeBuildingId, out var b))
+            {
+                if (b.IsAlive && b.workerId == u.id)
+                {
+                    b.workerId = -1;
+                    if (b.state == BuildingState.InProgress) _buildings.SetState(b, BuildingState.Idle);
+                }
+            }
+
+            var tile = _reg.map.Get(u.cell);
+            if (tile.unitId == u.id) tile.unitId = -1;
+
+            if (_rules.cannibal)
+            {
+                _reg.loots.Add(new LootEntity
+                {
+                    id = _reg.NewLootId(),
+                    resource = ResourceId.Food,
+                    // Правило из теста: каждый труп даёт 5 еды; поле конфига может только увеличить норму.
+                    amount = Math.Max(5, _rules.cannibalFoodAmount),
+                    cell = u.cell,
+                    picked = false,
+                    lifetime = -_rules.cannibalLootDelay
+                });
+            }
+
+            _bus.PublishUnitDied(u.id, u.cell);
+            OnUnitKilled?.Invoke(u);
+        }
+
+        private void TickTowers(float dt)
+        {
+            foreach (var b in _reg.AliveBuildings())
+            {
+                if (!b.IsTower) continue;
+
+                if (b.attackTimer > 0f) b.attackTimer -= dt;
+
+                if (b.cfg.attackRequiresWorker)
+                {
+                    if (b.workerId < 0) continue;
+                    if (!_reg.units.TryGetValue(b.workerId, out var w) || w.IsDead) continue;
+                    if (w.cell.x != b.cell.x || w.cell.y != b.cell.y) continue;
+                }
+
+                if (b.attackTimer > 0f) continue;
+
+                RuntimeUnit target = null;
+                int best = int.MaxValue;
+
+                // Цель выбирается только по расстоянию в клетках: гора, лес, стена или
+                // крыша между башней и врагом выстрелу не мешают (TowerCanShoot).
+                foreach (var e in _reg.AliveUnits())
+                {
+                    if (!TowerCanShoot(b, e)) continue;
+
+                    int d = MapRules.Distance(b.cell, e.cell);
+                    if (d < best) { best = d; target = e; }
+                }
+
+                if (target == null) continue;
+
+                b.attackTimer = Math.Max(0.05f, b.cfg.attackCooldown);
+
+                // Стрела летит навесом: событие для Game.MapView, там её рисует ArrowEffect.
+                _bus.PublishTowerShot(b.cell, target.cell);
+
+                if (b.cfg.attackDamage > 0) DamageUnit(target, b.cfg.attackDamage);
+            }
+        }
+
+        /// <summary>
+        /// Может ли башня стрелять по этому врагу. Проверяется только дистанция в клетках:
+        /// ни биом под целью (гора, лес, вода), ни здания на линии не проверяются —
+        /// преград для выстрела башни нет, она стреляет «поверх» ландшафта и построек.
+        /// </summary>
+        private static bool TowerCanShoot(RuntimeBuilding b, RuntimeUnit e)
+        {
+            if (b == null || b.cfg == null) return false;
+            if (e == null || e.IsDead || !e.IsEnemy) return false;
+            return MapRules.Distance(b.cell, e.cell) <= b.cfg.attackRange;
+        }
+
+        private void TickGathering(float dt)
+        {
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u.IsEnemy) continue;
+                // Работника уже назначило здание, поэтому флаг canWork здесь не проверяем:
+                // при canWork = false в ассете профессии добыча молча не работала бы вовсе.
+                if (u.cfg == null) continue;
+                if (u.state != UnitState.Working) continue;
+                if (!u.hasTaskTile) continue;
+                if (u.cell.x != u.taskTile.x || u.cell.y != u.taskTile.y)
+                {
+                    // Клетка ресурса может быть непроходимой (лес, горы): добываем с соседней.
+                    int manhattan = Math.Abs(u.cell.x - u.taskTile.x) + Math.Abs(u.cell.y - u.taskTile.y);
+                    if (manhattan != 1) continue;
+                }
+
+                var tile = _reg.map.Get(u.taskTile);
+                if (tile.depleted || tile.stock <= 0) continue;
+
+                var biome = _reg.map.biomeDefs[tile.biome];
+                ResourceId? tileResource = MapRules.ResourceOf(_reg.map.biomeMap, tile);
+                if (!tileResource.HasValue) continue;
+                if (biome == null) continue;
+
+                u.actionTimer += dt * Math.Max(0.1f, u.efficiency);
+                if (u.actionTimer < 0.5f) continue;
+                u.actionTimer = 0f;
+
+                int damage = u.cfg.attackDamage > 0 ? u.cfg.attackDamage : 1;
+                tile.accumulatedDamage += damage;
+
+                int weight = Math.Max(1, biome.resourceWeight);
+                if (tile.accumulatedDamage <= weight) continue;
+
+                tile.accumulatedDamage = 0;
+                tile.stock -= 1;
+                if (tile.stock <= 0) DepleteTile(u.taskTile, tile);
+
+                if (u.homeBuildingId >= 0
+                    && _reg.buildings.TryGetValue(u.homeBuildingId, out var home)
+                    && home.IsAlive)
+                {
+                    u.carrying = true;
+                    u.carriedResource = tileResource.Value;
+                    u.carriedAmount = 1;
+                    // Пул ратуши наполняется первым (EconomyConfig.poolCapacity),
+                    // затем ресурс уходит в профильный склад — решает AiSystem.
+                    u.carryTarget = FindReceiver != null
+                        ? FindReceiver(u, tileResource.Value, u.cell)
+                        : home.cell;
+
+                    if (u.carryTarget.x < 0) u.carryTarget = home.cell;
+                    u.hasTaskTile = false;
+                    u.hasTaskStand = false;
+                    SetState(u, UnitState.Hauling);
+                }
+                else
+                {
+                    _reg.loots.Add(new LootEntity
+                    {
+                        id = _reg.NewLootId(),
+                        resource = tileResource.Value,
+                        amount = 1,
+                        cell = u.cell,
+                        picked = false,
+                        lifetime = -_rules.lootAppearDelay
+                    });
+                }
+
+                _bus.PublishTileChanged(u.taskTile.x, u.taskTile.y);
+            }
+        }
+
+        private void DepleteTile(GridPos pos, TileState tile)
+        {
+            tile.stock = 0;
+            tile.depleted = true;
+
+            // Меняем и сырую карту, и кэш клетки — иначе View рисует старый биом.
+            MapRules.DepleteToClearing(_reg.map, pos.x, pos.y);
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (!u.hasTaskTile || !u.taskTile.Equals(pos)) continue;
+                u.hasTaskTile = false;
+                if (u.state == UnitState.Working) SetState(u, UnitState.Assigned);
+            }
+
+            _bus.PublishTileChanged(pos.x, pos.y);
+        }
+
+        private void SetState(RuntimeUnit u, UnitState next)
+        {
+            if (u.state == next) return;
+
+            var from = u.state;
+            u.state = next;
+            _bus.PublishUnitStateChanged(u.id, from, next);
+        }
+    }
+}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1158f7ac6b969f44fb8f96cbd9c62550, type: 3}
+  m_Name: EconomyConfig
+  m_EditorClassIdentifier: Game.Config::Game.Config.EconomyConfig
+  upkeepInterval: 30
+  goldPerWorkerCycle: 1
+  lootPickupRadius: 1
+  lootPickupAnywhere: 1
+  lootLifetime: 0
+  starvationOrder: 00000000010000000200000003000000
+  poolCapacity: 20
+  hungerEnabled: 1
+  hungerCyclesToDeath: 4
+  hungerWorkPenalty: 0.25
+  hungerMinEfficiency: 0.5
+  hungerEatLoot: 1
+  hungerEatLootFromLevel: 1
+  hungerAttackAllies: 1
+  hungerAttackAlliesFromLevel: 3
+  showHungerLabels: 1
+  hungerStarvedFromLevel: 2
+  hungerHungryText: "\u0433\u043E\u043B\u043E\u0434\u0435\u043D"
+  hungerStarvedText: "\u0438\u0441\u0442\u043E\u0449\u0435\u043D"
+  hungerCannibalText: "\u043A\u0430\u043D\u043D\u0438\u0431\u0430\u043B"

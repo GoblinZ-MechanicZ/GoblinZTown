@@ -1,0 +1,17 @@
+{
+    "name": "Game.Entities",
+    "rootNamespace": "",
+    "references": [
+        "Game.Contracts",
+        "Game.Config"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

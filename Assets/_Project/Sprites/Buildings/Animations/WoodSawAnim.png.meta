@@ -1,0 +1,565 @@
+fileFormatVersion: 2
+guid: ffe5ac9135d54214ab4e17b4f3fce496
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -992456971292671155
+    second: WoodSawAnim_0
+  - first:
+      213: -6326218779966687654
+    second: WoodSawAnim_1
+  - first:
+      213: 2400082486878410205
+    second: WoodSawAnim_2
+  - first:
+      213: -5918958654996537058
+    second: WoodSawAnim_3
+  - first:
+      213: -7340528399541004293
+    second: WoodSawAnim_4
+  - first:
+      213: 6119867927887813228
+    second: WoodSawAnim_5
+  - first:
+      213: 8399415592517201496
+    second: WoodSawAnim_6
+  - first:
+      213: 9027660800555397465
+    second: WoodSawAnim_7
+  - first:
+      213: 5123372918893729301
+    second: WoodSawAnim_8
+  - first:
+      213: -4198236862340447160
+    second: WoodSawAnim_9
+  - first:
+      213: -8486735794305628397
+    second: WoodSawAnim_10
+  - first:
+      213: -9114843985278405442
+    second: WoodSawAnim_11
+  - first:
+      213: 6706839770667043085
+    second: WoodSawAnim_12
+  - first:
+      213: -8997115113779713310
+    second: WoodSawAnim_13
+  - first:
+      213: 240600722282974272
+    second: WoodSawAnim_14
+  - first:
+      213: 2940270230641869934
+    second: WoodSawAnim_15
+  - first:
+      213: -947192864915588231
+    second: WoodSawAnim_16
+  - first:
+      213: 7670367900533697650
+    second: WoodSawAnim_17
+  - first:
+      213: 8866979345868953899
+    second: WoodSawAnim_18
+  - first:
+      213: -1234702448966162889
+    second: WoodSawAnim_19
+  - first:
+      213: -7359452702711592556
+    second: WoodSawAnim_20
+  - first:
+      213: 6381877210400384805
+    second: WoodSawAnim_21
+  - first:
+      213: 538074865833532649
+    second: WoodSawAnim_22
+  - first:
+      213: 4034945330946270068
+    second: WoodSawAnim_23
+  - first:
+      213: -4271058242250641761
+    second: WoodSawAnim_24
+  - first:
+      213: -3339817497408012117
+    second: WoodSawAnim_25
+  - first:
+      213: -6872273030715098635
+    second: WoodSawAnim_26
+  - first:
+      213: 5548609140094976006
+    second: WoodSawAnim_27
+  - first:
+      213: 3342738720038186449
+    second: WoodSawAnim_28
+  - first:
+      213: 2438628160753477103
+    second: WoodSawAnim_29
+  - first:
+      213: 6837564385759147420
+    second: WoodSawAnim_30
+  - first:
+      213: -4938956225575856735
+    second: WoodSawAnim_31
+  - first:
+      213: -4248268834377175926
+    second: WoodSawAnim_32
+  - first:
+      213: 2319829318797001649
+    second: WoodSawAnim_33
+  - first:
+      213: 833165796912693761
+    second: WoodSawAnim_34
+  - first:
+      213: 4804509580562256254
+    second: WoodSawAnim_35
+  - first:
+      213: 3318002658165648105
+    second: WoodSawAnim_36
+  - first:
+      213: 9007912453921953038
+    second: WoodSawAnim_37
+  - first:
+      213: -9067603878211369567
+    second: WoodSawAnim_38
+  - first:
+      213: 8883599237652137989
+    second: WoodSawAnim_39
+  - first:
+      213: 3489064650382063061
+    second: WoodSawAnim_40
+  - first:
+      213: 2273158519235924356
+    second: WoodSawAnim_41
+  - first:
+      213: -8366692446245105985
+    second: WoodSawAnim_42
+  - first:
+      213: 1576296676602140447
+    second: WoodSawAnim_43
+  - first:
+      213: -4570466157411170311
+    second: WoodSawAnim_44
+  - first:
+      213: -3365113897872261203
+    second: WoodSawAnim_45
+  - first:
+      213: -7290710712205533500
+    second: WoodSawAnim_46
+  - first:
+      213: -2348410144367605376
+    second: WoodSawAnim_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WoodSawAnim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d438d3394a51a32f0800000000000000
+      internalID: -992456971292671155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a563ea09981c438a0800000000000000
+      internalID: -6326218779966687654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5160e3e4ece4120800000000000000
+      internalID: 2400082486878410205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1125b89672abdda0800000000000000
+      internalID: -5918958654996537058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf711b9ff44312a90800000000000000
+      internalID: -7340528399541004293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a1f0ab4732ee450800000000000000
+      internalID: 6119867927887813228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e6dd8baf7b09470800000000000000
+      internalID: 8399415592517201496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_7
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951b2d1eaa1b84d70800000000000000
+      internalID: 9027660800555397465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_8
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51654826680e91740800000000000000
+      internalID: 5123372918893729301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8444f3121dddcb5c0800000000000000
+      internalID: -4198236862340447160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_10
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31702dd72ce093a80800000000000000
+      internalID: -8486735794305628397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodSawAnim_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4ff5a10b1918180800000000000000
+      internalID: -9114843985278405442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7422436c9821b504da97540dacf1a94a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      WoodSawAnim_0: -992456971292671155
+      WoodSawAnim_1: -6326218779966687654
+      WoodSawAnim_10: -8486735794305628397
+      WoodSawAnim_11: -9114843985278405442
+      WoodSawAnim_2: 2400082486878410205
+      WoodSawAnim_3: -5918958654996537058
+      WoodSawAnim_4: -7340528399541004293
+      WoodSawAnim_5: 6119867927887813228
+      WoodSawAnim_6: 8399415592517201496
+      WoodSawAnim_7: 9027660800555397465
+      WoodSawAnim_8: 5123372918893729301
+      WoodSawAnim_9: -4198236862340447160
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,360 @@
+fileFormatVersion: 2
+guid: 84acedd5d202a994b8b95e7f33a6597f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3830595927685147041
+    second: WoodStorage_set_0
+  - first:
+      213: -62738184921131762
+    second: WoodStorage_set_1
+  - first:
+      213: -1867768367122686015
+    second: WoodStorage_set_2
+  - first:
+      213: 4646193765963262075
+    second: WoodStorage_set_3
+  - first:
+      213: -7593289016308640054
+    second: WoodStorage_set_4
+  - first:
+      213: -948786373540245841
+    second: WoodStorage_set_5
+  - first:
+      213: 3530101978838851496
+    second: WoodStorage_set_6
+  - first:
+      213: -7505858686266245436
+    second: WoodStorage_set_7
+  - first:
+      213: -2851122739693154675
+    second: WoodStorage_set_8
+  - first:
+      213: 2965809914316794151
+    second: WoodStorage_set_9
+  - first:
+      213: 536558212718226021
+    second: WoodStorage_set_10
+  - first:
+      213: 502624469855925633
+    second: WoodStorage_set_11
+  - first:
+      213: 318711341508856507
+    second: WoodStorage_set_12
+  - first:
+      213: 5782525162974757162
+    second: WoodStorage_set_13
+  - first:
+      213: -1154744857038110248
+    second: WoodStorage_set_14
+  - first:
+      213: 7709698261677834289
+    second: WoodStorage_set_15
+  - first:
+      213: 8371479483846858078
+    second: WoodStorage_set_16
+  - first:
+      213: 8837330673372851500
+    second: WoodStorage_set_17
+  - first:
+      213: 1604398535048778190
+    second: WoodStorage_set_18
+  - first:
+      213: -3703247468102082202
+    second: WoodStorage_set_19
+  - first:
+      213: 7636175584192657963
+    second: WoodStorage_set_20
+  - first:
+      213: 3847495581209734306
+    second: WoodStorage_set_21
+  - first:
+      213: -8727226715383790815
+    second: WoodStorage_set_22
+  - first:
+      213: -8029229140091611005
+    second: WoodStorage_set_23
+  - first:
+      213: 6387998827822618022
+    second: WoodStorage_set_24
+  - first:
+      213: -2580803990299265345
+    second: WoodStorage_set_25
+  - first:
+      213: -2743797586739541536
+    second: WoodStorage_set_26
+  - first:
+      213: 8936664730515264943
+    second: WoodStorage_set_27
+  - first:
+      213: -4278881617216634761
+    second: WoodStorage_set_28
+  - first:
+      213: -798842900579774296
+    second: WoodStorage_set_29
+  - first:
+      213: -7833429486945338085
+    second: WoodStorage_set_30
+  - first:
+      213: -2468361554906231638
+    second: WoodStorage_set_31
+  - first:
+      213: 4253238276069224284
+    second: WoodStorage_set_32
+  - first:
+      213: 4975774190547675533
+    second: WoodStorage_set_33
+  - first:
+      213: 4761746887785092280
+    second: WoodStorage_set_34
+  - first:
+      213: 2905914995772435247
+    second: WoodStorage_set_35
+  - first:
+      213: -15379781188661067
+    second: WoodStorage_set_36
+  - first:
+      213: -3564975536469430980
+    second: WoodStorage_set_37
+  - first:
+      213: -603918014909707567
+    second: WoodStorage_set_38
+  - first:
+      213: -1220225750272948809
+    second: WoodStorage_set_39
+  - first:
+      213: -8558476037977240731
+    second: WoodStorage_set_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WoodStorage_set_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f56d4449c4df6dac0800000000000000
+      internalID: -3830595927685147041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodStorage_set_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e055ce504fb112ff0800000000000000
+      internalID: -62738184921131762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodStorage_set_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfd0f2e09a5416e0800000000000000
+      internalID: -1867768367122686015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodStorage_set_3
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b78efd11d989a7040800000000000000
+      internalID: 4646193765963262075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a11b128522f126548a8b1b5006873cc1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      WoodStorage_set_0: -3830595927685147041
+      WoodStorage_set_1: -62738184921131762
+      WoodStorage_set_2: -1867768367122686015
+      WoodStorage_set_3: 4646193765963262075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

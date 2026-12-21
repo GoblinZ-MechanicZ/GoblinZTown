@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecae84bfde49db242bcb351a230668e6, type: 3}
+  m_Name: HudConfig
+  m_EditorClassIdentifier: Game.Config::Game.Config.HudConfig
+  panelBackground: {fileID: -278213488, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
+  topBarBackground: {fileID: -6930905788870033850, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
+  infoPanelBackground: {fileID: 0}
+  infoTitleBackground: {fileID: 0}
+  buildPanelBackground: {fileID: 1696179028, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
+  iconBackground: {fileID: 0}
+  iconBackgroundActive: {fileID: 0}
+  buttonBackground: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  barBackground: {fileID: 0}
+  barFill: {fileID: 0}
+  resourceIcons:
+  - {fileID: 21300000, guid: 086833f42aa139e4c8ca9ad2d902837d, type: 3}
+  - {fileID: 21300000, guid: 7a0bac8e0a6dcc94ea59c56e02a22fd9, type: 3}
+  - {fileID: 21300000, guid: 35b0c285e2078a546976e2339074106e, type: 3}
+  - {fileID: 21300000, guid: 57462fdcef9fe3843914658ad16a48c3, type: 3}
+  populationIcon: {fileID: 21300000, guid: 607ade15d23b726478d2c2c9c1087279, type: 3}
+  freeResidentIcon: {fileID: 847402033253516419, guid: 98cc47c48c3a3b04cb28c02c92d1cc9b, type: 3}
+  warriorIcon: {fileID: -5963945849417036405, guid: 276dd89a31c65d04bbd29558ddac644a, type: 3}
+  buildingIcons:
+  - {fileID: 0}
+  - {fileID: -2874775115684918475, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: 1892182096, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: 1057499808, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: -708077818, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: -1498068598, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: 1083041546, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: -1983711027, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: -60890415, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: 1998564988, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  menuItemFraction: 0.0933
+  marginX: 4.5
+  marginY: 0
+  topBarHeight: 60
+  popupWidthFraction: 0.246
+  popupMaxHeightFraction: 0.633
+  menuPaddingX: 13
+  menuPaddingY: 40
+  infoTextAnchor: 4
+  infoTitleAnchor: 4
+  infoTitleHeight: 53.3
+  infoTextWidth: 1
+  infoTextHeight: 1
+  infoFitToPanel: 1
+  infoMinFontSize: 14
+  infoPadding: 0
+  infoButtonPadding: 13
+  progressPaddingLeft: 37.4
+  progressPaddingTop: 14.6
+  progressPaddingBottom: 16.8
+  statusPanelBackground: {fileID: -6930905788870033850, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
+  statusWidthFraction: 0.728
+  statusHeight: 49.8
+  statusPadding: 22.1
+  statusOffsetY: 17
+  statusTextAnchor: 4
+  font: {fileID: 12800000, guid: 316b9778fae867f4395c31e38e63a1cd, type: 3}
+  panelColor: {r: 0, g: 0.29999995, b: 1, a: 0.8352941}
+  topBarColor: {r: 0.23331259, g: 0.30199805, b: 0.46226418, a: 0.92}
+  infoPanelColor: {r: 0.24697402, g: 0.38231575, b: 0.6981132, a: 1}
+  infoTitleColor: {r: 0.13550194, g: 0.8207547, b: 0.2714146, a: 0.05882353}
+  buildPanelColor: {r: 0.8207547, g: 0.15098791, b: 0.6322356, a: 0.8235294}
+  statusPanelColor: {r: 0.8018868, g: 0.16264686, b: 0.42854592, a: 0.9490196}
+  iconColor: {r: 1, g: 1, b: 1, a: 0}
+  iconColorActive: {r: 0.55, g: 0.42, b: 0.12, a: 0.95}
+  barColor: {r: 1, g: 0.8816934, b: 0, a: 0.7019608}
+  barBackgroundColor: {r: 0.26415092, g: 0.26415092, b: 0.26415092, a: 0.33333334}
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  fontSize: 32
+  mobilizeButtonSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  mobilizeReadyColor: {r: 0.55, g: 0.42, b: 0.12, a: 0.95}
+  mobilizeActiveColor: {r: 0.55, g: 0.12, b: 0.1, a: 0.95}
+  mobilizeCooldownColor: {r: 0.18, g: 0.2, b: 0.24, a: 0.95}
+  mobilizeWidthFraction: 0.2754
+  mobilizeHeight: 55.4
+  demolishButtonSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  demolishColor: {r: 0.3, g: 0.13, b: 0.13, a: 0.95}
+  demolishConfirmColor: {r: 0.62, g: 0.1, b: 0.08, a: 0.95}
+  demolishWidthFraction: 0.552
+  buttonPressedBackground: {fileID: 0}
+  iconBackgroundPressed: {fileID: 0}
+  mobilizeButtonPressedSprite: {fileID: 0}
+  demolishButtonPressedSprite: {fileID: 0}
+  pressedDarken: 1
+  buildMenuOrder: 

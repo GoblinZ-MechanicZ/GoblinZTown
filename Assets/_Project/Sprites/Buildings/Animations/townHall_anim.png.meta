@@ -1,0 +1,508 @@
+fileFormatVersion: 2
+guid: dab0e81abd5d51b449b16d962d9b35b0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1093715999528687448
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_0"
+  - first:
+      213: 7304303602703439272
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_1"
+  - first:
+      213: 370458480230715300
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_2"
+  - first:
+      213: -1132914309362794695
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_3"
+  - first:
+      213: 1345434411709299377
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_4"
+  - first:
+      213: 1070493105443375175
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_5"
+  - first:
+      213: 6171298352692296553
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_6"
+  - first:
+      213: -1296362500986360899
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_7"
+  - first:
+      213: 3993018430413393295
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_8"
+  - first:
+      213: 5803625765130336865
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_9"
+  - first:
+      213: 6150264076699223161
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_10"
+  - first:
+      213: 3961158690329485572
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_11"
+  - first:
+      213: 6656041072327561904
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_12"
+  - first:
+      213: 8858725939328208619
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_13"
+  - first:
+      213: 6636878461190876026
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_14"
+  - first:
+      213: -3434337917883428871
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_15"
+  - first:
+      213: 5470999742344853525
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_16"
+  - first:
+      213: 2364344998456266339
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_17"
+  - first:
+      213: 3139305860574861589
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_18"
+  - first:
+      213: 6267924196041587257
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_19"
+  - first:
+      213: -615490969167878752
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_20"
+  - first:
+      213: -5406512981818033896
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_21"
+  - first:
+      213: 4131594730520456028
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_22"
+  - first:
+      213: -4614876466181312351
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_23"
+  - first:
+      213: 3801668743105158503
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_24"
+  - first:
+      213: -4250164424542132403
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_25"
+  - first:
+      213: -8838485532241231221
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_26"
+  - first:
+      213: 102385908351142002
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_27"
+  - first:
+      213: -5092314921154217890
+    second: "\u0411\u0435\u0437 \u0438\u043C\u0435\u043D\u0438_28"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: townHall_anim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5e66beece5ebda47bb22b63c4a47297
+      internalID: 1059790173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dbf7c296ac072c49adc20e58bfa43fb
+      internalID: 682740891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1896
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 787d455fcdb0e644f9b363269a6f99df
+      internalID: -841458595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b88f47fb0b65a5b41a34a4249a9f11d7
+      internalID: 696952131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 053cfca44ff315e4c8da7c7eca55904b
+      internalID: 484937876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1264
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cba0bd6b0edcc3241969a6d66baeda9a
+      internalID: -542441921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fe6a32d0afdd64c9064e75e60dec14
+      internalID: 1246351034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_7
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89d2dc8aa56c3194a9ea1c8550ec3651
+      internalID: -928520347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_8
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 632
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68146d02b23e64f479b8e7695e3fdcac
+      internalID: 1118904539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f1adb00e71f2014d9ab2b0179f6ee19
+      internalID: 894385134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_10
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c2aa59b7acda544a9851175176dac3
+      internalID: 1357660267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: townHall_anim_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 0
+        width: 424
+        height: 632
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1233f76415bed1e4a8361cab6320d2e7
+      internalID: 1512041272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a14ab6e34a8f9cd4e9253433c07ffaa8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":424.0,"y":632.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      townHall_anim_0: 1059790173
+      townHall_anim_1: 682740891
+      townHall_anim_10: 1357660267
+      townHall_anim_11: 1512041272
+      townHall_anim_2: -841458595
+      townHall_anim_3: 696952131
+      townHall_anim_4: 484937876
+      townHall_anim_5: -542441921
+      townHall_anim_6: 1246351034
+      townHall_anim_7: -928520347
+      townHall_anim_8: 1118904539
+      townHall_anim_9: 894385134
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

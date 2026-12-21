@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 922b7cb40619e344aa78f51185da3dd2, type: 3}
+  m_Name: MainMenuConfig
+  m_EditorClassIdentifier: Game.Config::Game.Config.MainMenuConfig
+  background: {fileID: 21300000, guid: 3f0e47ac54516be4b9b8defb81a729cb, type: 3}
+  panelBackground: {fileID: -5724111553924352075, guid: c1db0282cd7b7374fabc2ddafedeeb14, type: 3}
+  buttonBackground: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  buttonBackgroundHover: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  buttonBackgroundPressed: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  pressedDarken: 0.834
+  font: {fileID: 12800000, guid: 316b9778fae867f4395c31e38e63a1cd, type: 3}
+  tutorialSprites:
+  - {fileID: 21300000, guid: 790a3d00ebf45b04bb2d67a0afb5cb65, type: 3}
+  - {fileID: 21300000, guid: 90422b28ae9d632488a6f971324290f9, type: 3}
+  - {fileID: 21300000, guid: 6f5691bcf90854a468cc39dba51f2a01, type: 3}
+  - {fileID: 21300000, guid: 6b62e0b4619fe6746b0f391e38960e85, type: 3}
+  - {fileID: 21300000, guid: 774e6a1c3a959404dbd4c4a258368d62, type: 3}
+  tutorialSpriteMargin: 0
+  tutorialButtonHeight: 0.057
+  tutorialButtonBottomMargin: 0
+  tutorialButtonSideMargin: 0.2
+  tutorialNextSprite: {fileID: 21300000, guid: 6ec26563242951d4299b6459b8663e80, type: 3}
+  tutorialPrevSprite: {fileID: 21300000, guid: cf0e097dededd2d45a832c2d6e6fab23, type: 3}
+  tutorialMenuSprite: {fileID: 21300000, guid: ba02c6fdf8c827a4a844095938547a50, type: 3}
+  panelMargin: 0
+  panelPadding: 0
+  titleSpacing: 80
+  buttonsTopSpacing: 81.1
+  buttonSpacing: 26
+  buttonPaddingX: 0
+  buttonPaddingY: 0
+  tutorialPadding: 0
+  tutorialSpriteSpacing: 0
+  settingsPadding: 0
+  backgroundColor: {r: 0.08, g: 0.09, b: 0.11, a: 0}
+  panelColor: {r: 0.13, g: 0.14, b: 0.17, a: 0}
+  buttonColor: {r: 0, g: 0, b: 1, a: 1}
+  buttonTextColor: {r: 0.14923391, g: 0.31132078, b: 0.0748932, a: 1}
+  titleTextColor: {r: 0.30526364, g: 0.5188679, b: 0.2667764, a: 1}
+  subtitleTextColor: {r: 0.3413329, g: 0.4716981, b: 0.30927375, a: 1}
+  bodyTextColor: {r: 0.20733976, g: 0.4056604, b: 0.14351194, a: 1}
+  errorTextColor: {r: 0.95, g: 0.45, b: 0.4, a: 1}
