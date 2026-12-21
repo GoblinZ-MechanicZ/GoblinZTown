@@ -46,7 +46,18 @@ namespace Game.Combat
             for (int i = 0; i < units.Count; i++)
             {
                 var u = units[i];
-                if (!u.HasAttack || u.IsDead) continue;
+                if (u.IsDead) continue;
+                if (u.cfg == null) continue;
+
+                if (u.damagedTimer > 0f) u.damagedTimer = Math.Max(0f, u.damagedTimer - dt);
+
+                // Ред. 27, п. 6: мирный юнит (не боец и не ополченец) при виде врага
+                // убегает; в бой вступает только если его ударили и сняли здоровье.
+                bool peaceful = !u.IsEnemy && !u.IsCombat && !u.mobilized;
+                if (peaceful) UpdatePeacefulFlee(u);
+                else u.fleeing = false;
+
+                if (!u.HasAttack) continue;
 
                 bool inPost = u.profession == ProfessionId.Watchman && IsInTower(u);
 
@@ -74,6 +85,8 @@ namespace Game.Combat
                 // не дожидаясь, пока тот ударит по конкретному зданию.
                 else if (u.mobilized) shouldEngage = found;
                 else if (inPost) shouldEngage = found;
+                else if (peaceful) shouldEngage = hungryFrenzy
+                                                  || (found && u.damagedTimer > 0f && targetUnit != null);
                 else shouldEngage = hungryFrenzy || (found && IsThreatNearby(u));
 
                 if (shouldEngage && found)
@@ -106,7 +119,7 @@ namespace Game.Combat
                     // Дозорный в башне стреляет той же навесной стрелой (визуал в Game.MapView).
                     if (inPost) _bus.PublishTowerShot(u.cell, targetCell);
 
-                    if (targetUnit != null) DamageUnit(targetUnit, u.cfg.attackDamage);
+                    if (targetUnit != null) DamageUnit(targetUnit, u.cfg.attackDamage, u);
                     else if (targetBuilding != null) _buildings.ApplyDamage(targetBuilding, u.cfg.attackDamage);
                 }
                 else if (u.state == UnitState.Fighting)
@@ -145,6 +158,24 @@ namespace Game.Combat
                     }
                 }
             }
+        }
+
+        /// <summary>Мирный юнит: видит врага — бежит; получил урон — дерётся (ред. 27, п. 6).</summary>
+        private void UpdatePeacefulFlee(RuntimeUnit u)
+        {
+            bool enemySeen = false;
+            int range = Math.Max(1, u.cfg != null ? u.cfg.visionRange : 3);
+
+            foreach (var e in _reg.AliveUnits())
+            {
+                if (e == null || !e.IsEnemy || e.IsDead) continue;
+                if (MapRules.Distance(u.cell, e.cell) > range) continue;
+                enemySeen = true;
+                break;
+            }
+
+            // Получил урон — отвечает в бою; без урона при виде врага убегает.
+            u.fleeing = enemySeen && u.damagedTimer <= 0f;
         }
 
         /// <summary>Ближайший свой юнит в радиусе обзора — цель голодного (hungerAttackAllies).</summary>
@@ -262,11 +293,23 @@ namespace Game.Combat
             return unit != null || building != null;
         }
 
-        public void DamageUnit(RuntimeUnit u, int dmg)
+        /// <summary>
+        /// Нанести урон юниту. source — кто ударил (для мирного это повод ответить
+        /// в бою, ред. 27, п. 6); у башни и голода источника нет.
+        /// </summary>
+        public void DamageUnit(RuntimeUnit u, int dmg, RuntimeUnit source = null)
         {
             if (u == null || u.IsDead) return;
 
+            int before = u.hp;
             u.hp = Math.Max(0, u.hp - dmg);
+
+            if (u.hp < before && !u.IsEnemy && source != null && source.IsEnemy)
+            {
+                u.damagedTimer = 5f;
+                u.lastAttackerId = source.id;
+            }
+
             if (u.hp <= 0) KillUnit(u);
         }
 
@@ -316,8 +359,7 @@ namespace Game.Combat
                 }
             }
 
-            var tile = _reg.map.Get(u.cell);
-            if (tile.unitId == u.id) tile.unitId = -1;
+            _reg.RefreshCell(u.cell);
 
             if (_rules.cannibal)
             {
@@ -400,12 +442,8 @@ namespace Game.Combat
                 if (u.cfg == null) continue;
                 if (u.state != UnitState.Working) continue;
                 if (!u.hasTaskTile) continue;
-                if (u.cell.x != u.taskTile.x || u.cell.y != u.taskTile.y)
-                {
-                    // Клетка ресурса может быть непроходимой (лес, горы): добываем с соседней.
-                    int manhattan = Math.Abs(u.cell.x - u.taskTile.x) + Math.Abs(u.cell.y - u.taskTile.y);
-                    if (manhattan != 1) continue;
-                }
+                // Ред. 27, п. 4: добыча идёт только с клетки, на которой стоит рабочий.
+                if (u.cell.x != u.taskTile.x || u.cell.y != u.taskTile.y) continue;
 
                 var tile = _reg.map.Get(u.taskTile);
                 if (tile.depleted || tile.stock <= 0) continue;

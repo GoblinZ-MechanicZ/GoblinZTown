@@ -90,11 +90,36 @@ namespace Game.Entities
 
         public void MoveUnit(RuntimeUnit u, GridPos to)
         {
-            var from = map.Get(u.cell);
-            if (from.unitId == u.id) from.unitId = -1;
+            if (u == null || map == null) return;
+
+            var oldCell = u.cell;
+            var from = map.Get(oldCell);
 
             u.cell = to;
             map.Get(to).unitId = u.id;
+
+            // На клетке может стоять несколько своих юнитов (проход сквозь друг друга):
+            // уходя, оставляем в клетке id другого живого юнита, а не пустоту.
+            if (from.unitId == u.id) from.unitId = FindUnitIdAt(oldCell, u.id);
+        }
+
+        /// <summary>Пересчитать, какой живой юнит числится за клеткой (после смерти/ухода).</summary>
+        public void RefreshCell(GridPos p)
+        {
+            if (map == null || !map.InBounds(p.x, p.y)) return;
+            map.Get(p).unitId = FindUnitIdAt(p, -1);
+        }
+
+        private int FindUnitIdAt(GridPos p, int exceptId)
+        {
+            foreach (var pair in units)
+            {
+                var o = pair.Value;
+                if (o == null || o.id == exceptId || o.IsDead) continue;
+                if (o.cell.x == p.x && o.cell.y == p.y) return o.id;
+            }
+
+            return -1;
         }
 
         public void RegisterBuilding(RuntimeBuilding b)
@@ -115,9 +140,9 @@ namespace Game.Entities
         {
             if (u == null) return;
 
-            var tile = map.Get(u.cell);
-            if (tile.unitId == u.id) tile.unitId = -1;
+            var cell = u.cell;
             units.Remove(u.id);
+            RefreshCell(cell);
         }
     }
 }

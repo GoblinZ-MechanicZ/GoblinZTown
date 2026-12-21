@@ -101,10 +101,10 @@ namespace Game.Entities
         }
 
         /// <summary>
-        /// Есть ли рядом ресурс, к которому реально можно подойти: сама ресурсная
-        /// клетка или её проходимый сосед достижимы от места постройки. Повторяет
-        /// поиск AiSystem.TryChooseTile, поэтому «зелёный» призрак не превращается
-        /// в лесопилку, которая встанет и не начнёт добычу.
+        /// Есть ли рядом ресурс, на который рабочий реально встанет: с ред. 27 добыча
+        /// идёт только с клетки под ногами, поэтому достижима должна быть сама
+        /// ресурсная клетка (для рабочего этой добычи она проходима и в горах).
+        /// Повторяет поиск AiSystem.TryChooseTile.
         /// </summary>
         public static bool HasReachableGatherTarget(EntityRegistry reg, BuildingConfig cfg, GridPos cell)
         {
@@ -113,7 +113,7 @@ namespace Game.Entities
             ResourceId wanted = cfg.hasGatherResource ? cfg.gatherResource : cfg.producedResource;
             int range = cfg.hasMaxResourceRange ? Math.Max(1, cfg.maxResourceRange) : 8;
 
-            var dist = Pathfinder.DistanceMap(reg, cell, false);
+            var dist = Pathfinder.GatherDistanceMap(reg, cell, wanted);
             if (dist == null) return false;
 
             int sx = reg.map.sizeX;
@@ -143,16 +143,6 @@ namespace Game.Entities
                     if (!tileResource.HasValue || tileResource.Value != wanted) continue;
 
                     if (dist[Grid.Index(x, y, sx)] > 0) return true;
-
-                    // Ресурсная клетка занята/непроходима — проверяем подход к ней.
-                    for (int i = 0; i < Grid.Neighbours4.Length; i++)
-                    {
-                        int nx = x + Grid.Neighbours4[i].x;
-                        int ny = y + Grid.Neighbours4[i].y;
-                        if (!reg.map.InBounds(nx, ny)) continue;
-                        if (!Pathfinder.IsWalkable(reg, nx, ny, false)) continue;
-                        if (dist[Grid.Index(nx, ny, sx)] > 0) return true;
-                    }
                 }
             }
 

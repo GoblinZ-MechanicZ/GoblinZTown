@@ -64,6 +64,13 @@ namespace Game.Entities
         public float lootCooldown;
         public bool seekLoot;    // работник донёс ресурс и ищет лут рядом
         public bool fleeing;     // мирный житель убегает к ратуше
+        public bool hasPreLootState;
+        public UnitState preLootState = UnitState.Free;
+
+        /// <summary>Сколько секунд ещё мирный юнит считается атакованным (может отвечать на удар).</summary>
+        public float damagedTimer;
+        /// <summary>Кто последним нанёс урон — цель для ответного боя мирного юнита.</summary>
+        public int lastAttackerId = -1;
 
         public bool IsFree => state == UnitState.Free;
         public bool IsDead => state == UnitState.Dead;

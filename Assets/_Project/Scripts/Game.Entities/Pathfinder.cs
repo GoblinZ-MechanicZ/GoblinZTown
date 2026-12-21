@@ -41,6 +41,66 @@ namespace Game.Entities
             return b.workerId >= 0 && b.workerId == unit.id;
         }
 
+        /// <summary>Ресурс, который юнит добывает своим зданием (для рабочих специальностей).</summary>
+        public static bool TryGetGatherResource(EntityRegistry reg, RuntimeUnit unit, out ResourceId resource)
+        {
+            resource = default;
+            if (reg == null || unit == null || unit.IsEnemy || unit.IsCombat) return false;
+
+            RuntimeBuilding b = null;
+            if (unit.homeBuildingId >= 0) reg.buildings.TryGetValue(unit.homeBuildingId, out b);
+
+            if ((b == null || !b.IsAlive) && reg.buildings != null)
+            {
+                foreach (var pair in reg.buildings)
+                {
+                    var candidate = pair.Value;
+                    if (candidate != null && candidate.IsAlive && candidate.workerId == unit.id)
+                    {
+                        b = candidate;
+                        break;
+                    }
+                }
+            }
+
+            if (b != null && b.cfg != null && b.cfg.productionMode == ProductionMode.Gather)
+            {
+                resource = b.cfg.hasGatherResource ? b.cfg.gatherResource : b.cfg.producedResource;
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Клетка ресурса, с которой этот рабочий добывает: на неё можно встать и пройти
+        /// по ней, даже если биом непроходим (лес, горы) — ред. 27, пп. 4–5.
+        /// </summary>
+        private static bool IsGatherTile(EntityRegistry reg, RuntimeUnit unit, int x, int y, TileState tile)
+        {
+            if (reg == null || reg.map == null || unit == null || unit.IsEnemy || unit.IsCombat) return false;
+            if (tile == null || tile.depleted || tile.stock <= 0 || tile.buildingId >= 0) return false;
+
+            ResourceId? tileResource = MapRules.ResourceOf(reg.map.biomeMap, tile);
+            if (!tileResource.HasValue) return false;
+
+            if (unit.hasTaskTile && unit.taskTile.x == x && unit.taskTile.y == y) return true;
+
+            if (!TryGetGatherResource(reg, unit, out var wanted)) return false;
+            return wanted == tileResource.Value;
+        }
+
+        /// <summary>Клетка ресурса, которую можно занять при проверке постройки (юнита ещё нет).</summary>
+        private static bool IsGatherTileForResource(EntityRegistry reg, int x, int y, ResourceId wanted)
+        {
+            if (reg == null || reg.map == null) return false;
+            var tile = reg.map.Get(x, y);
+            if (tile == null || tile.depleted || tile.stock <= 0 || tile.buildingId >= 0) return false;
+
+            ResourceId? tileResource = MapRules.ResourceOf(reg.map.biomeMap, tile);
+            return tileResource.HasValue && tileResource.Value == wanted;
+        }
+
         /// <summary>Проходима ли клетка по правилам передвижения (без учёта занятости юнитами).</summary>
         public static bool IsWalkable(EntityRegistry reg, int x, int y, bool forEnemy)
             => IsWalkable(reg, x, y, forEnemy, null);
@@ -60,20 +120,30 @@ namespace Game.Entities
             if (tile.buildingId >= 0) reg.buildings.TryGetValue(tile.buildingId, out b);
             if (b != null && !b.IsAlive) b = null;
 
+            bool friendlyUnit = unit != null && !unit.IsEnemy && !forEnemy;
+
+            // Ред. 27, п. 3: свой юнит входит в любое дружественное здание — не только
+            // в своё рабочее (склад, казарма, ратуша, стена). Врагам здания непроходимы.
+            if (friendlyUnit && b != null) return true;
+
             bool ownWorkplace = IsOwnWorkplace(b, unit);
 
             var biome = map.biomeDefs != null && tile.biome >= 0 && tile.biome < map.biomeDefs.Length
                 ? map.biomeDefs[tile.biome] : null;
 
+            // Ред. 27, пп. 4–5: рабочий встаёт на клетку ресурса и проходит по
+            // непроходимому биому, если добывает с него.
+            bool gatherHere = friendlyUnit && IsGatherTile(reg, unit, x, y, tile);
+
             // Горы не проходимы совсем: ни жители, ни враги, ни рабочие. Исключение — своя
-            // рабочая клетка: каменоломня стоит в горах, и её рабочий входит внутрь здания.
-            if (!ownWorkplace && MapRules.IsMountain(biome)) return false;
+            // рабочая клетка и клетка, с которой рабочий добывает.
+            if (!ownWorkplace && !gatherHere && MapRules.IsMountain(biome)) return false;
 
             // Лес врагам не пройти, пока он не срублен: они его разрушают (AiSystem.ChopForest),
             // после чего клетка становится вырубкой и открывается. Жители сквозь лес ходят.
             if (forEnemy && MapRules.IsForest(biome)) return false;
 
-            if (!ownWorkplace && MapRules.Passability(map.biomeMap, x, y) <= 1) return false;
+            if (!ownWorkplace && !gatherHere && MapRules.Passability(map.biomeMap, x, y) <= 1) return false;
 
             if (b != null)
             {
@@ -95,8 +165,12 @@ namespace Game.Entities
             if (tile.unitId >= 0 && tile.unitId != unit.id
                 && reg.units.TryGetValue(tile.unitId, out var other) && !other.IsDead)
             {
+                // Ред. 27, п. 3: свои юниты проходят друг сквозь друга (и стоят вместе
+                // на клетке здания). Чужой (вражеский) юнит клетку не отдаёт.
+                if (other.IsEnemy != unit.IsEnemy) return false;
+
                 // На клетке здания рабочие могут стоять вместе (бригада у лесопилки).
-                if (tile.buildingId < 0) return false;
+                if (tile.buildingId < 0 && other.IsEnemy) return false;
             }
 
             return true;
@@ -117,6 +191,41 @@ namespace Game.Entities
 
             EnsureBuffers(sx, sy);
             if (!Bfs(reg, start, goal, forEnemy, sx, sy)) return false;
+
+            int walk = goal;
+            int guard = 0;
+            while (_prev[walk] != start)
+            {
+                walk = _prev[walk];
+                if (walk < 0 || ++guard > _dist[goal]) return false;
+            }
+
+            step = new GridPos(Grid.ToX(walk, sx), Grid.ToY(walk, sx));
+            return true;
+        }
+
+        /// <summary>
+        /// Первый шаг к цели по правилам конкретного юнита: своё/любое дружественное
+        /// здание, клетка его добычи, проход сквозь своих. Нужен движению рабочих и
+        /// жителей — старый общий BFS не знал этих исключений.
+        /// </summary>
+        public static bool TryNextStepFor(EntityRegistry reg, RuntimeUnit unit, GridPos from, GridPos to,
+            out GridPos step)
+        {
+            step = from;
+            if (unit == null) return TryNextStep(reg, from, to, false, out step);
+
+            var map = reg.map;
+            if (map == null) return false;
+
+            int sx = map.sizeX, sy = map.sizeY;
+            int start = Grid.Index(from.x, from.y, sx);
+            int goal = Grid.Index(to.x, to.y, sx);
+
+            if (start == goal) return false;
+
+            EnsureBuffers(sx, sy);
+            if (!BfsFor(reg, unit, start, goal, sx, sy)) return false;
 
             int walk = goal;
             int guard = 0;
@@ -244,6 +353,99 @@ namespace Game.Entities
                     int ny = cy + Grid.Neighbours4[i].y;
                     if (!Grid.InBounds(nx, ny, sx, sy)) continue;
                     if (!IsWalkable(reg, nx, ny, forEnemy)) continue;
+
+                    int ni = Grid.Index(nx, ny, sx);
+                    if (_dist[ni] >= 0) continue;
+
+                    _dist[ni] = _dist[cur] + 1;
+                    _queue[tail++] = ni;
+                }
+            }
+
+            return _dist;
+        }
+
+        /// <summary>
+        /// Карта расстояний для конкретного юнита: с учётом его проходимости
+        /// (клетки добычи, дружественные здания). Переиспользуемый буфер.
+        /// </summary>
+        public static int[] UnitDistanceMap(EntityRegistry reg, RuntimeUnit unit, GridPos from)
+        {
+            if (unit == null) return DistanceMap(reg, from, false);
+
+            var map = reg.map;
+            if (map == null) return null;
+
+            int sx = map.sizeX, sy = map.sizeY;
+            EnsureBuffers(sx, sy);
+
+            int total = sx * sy;
+            for (int i = 0; i < total; i++) _dist[i] = -1;
+
+            int start = Grid.Index(from.x, from.y, sx);
+            int head = 0, tail = 0;
+            _dist[start] = 0;
+            _queue[tail++] = start;
+
+            while (head < tail)
+            {
+                int cur = _queue[head++];
+                int cx = Grid.ToX(cur, sx);
+                int cy = Grid.ToY(cur, sx);
+
+                for (int i = 0; i < Grid.Neighbours4.Length; i++)
+                {
+                    int nx = cx + Grid.Neighbours4[i].x;
+                    int ny = cy + Grid.Neighbours4[i].y;
+                    if (!Grid.InBounds(nx, ny, sx, sy)) continue;
+                    if (!IsWalkable(reg, nx, ny, unit.IsEnemy, unit)) continue;
+
+                    int ni = Grid.Index(nx, ny, sx);
+                    if (_dist[ni] >= 0) continue;
+
+                    _dist[ni] = _dist[cur] + 1;
+                    _queue[tail++] = ni;
+                }
+            }
+
+            return _dist;
+        }
+
+        /// <summary>
+        /// Карта расстояний для проверки постановки добывающего здания: клетка нужного
+        /// ресурса считается достижимой, даже если её биом непроходим (рабочий встанет на неё).
+        /// </summary>
+        public static int[] GatherDistanceMap(EntityRegistry reg, GridPos from, ResourceId wanted)
+        {
+            var map = reg.map;
+            if (map == null) return null;
+
+            int sx = map.sizeX, sy = map.sizeY;
+            EnsureBuffers(sx, sy);
+
+            int total = sx * sy;
+            for (int i = 0; i < total; i++) _dist[i] = -1;
+
+            int start = Grid.Index(from.x, from.y, sx);
+            int head = 0, tail = 0;
+            _dist[start] = 0;
+            _queue[tail++] = start;
+
+            while (head < tail)
+            {
+                int cur = _queue[head++];
+                int cx = Grid.ToX(cur, sx);
+                int cy = Grid.ToY(cur, sx);
+
+                for (int i = 0; i < Grid.Neighbours4.Length; i++)
+                {
+                    int nx = cx + Grid.Neighbours4[i].x;
+                    int ny = cy + Grid.Neighbours4[i].y;
+                    if (!Grid.InBounds(nx, ny, sx, sy)) continue;
+
+                    bool walk = IsWalkable(reg, nx, ny, false)
+                                || IsGatherTileForResource(reg, nx, ny, wanted);
+                    if (!walk) continue;
 
                     int ni = Grid.Index(nx, ny, sx);
                     if (_dist[ni] >= 0) continue;

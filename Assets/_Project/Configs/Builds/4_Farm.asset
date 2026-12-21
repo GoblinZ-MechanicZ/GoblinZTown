@@ -19,7 +19,7 @@ MonoBehaviour:
   maxHp: 60
   destructionTime: 0.5
   repairSpeed: 10
-  productionMode: 1
+  productionMode: 0
   hasProducedResource: 1
   producedResource: 2
   hasProducedUnit: 0
@@ -30,18 +30,18 @@ MonoBehaviour:
   productionCost: []
   consumesWorker: 0
   stopAfterProducedUnit: 0
-  productionTime: 5
+  productionTime: 8
   maxStock: 60
   hasWorkerProfession: 1
   workerProfession: 0
-  hasGatherResource: 1
-  gatherResource: 0
-  hasMaxResourceRange: 1
-  maxResourceRange: 4
+  hasGatherResource: 0
+  gatherResource: 2
+  hasMaxResourceRange: 0
+  maxResourceRange: 6
   hasMaxDistanceFromTownHall: 0
   maxDistanceFromTownHall: 0
-  allowedBiomes: 0200000004000000
-  harvestOnBuild: 1
+  allowedBiomes: 02000000
+  harvestOnBuild: 0
   attackDamage: 0
   attackRange: 4
   attackCooldown: 1

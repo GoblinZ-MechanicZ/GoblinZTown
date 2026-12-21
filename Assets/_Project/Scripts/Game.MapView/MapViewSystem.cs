@@ -98,6 +98,10 @@ namespace Game.MapView
         [Tooltip("Цвет текста плашки голода")]
         public Color hungerLabelTextColor = Color.black;
 
+        [Tooltip("Шрифт плашки голода. Пусто — берётся шрифт HUD из HudConfig, затем шрифт GUI. " +
+                 "Нужен для WebGL: динамический шрифт по умолчанию там не рисует кириллицу.")]
+        public Font hungerLabelFont;
+
         [Header("Анимации врат по стороне периметра (приоритетнее статичных спрайтов)")]
         public GateAnimationLibrary gateAnimations;
 
@@ -1001,6 +1005,7 @@ namespace Game.MapView
             if (cam == null) return;
 
             if (_hungerStyle == null) _hungerStyle = BuildHungerStyle();
+            EnsureHungerStyle();
 
             int oldDepth = GUI.depth;
             GUI.depth = HungerLabelDepth;
@@ -1033,14 +1038,35 @@ namespace Game.MapView
             var style = new GUIStyle(GUI.skin.label)
             {
                 alignment = TextAnchor.MiddleCenter,
-                clipping = TextClipping.Clip,
+                clipping = TextClipping.Overflow,
                 wordWrap = false,
                 richText = false,
+                fontStyle = FontStyle.Normal,
                 padding = new RectOffset(0, 0, 0, 0),
                 margin = new RectOffset(0, 0, 0, 0)
             };
             style.normal.textColor = hungerLabelTextColor;
             return style;
+        }
+
+        /// <summary>
+        /// Шрифт с кириллицей для плашки (ред. 27, п. 1). В WebGL GUI.skin.label не рисует
+        /// русский текст: в сборке нет системных шрифтов. Берём тот же шрифт, что и HUD.
+        /// </summary>
+        private void EnsureHungerStyle()
+        {
+            if (_hungerStyle == null) return;
+
+            Font font = hungerLabelFont;
+
+            if (font == null && _reg != null && _reg.config != null && _reg.config.hudConfig != null)
+                font = _reg.config.hudConfig.font;
+
+            if (font == null && GUI.skin != null) font = GUI.skin.font;
+            if (font != null) _hungerStyle.font = font;
+
+            _hungerStyle.normal.textColor = hungerLabelTextColor;
+            _hungerStyle.clipping = TextClipping.Overflow;
         }
 
         /// <summary>Плашка над юнитом: ширина — половина тайла на экране, чёрный текст на красном фоне.</summary>
@@ -1061,13 +1087,21 @@ namespace Game.MapView
             var r = new Rect(sp.x - w * 0.5f, Screen.height - sp.y - h, w, h);
 
             var oldColor = GUI.color;
+            var oldContent = GUI.contentColor;
+
             GUI.color = hungerLabelBackColor;
             GUI.DrawTexture(r, Texture2D.whiteTexture);
-            GUI.color = oldColor;
 
+            // Текст — чистым белым множителем: иначе на WebGL унаследованный GUI.color
+            // может сделать надпись прозрачной (фон при этом остаётся).
+            GUI.color = Color.white;
+            GUI.contentColor = Color.white;
             _hungerStyle.fontSize = FitHungerFont(text, w, h);
             _hungerStyle.normal.textColor = hungerLabelTextColor;
             GUI.Label(r, text, _hungerStyle);
+
+            GUI.color = oldColor;
+            GUI.contentColor = oldContent;
         }
 
         /// <summary>Кегль по высоте плашки; длинное слово («каннибал») ужимается по ширине.</summary>

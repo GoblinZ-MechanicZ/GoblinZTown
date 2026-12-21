@@ -211,6 +211,13 @@ namespace Game.Entities
                 if (u.moveTimer < 1f) continue;
                 u.moveTimer = 0f;
 
+                // Ред. 27, п. 6: мирный юнит, заметивший врага, убегает, а не работает.
+                if (u.fleeing && !u.IsCombat && !u.mobilized)
+                {
+                    TickFlee(u);
+                    continue;
+                }
+
                 if (u.state == UnitState.Free)
                 {
                     TickFree(u);
@@ -234,7 +241,9 @@ namespace Game.Entities
             }
 
             for (int i = 0; i < dead.Count; i++)
-                _reg.units.Remove(dead[i]);
+            {
+                if (_reg.units.TryGetValue(dead[i], out var deadUnit)) _reg.RemoveUnit(deadUnit);
+            }
         }
 
         /// <summary>Радиус ожидания у ратуши: свободный житель стоит на расстоянии 1–2 клеток.</summary>
@@ -244,6 +253,31 @@ namespace Game.Entities
         {
             // Мобилизованный житель не гуляет: он держится у ратуши и ждёт цели.
             if (u.mobilized) return;
+
+            // Ред. 27, п. 4: идём к луту; подбор произойдёт только на его клетке.
+            if (u.seekLoot)
+            {
+                LootEntity loot = FindLoot(u.lootTargetId);
+                if (loot == null || loot.picked)
+                {
+                    u.seekLoot = false;
+                    u.lootTargetId = -1;
+                }
+                else if (u.cell.x == loot.cell.x && u.cell.y == loot.cell.y)
+                {
+                    return;   // стоит на луте — его заберёт AiSystem в этом же тике
+                }
+                else if (Pathfinder.CanReach(_reg, u, u.cell, loot.cell))
+                {
+                    MoveTowards(u, loot.cell);
+                    return;
+                }
+                else
+                {
+                    u.seekLoot = false;
+                    u.lootTargetId = -1;
+                }
+            }
 
             // Свободные жители ждут назначения у ратуши: 1–2 клетки от неё, в основном idle.
             // Стоящие рядом не двигаются; те, кто дальше (или в самой ратуше), идут к кольцу.
@@ -282,6 +316,94 @@ namespace Game.Entities
             }
 
             _reg.MoveUnit(u, new GridPos(nx, ny));
+        }
+
+        private LootEntity FindLoot(int lootId)
+        {
+            if (lootId < 0) return null;
+
+            var list = _reg.loots;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var l = list[i];
+                if (l != null && l.id == lootId) return l;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Бегство мирного юнита: к ратуше, если там нет врага, иначе в сторону от
+        /// ближайшего врага (ред. 27, п. 6). Нормальный FSM не трогаем — после
+        /// опасности юнит вернётся к работе.
+        /// </summary>
+        private void TickFlee(RuntimeUnit u)
+        {
+            var map = _reg.map;
+            if (map == null) { u.fleeing = false; return; }
+
+            RuntimeUnit enemy = NearestEnemy(u);
+            if (enemy == null) { u.fleeing = false; return; }
+
+            var hall = _reg.TownHall;
+            bool hallSafe = hall != null && hall.IsAlive
+                            && MapRules.Distance(hall.cell, enemy.cell) > 2;
+
+            if (hallSafe && !u.cell.Equals(hall.cell)
+                && MapRules.Distance(u.cell, hall.cell) > 1
+                && Pathfinder.CanReach(_reg, u, u.cell, hall.cell))
+            {
+                if (MoveTowards(u, hall.cell)) return;
+            }
+
+            // Ратуша под угрозой или путь к ней закрыт: шаг в сторону от врага,
+            // по возможности ближе к ратуше.
+            GridPos best = u.cell;
+            int bestScore = int.MinValue;
+
+            for (int i = 0; i < Grid.Neighbours4.Length; i++)
+            {
+                int nx = u.cell.x + Grid.Neighbours4[i].x;
+                int ny = u.cell.y + Grid.Neighbours4[i].y;
+                if (!map.InBounds(nx, ny)) continue;
+                if (!Pathfinder.IsWalkable(_reg, nx, ny, false, u)) continue;
+
+                int toEnemy = MapRules.Distance(new GridPos(nx, ny), enemy.cell);
+                if (toEnemy == 0) continue;
+
+                int toHall = hall != null && hall.IsAlive
+                    ? MapRules.Distance(new GridPos(nx, ny), hall.cell)
+                    : 0;
+                int score = toEnemy * 10 - toHall;
+
+                if (score <= bestScore) continue;
+                bestScore = score;
+                best = new GridPos(nx, ny);
+            }
+
+            if (!best.Equals(u.cell) && Pathfinder.CanEnter(_reg, best.x, best.y, u))
+                _reg.MoveUnit(u, best);
+        }
+
+        private RuntimeUnit NearestEnemy(RuntimeUnit u)
+        {
+            RuntimeUnit best = null;
+            int bestD = int.MaxValue;
+            int range = Math.Max(1, u.cfg != null ? u.cfg.visionRange : 3);
+
+            foreach (var e in _reg.AliveUnits())
+            {
+                if (e == null || e.IsEnemy == u.IsEnemy || e.IsDead) continue;
+
+                int d = MapRules.Distance(u.cell, e.cell);
+                if (d > range) continue;
+                if (d >= bestD) continue;
+
+                bestD = d;
+                best = e;
+            }
+
+            return best;
         }
 
         /// <summary>
@@ -513,6 +635,19 @@ namespace Game.Entities
             u.carrying = false;
             u.carriedAmount = 1;
 
+            // Патрульный, подобравший лут, возвращается на маршрут, а не в свободные.
+            if (u.hasPreLootState)
+            {
+                var previous = u.preLootState;
+                u.hasPreLootState = false;
+
+                if (previous == UnitState.Patrolling && u.hasPatrol)
+                {
+                    SetState(u, UnitState.Patrolling);
+                    return;
+                }
+            }
+
             if (u.homeBuildingId >= 0
                 && _reg.buildings.TryGetValue(u.homeBuildingId, out var home)
                 && home.IsAlive)
@@ -533,7 +668,7 @@ namespace Game.Entities
             if (u == null || u.IsDead) return false;
             if (u.cell.Equals(target)) return false;
 
-            if (!Pathfinder.TryNextStep(_reg, u.cell, target, u.IsEnemy, out var step))
+            if (!Pathfinder.TryNextStepFor(_reg, u, u.cell, target, out var step))
             {
                 // BFS не нашёл маршрут: цель может стоять на «непроходимом» биоме.
                 if (MapRules.Distance(u.cell, target) != 1) return false;
@@ -542,34 +677,9 @@ namespace Game.Entities
 
             if (!Pathfinder.CanEnter(_reg, step.x, step.y, u))
             {
-                // Клетку занял праздный житель: меняемся местами. Без этого в толпе
-                // у ратуши юнит запирался соседями и не шёл на вызов здания.
-                if (!TrySwapWithIdle(u, step)) return false;
-                return true;
+                return false;
             }
 
-            _reg.MoveUnit(u, step);
-            return true;
-        }
-
-        /// <summary>
-        /// Обмен клетками с праздным жителем (state = Free, не ополченец, без груза):
-        /// только так рабочий или мобилизованный проходит сквозь толпу у ратуши.
-        /// </summary>
-        private bool TrySwapWithIdle(RuntimeUnit u, GridPos step)
-        {
-            var map = _reg.map;
-            if (map == null || !map.InBounds(step.x, step.y)) return false;
-
-            var tile = map.Get(step);
-            if (tile.unitId < 0 || tile.unitId == u.id) return false;
-            if (!_reg.units.TryGetValue(tile.unitId, out var other) || other == null || other.IsDead) return false;
-            if (other.IsEnemy || other.mobilized || other.carrying) return false;
-            if (other.state != UnitState.Free) return false;
-            if (!Pathfinder.CanEnter(_reg, u.cell.x, u.cell.y, other)) return false;
-
-            var from = u.cell;
-            _reg.MoveUnit(other, from);
             _reg.MoveUnit(u, step);
             return true;
         }

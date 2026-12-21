@@ -201,6 +201,8 @@ namespace Game.Entities
             unit.hasTaskTile = false;
             unit.carrying = false;
             unit.hasPatrol = false;                 // иначе патрульный не пойдёт к зданию
+            unit.seekLoot = false;
+            unit.lootTargetId = -1;
             SetUnitState(unit, UnitState.Assigned);
         }
 
@@ -234,6 +236,8 @@ namespace Game.Entities
             {
                 unit.homeBuildingId = b.id;
                 unit.hasTaskTile = false;
+                unit.seekLoot = false;
+                unit.lootTargetId = -1;
                 SetUnitState(unit, UnitState.Repairing);
             }
 

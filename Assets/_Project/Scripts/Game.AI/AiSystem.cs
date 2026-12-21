@@ -63,12 +63,13 @@ namespace Game.AI
                 // клетка здания бывает занята или окружена непроходимым биомом.
                 if (MapRules.Distance(u.cell, b.cell) > 1) continue;
 
-                if (TryChooseTile(b, out var tile, out var stand))
+                if (TryChooseTile(b, u, out var tile))
                 {
                     u.hasTaskTile = true;
                     u.taskTile = tile;
-                    u.hasTaskStand = !stand.Equals(tile);
-                    u.taskStand = stand;
+                    // Ред. 27, п. 4: добыча идёт только с клетки, на которой стоит рабочий.
+                    u.hasTaskStand = true;
+                    u.taskStand = tile;
                     if (u.state != UnitState.Assigned) SetUnitState(u, UnitState.Assigned);
                 }
                 else
@@ -83,14 +84,14 @@ namespace Game.AI
         }
 
         /// <summary>
-        /// Ближайшая добываемая клетка. Ресурсный биом (лес, горы) может быть непроходимым:
-        /// тогда рабочий встаёт на соседнюю достижимую клетку и добывает с края.
+        /// Ближайшая добываемая клетка, на которую рабочий может встать. Ресурсный биом
+        /// (лес, горы) может быть непроходимым — для рабочего этой добычи он проходим
+        /// (ред. 27, пп. 4–5), поэтому «стоять рядом» больше не нужно.
         /// </summary>
-        private bool TryChooseTile(RuntimeBuilding b, out GridPos result, out GridPos stand)
+        private bool TryChooseTile(RuntimeBuilding b, RuntimeUnit unit, out GridPos result)
         {
             result = default;
-            stand = default;
-            if (_reg.map == null) return false;
+            if (_reg.map == null || unit == null) return false;
 
             // Нужный ресурс: gatherResource, а если галочка hasGatherResource не выставлена —
             // producedResource добывающего здания. Иначе шахтёр уходит в лес за деревом.
@@ -99,7 +100,7 @@ namespace Game.AI
             if (b.cfg.productionMode == ProductionMode.Gather)
                 wanted = b.cfg.hasGatherResource ? b.cfg.gatherResource : b.cfg.producedResource;
             int range = b.cfg.hasMaxResourceRange ? Math.Max(1, b.cfg.maxResourceRange) : 8;
-            var dist = Pathfinder.DistanceMap(_reg, b.cell, false);
+            var dist = Pathfinder.UnitDistanceMap(_reg, unit, b.cell);
             if (dist == null) return false;
 
             int sx = _reg.map.sizeX;
@@ -118,59 +119,26 @@ namespace Game.AI
 
                     var tile = _reg.map.Get(x, y);
                     if (tile.depleted || tile.stock <= 0) continue;
-                    if (tile.buildingId >= 0 || tile.unitId >= 0) continue;
+                    if (tile.buildingId >= 0) continue;
+                    if (tile.unitId >= 0 && tile.unitId != unit.id) continue;
 
                     var biome = _reg.map.biomeDefs[tile.biome];
                     if (biome == null) continue;
                     ResourceId? tileResource = MapRules.ResourceOf(_reg.map.biomeMap, tile);
                     if (!tileResource.HasValue) continue;
                     if (wanted.HasValue && tileResource.Value != wanted.Value) continue;
+                    if (!Pathfinder.IsWalkable(_reg, x, y, false, unit)) continue;
 
                     int d = dist[Grid.Index(x, y, sx)];
-                    int standX = x, standY = y;
-
-                    if (d <= 0)
-                    {
-                        // Сама клетка недостижима — ищем достижимого соседа.
-                        d = FindStandNear(dist, x, y, range, sx, out standX, out standY);
-                        if (d <= 0) continue;
-                    }
-
-                    if (d > range || d >= best) continue;
+                    if (d <= 0 || d > range || d >= best) continue;
 
                     best = d;
                     result = new GridPos(x, y);
-                    stand = new GridPos(standX, standY);
                     found = true;
                 }
             }
 
             return found;
-        }
-
-        /// <summary>Ближайшая достижимая клетка рядом с ресурсом; -1 — нет.</summary>
-        private int FindStandNear(int[] dist, int x, int y, int range, int sx, out int standX, out int standY)
-        {
-            int bestDist = int.MaxValue;
-            standX = x;
-            standY = y;
-
-            for (int i = 0; i < Grid.Neighbours4.Length; i++)
-            {
-                int nx = x + Grid.Neighbours4[i].x;
-                int ny = y + Grid.Neighbours4[i].y;
-                if (!_reg.map.InBounds(nx, ny)) continue;
-                if (!Pathfinder.IsWalkable(_reg, nx, ny, false)) continue;
-
-                int d = dist[Grid.Index(nx, ny, sx)];
-                if (d <= 0 || d > range || d >= bestDist) continue;
-
-                bestDist = d;
-                standX = nx;
-                standY = ny;
-            }
-
-            return bestDist == int.MaxValue ? -1 : bestDist;
         }
 
         /// <summary>Нужный зданию ресурс: gatherResource, а если галочка не выставлена — producedResource.</summary>
@@ -205,7 +173,7 @@ namespace Game.AI
             ResourceId? wanted = WantedResource(b);
             if (wanted.HasValue && res.Value != wanted.Value) return false;
 
-            GridPos stand = u.hasTaskStand ? u.taskStand : u.taskTile;
+            GridPos stand = u.taskTile;
             if (!Pathfinder.IsWalkable(_reg, stand.x, stand.y, false, u)) return false;
 
             // Дорогу проверяем только идущему (Assigned): стоящий на месте не тратит BFS.
@@ -261,68 +229,114 @@ namespace Game.AI
                     continue;
                 }
 
-                RuntimeUnit picker = null;
-                int best = int.MaxValue;
+                // Ред. 27, п. 4: лут подбирает только юнит, стоящий на его клетке.
+                if (TryPickupOnTile(l))
+                {
+                    if (l.amount <= 0) l.picked = true;
+                    continue;
+                }
 
-                // 1. Ближайший свободный житель. Радиус не ограничивает: свободные жители
-                // бегут за любым лутом на карте — и с врагов (кошель), и из погибших товарищей.
-                bool anyDistance = _eco.lootPickupAnywhere || urgentFood;
+                // Свободный житель идёт к луту и подберёт его, только когда встанет на клетку.
+                AssignLootSeeker(l, urgentFood, ref released);
+            }
+        }
 
+        /// <summary>Подбор лута юнитом, который стоит на клетке лута. Одна единица за раз.</summary>
+        private bool TryPickupOnTile(LootEntity l)
+        {
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (!CanPickupLoot(u)) continue;
+                if (u.cell.x != l.cell.x || u.cell.y != l.cell.y) continue;
+
+                GridPos target = FindReceiver(u, l.resource, u.cell);
+                if (target.x < 0) continue;
+
+                // GDD §22.9: в руках ровно одна единица — стак дробится при подборе.
+                u.hasPreLootState = true;
+                u.preLootState = u.state;
+                u.carrying = true;
+                u.carriedResource = l.resource;
+                u.carriedAmount = 1;
+                u.carryTarget = target;
+                u.seekLoot = false;
+                u.lootTargetId = -1;
+                SetUnitState(u, UnitState.Hauling);
+
+                l.amount -= 1;
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Может ли этот юнит подобрать лут: любой свой, но не в бою, не с грузом и не на посту.</summary>
+        private bool CanPickupLoot(RuntimeUnit u)
+        {
+            if (u == null || u.IsDead || u.IsEnemy || u.cfg == null) return false;
+            if (u.mobilized || u.carrying) return false;
+            if (u.state == UnitState.Hauling || u.state == UnitState.Fighting
+                || u.state == UnitState.Dead) return false;
+
+            if (u.homeBuildingId >= 0
+                && _reg.buildings.TryGetValue(u.homeBuildingId, out var home)
+                && home != null && home.IsAlive && home.cfg.attackRequiresWorker
+                && u.cell.x == home.cell.x && u.cell.y == home.cell.y)
+                return false;
+
+            return true;
+        }
+
+        /// <summary>Назначить свободного жителя идти к луту (или снять работника ради еды).</summary>
+        private void AssignLootSeeker(LootEntity l, bool urgentFood, ref bool released)
+        {
+            bool anyDistance = _eco.lootPickupAnywhere || urgentFood;
+            RuntimeUnit picker = null;
+            int best = int.MaxValue;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u.IsEnemy || !u.CanWork || u.mobilized) continue;
+                if (u.state != UnitState.Free) continue;
+                if (u.seekLoot && u.lootTargetId >= 0 && u.lootTargetId != l.id) continue;
+
+                int d = MapRules.Distance(u.cell, l.cell);
+                if (!anyDistance && d > Math.Max(0, _eco.lootPickupRadius)) continue;
+                if (d >= best) continue;
+                if (!Pathfinder.CanReach(_reg, u, u.cell, l.cell)) continue;
+
+                best = d;
+                picker = u;
+            }
+
+            if (picker == null && urgentFood && !released)
+            {
                 foreach (var u in _reg.AliveUnits())
                 {
                     if (u.IsEnemy || !u.CanWork || u.mobilized) continue;
-                    if (u.state != UnitState.Free) continue;
+                    if (u.state != UnitState.Assigned && u.state != UnitState.Working) continue;
 
                     int d = MapRules.Distance(u.cell, l.cell);
-                    if (!anyDistance && d > Math.Max(0, _eco.lootPickupRadius)) continue;
                     if (d >= best) continue;
+                    if (!Pathfinder.CanReach(_reg, u, u.cell, l.cell)) continue;
 
                     best = d;
                     picker = u;
                 }
 
-                // 2. Свободных нет — ради еды снимаем ближайшего работника с места.
-                bool needRelease = false;
-
-                if (picker == null && urgentFood && !released)
+                if (picker != null)
                 {
-                    foreach (var u in _reg.AliveUnits())
-                    {
-                        if (u.IsEnemy || !u.CanWork || u.mobilized) continue;
-                        if (u.state != UnitState.Assigned && u.state != UnitState.Working) continue;
-
-                        int d = MapRules.Distance(u.cell, l.cell);
-                        if (d >= best) continue;
-
-                        best = d;
-                        picker = u;
-                        needRelease = true;
-                    }
+                    if (!ReleaseForFood(picker)) picker = null;
+                    else released = true;
                 }
-
-                if (picker == null) continue;
-
-                if (needRelease)
-                {
-                    if (!ReleaseForFood(picker)) continue;
-                    released = true;
-                }
-
-                // Точку выгрузки считаем от клетки носильщика: лут он забирает на месте,
-                // а идти будет оттуда, где стоит, а не от клетки, где лут лежал.
-                GridPos target = FindReceiver(picker, l.resource, picker.cell);
-                if (target.x < 0) continue;
-
-                // GDD §22.9: в руках ровно одна единица — стак дробится при подборе.
-                picker.carrying = true;
-                picker.carriedResource = l.resource;
-                picker.carriedAmount = 1;
-                picker.carryTarget = target;
-                SetUnitState(picker, UnitState.Hauling);
-
-                l.amount -= 1;
-                if (l.amount <= 0) l.picked = true;
             }
+
+            if (picker == null) return;
+            if (!Pathfinder.CanReach(_reg, picker, picker.cell, l.cell)) return;
+
+            picker.seekLoot = true;
+            picker.lootTargetId = l.id;
+            picker.lootTargetCell = l.cell;
         }
 
         /// <summary>
@@ -400,6 +414,8 @@ namespace Game.AI
                 if (u.IsEnemy || !u.CanWork || u.mobilized) continue;
                 if (u.state != UnitState.Free) continue;
                 if (u.hunger < Math.Max(1, _eco.hungerEatLootFromLevel)) continue;
+                // Ред. 27, п. 4: съесть еду можно, только стоя на её клетке.
+                if (u.cell.x != l.cell.x || u.cell.y != l.cell.y) continue;
 
                 int d = MapRules.Distance(u.cell, l.cell);
                 if (d >= best) continue;
@@ -411,6 +427,8 @@ namespace Game.AI
             if (eater == null) return false;
 
             eater.hunger = 0;
+            eater.seekLoot = false;
+            eater.lootTargetId = -1;
             l.amount -= 1;
             return true;
         }

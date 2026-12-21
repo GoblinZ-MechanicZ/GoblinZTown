@@ -499,6 +499,7 @@ namespace Game.Bootstrap
                 if (u.IsEnemy || u.IsDead) continue;
                 if (u.state != UnitState.Free && u.state != UnitState.Patrolling) continue;
                 if (u.mobilized) continue;   // ополченец не отвлекается на работу
+                if (u.fleeing) continue;     // убегает от врага — не до работы
                 // В башню берётся воин, на посту он становится дозорным (GDD §9.2).
                 if (prof == ProfessionId.Watchman && u.profession != ProfessionId.Warrior) continue;
                 if (prof == ProfessionId.Resident && u.profession != ProfessionId.Resident) continue;

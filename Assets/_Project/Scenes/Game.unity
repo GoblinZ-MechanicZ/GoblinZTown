@@ -456,6 +456,7 @@ MonoBehaviour:
   buildingAnimations: {fileID: 11400000, guid: 6d79838bb0457b04bb6a492223806e11, type: 2}
   hungerLabelBackColor: {r: 0.8, g: 0.12, b: 0.12, a: 0.92}
   hungerLabelTextColor: {r: 0, g: 0, b: 0, a: 1}
+  hungerLabelFont: {fileID: 12800000, guid: 316b9778fae867f4395c31e38e63a1cd, type: 3}
   gateAnimations: {fileID: 11400000, guid: ec2ccb45390b2404bbcc8e988fd769a0, type: 2}
   gateSprites:
   - {fileID: 21300000, guid: 0992bd1f6766b28498e57afcbad9e284, type: 3}
@@ -469,7 +470,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d3cbbcb62b9e8ad41834143b8f248a09, type: 3}
   - {fileID: 21300000, guid: b2944bf5d69e81f48ba4e11e4a308e72, type: 3}
   lootIconScale: 0.4
-  arrowSprite: {fileID: -3252886709237009098, guid: 1f92448d554f040cc94ad62b9bdb0508, type: 3}
+  arrowSprite: {fileID: 21300000, guid: 11cc97fe28eb172489c2e90984f3b4c2, type: 3}
   arrowArcFraction: 0.35
   arrowSpeed: 3
   borderSprite: {fileID: 21300000, guid: 63dfceba0e5c0e349b79b7389c077394, type: 3}
