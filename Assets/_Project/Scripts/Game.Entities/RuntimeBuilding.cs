@@ -16,6 +16,7 @@ namespace Game.Entities
 
         public int workerId = -1;
         public int productStock;
+        public int producedCount;
         public float progress;
         public int gatheredBuffer;
         public int repairTarget;

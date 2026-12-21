@@ -43,7 +43,8 @@ namespace Game.Config
         public HudConfig hudConfig;
 
         [Header("Профессии")]
-        [Tooltip("Три профессии по индексу ProfessionId: 0 житель, 1 воин, 2 дозорный. Рекомендовано: ровно три записи, иначе берётся professionConfig.")]
+        [Tooltip("Четыре профессии по индексу ProfessionId: 0 житель, 1 воин, 2 дозорный, 3 лучник. " +
+                 "Пустой или короткий массив добирается профессией по умолчанию; для лучника при отсутствии записи создаётся встроенный пресет.")]
         public ProfessionConfig[] professions;
 
         [Tooltip("Профессия врага: используется для волн. Рекомендовано: отдельный ассет с isCombat = true, upkeepFood 0 и canWork = false.")]
@@ -105,14 +106,57 @@ namespace Game.Config
             return list;
         }
 
+        public const int ProfessionCount = 4;
+
         public ProfessionConfig[] BuildProfessionTable(ProfessionConfig[] overrideTable)
         {
-            if (overrideTable != null && overrideTable.Length == 3) return overrideTable;
-            if (professions != null && professions.Length == 3) return professions;
+            var table = new ProfessionConfig[ProfessionCount];
 
-            var table = new ProfessionConfig[3];
-            for (int i = 0; i < table.Length; i++) table[i] = professionConfig;
+            for (int i = 0; i < ProfessionCount; i++)
+            {
+                if (overrideTable != null && i < overrideTable.Length && overrideTable[i] != null)
+                {
+                    table[i] = overrideTable[i];
+                    continue;
+                }
+
+                if (professions != null && i < professions.Length && professions[i] != null)
+                {
+                    table[i] = professions[i];
+                    continue;
+                }
+
+                if (i < 3)
+                {
+                    table[i] = professionConfig;
+                    continue;
+                }
+
+                // Лучник (ред. 28): если в ассетах нет отдельной записи, игра не падает
+                // и лучник получает рабочий пресет. Настраивается в ProfessionConfig.
+                table[i] = CreateArcherFallback();
+            }
+
             return table;
+        }
+
+        private static ProfessionConfig CreateArcherFallback()
+        {
+            var cfg = ScriptableObject.CreateInstance<ProfessionConfig>();
+            cfg.name = "Лучник";
+            cfg.canWork = false;
+            cfg.isCombat = true;
+            cfg.maxHp = 9;
+            cfg.moveSpeed = 2f;
+            cfg.visionRange = 5;
+            cfg.patrolRadius = 3;
+            cfg.attackDamage = 2;
+            cfg.attackRange = 3f;
+            cfg.attackCooldown = 1.2f;
+            cfg.upkeepFood = 1;
+            cfg.upkeepGold = 1;
+            cfg.goldPocketFraction = 0.5f;
+            return cfg;
         }
     }
 }

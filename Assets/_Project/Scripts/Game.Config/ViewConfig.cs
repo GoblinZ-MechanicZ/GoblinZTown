@@ -45,5 +45,16 @@ namespace Game.Config
         [Tooltip("Проигрывать кадры зданий из BuildingAnimationLibrary (покой/работа/повреждение). " +
                  "Нет библиотеки или кадров — работает статичный спрайт. Рекомендовано: true.")]
         public bool animateBuildings = true;
+
+        [Header("Флаги на карте (ред. 28)")]
+        [Tooltip("Спрайт флага «Внимание» на клетке. Пусто — рисуется жёлтый ромб-заглушка.")]
+        public Sprite attentionFlagSprite;
+
+        [Tooltip("Спрайт флага патруля на клетке центра патруля. Пусто — рисуется синий ромб-заглушка.")]
+        public Sprite patrolFlagSprite;
+
+        [Range(0.1f, 1f)]
+        [Tooltip("Размер флага относительно ширины тайла. Рекомендовано: 0.45.")]
+        public float flagScale = 0.45f;
     }
 }

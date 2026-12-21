@@ -37,6 +37,7 @@ namespace Game.AI
         {
             AssignGatherWorkers();
             AutoPickupLoot(dt);
+            UpdateAttentionFlags(dt);
             EnemyBehaviour(dt);
         }
 
@@ -298,6 +299,7 @@ namespace Game.AI
             {
                 if (u.IsEnemy || !u.CanWork || u.mobilized) continue;
                 if (u.state != UnitState.Free) continue;
+                if (u.hasAttentionOrder) continue;
                 if (u.seekLoot && u.lootTargetId >= 0 && u.lootTargetId != l.id) continue;
 
                 int d = MapRules.Distance(u.cell, l.cell);
@@ -315,6 +317,7 @@ namespace Game.AI
                 {
                     if (u.IsEnemy || !u.CanWork || u.mobilized) continue;
                     if (u.state != UnitState.Assigned && u.state != UnitState.Working) continue;
+                    if (u.hasAttentionOrder) continue;
 
                     int d = MapRules.Distance(u.cell, l.cell);
                     if (d >= best) continue;
@@ -337,6 +340,144 @@ namespace Game.AI
             picker.seekLoot = true;
             picker.lootTargetId = l.id;
             picker.lootTargetCell = l.cell;
+        }
+
+        /// <summary>
+        /// Флаги «Внимание» (ред. 28): ближайший свободный житель бежит на клетку,
+        /// по прибытии выполняет ближайшую задачу — подбор лута или ремонт.
+        /// </summary>
+        private void UpdateAttentionFlags(float dt)
+        {
+            var flags = _reg.attentionFlags;
+
+            for (int i = flags.Count - 1; i >= 0; i--)
+            {
+                var f = flags[i];
+                if (f == null) { flags.RemoveAt(i); continue; }
+
+                f.age += dt;
+
+                RuntimeUnit u = null;
+                if (f.workerId >= 0) _reg.units.TryGetValue(f.workerId, out u);
+
+                if (u == null || u.IsDead || u.IsEnemy || u.IsCombat || u.mobilized)
+                {
+                    if (u != null) { u.hasAttentionOrder = false; u.attentionFlagId = -1; }
+                    f.workerId = -1;
+                    u = null;
+                }
+
+                if (u == null)
+                {
+                    u = FindAttentionWorker(f.cell);
+                    if (u == null) continue;
+
+                    f.workerId = u.id;
+                    u.hasAttentionOrder = true;
+                    u.attentionFlagId = f.id;
+                    u.attentionCell = f.cell;
+                    u.seekLoot = false;
+                    u.lootTargetId = -1;
+                }
+
+                if (!u.cell.Equals(f.cell)) continue;
+
+                // Бой на клетке флага не отменяет проверку: подождём, пока бой закончится.
+                if (u.state == UnitState.Fighting) continue;
+
+                // Прибежал и подобрал лут по дороге — задача уже выполнена.
+                if (u.state == UnitState.Hauling || u.carrying)
+                {
+                    u.hasAttentionOrder = false;
+                    u.attentionFlagId = -1;
+                    flags.RemoveAt(i);
+                    continue;
+                }
+
+                if (u.state != UnitState.Free)
+                {
+                    u.hasAttentionOrder = false;
+                    u.attentionFlagId = -1;
+                    f.workerId = -1;
+                    continue;
+                }
+
+                ExecuteAttentionTask(u, f);
+                u.hasAttentionOrder = false;
+                u.attentionFlagId = -1;
+                flags.RemoveAt(i);
+            }
+        }
+
+        private RuntimeUnit FindAttentionWorker(GridPos cell)
+        {
+            RuntimeUnit best = null;
+            int bestD = int.MaxValue;
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy || u.IsDead || u.IsCombat) continue;
+                if (!u.CanWork || u.mobilized || u.fleeing) continue;
+                if (u.state != UnitState.Free || u.carrying) continue;
+                if (u.hasAttentionOrder) continue;
+
+                int d = MapRules.Distance(u.cell, cell);
+                if (d >= bestD) continue;
+                if (!Pathfinder.CanReach(_reg, u, u.cell, cell)) continue;
+
+                bestD = d;
+                best = u;
+            }
+
+            return best;
+        }
+
+        private bool ExecuteAttentionTask(RuntimeUnit u, AttentionFlag f)
+        {
+            // Ближайшая задача от клетки флага: лут или ремонт повреждённого здания.
+            LootEntity bestLoot = null;
+            int bestLootD = int.MaxValue;
+
+            for (int i = 0; i < _reg.loots.Count; i++)
+            {
+                var l = _reg.loots[i];
+                if (l == null || l.picked || l.lifetime < 0f) continue;
+
+                int d = MapRules.Distance(f.cell, l.cell);
+                if (d >= bestLootD) continue;
+
+                bestLootD = d;
+                bestLoot = l;
+            }
+
+            RuntimeBuilding bestRepair = null;
+            int bestRepairD = int.MaxValue;
+
+            foreach (var b in _reg.AliveBuildings())
+            {
+                if (b == null || b.cfg == null) continue;
+                if (b.hp >= b.maxHp || b.workerId >= 0) continue;
+                if (b.cfg.attackRequiresWorker) continue;
+
+                int d = MapRules.Distance(f.cell, b.cell);
+                if (d >= bestRepairD) continue;
+
+                bestRepairD = d;
+                bestRepair = b;
+            }
+
+            if (bestLoot != null && (bestRepair == null || bestLootD <= bestRepairD))
+            {
+                u.seekLoot = true;
+                u.lootTargetId = bestLoot.id;
+                u.lootTargetCell = bestLoot.cell;
+                return true;
+            }
+
+            if (bestRepair != null && _buildings.TryRepairWith(bestRepair.id, u.id, out _))
+                return true;
+
+            return false;
         }
 
         /// <summary>

@@ -203,6 +203,8 @@ namespace Game.Entities
             unit.hasPatrol = false;                 // иначе патрульный не пойдёт к зданию
             unit.seekLoot = false;
             unit.lootTargetId = -1;
+            unit.hasAttentionOrder = false;
+            unit.attentionFlagId = -1;
             SetUnitState(unit, UnitState.Assigned);
         }
 
@@ -229,6 +231,46 @@ namespace Game.Entities
             int worker = RequestWorker != null ? RequestWorker(ProfessionId.Resident, b.cell) : -1;
             if (worker < 0) { reason = "Нет свободного жителя"; return false; }
 
+            return BeginRepair(b, worker, out reason);
+        }
+
+        /// <summary>
+        /// Ремонт конкретным жителем (ред. 28): так флаг «Внимание» поручает
+        /// ремонт именно тому, кто пришёл проверять клетку.
+        /// </summary>
+        public bool TryRepairWith(int buildingId, int workerId, out string reason)
+        {
+            reason = null;
+
+            if (!_reg.buildings.TryGetValue(buildingId, out var b) || !b.IsAlive)
+            {
+                reason = "Здание не существует";
+                return false;
+            }
+
+            if (b.hp >= b.maxHp) { reason = "Прочность полная"; return false; }
+
+            if (b.workerId >= 0)
+            {
+                reason = b.cfg.attackRequiresWorker
+                    ? "Сначала снимите дозорного"
+                    : "На здании уже работает житель";
+                return false;
+            }
+
+            if (!_reg.units.TryGetValue(workerId, out var unit) || unit == null || unit.IsDead
+                || unit.IsEnemy || unit.IsCombat || unit.mobilized)
+            {
+                reason = "Нет свободного жителя";
+                return false;
+            }
+
+            return BeginRepair(b, workerId, out reason);
+        }
+
+        private bool BeginRepair(RuntimeBuilding b, int worker, out string reason)
+        {
+            reason = null;
             b.workerId = worker;
             b.repairTarget = b.maxHp;
 
@@ -238,6 +280,8 @@ namespace Game.Entities
                 unit.hasTaskTile = false;
                 unit.seekLoot = false;
                 unit.lootTargetId = -1;
+                unit.hasAttentionOrder = false;
+                unit.attentionFlagId = -1;
                 SetUnitState(unit, UnitState.Repairing);
             }
 

@@ -243,7 +243,7 @@ namespace Game.Economy
 
         public static UnitCategory Classify(RuntimeUnit u)
         {
-            if (u.profession == ProfessionId.Warrior) return UnitCategory.Warrior;
+            if (u.profession == ProfessionId.Warrior || u.profession == ProfessionId.Archer) return UnitCategory.Warrior;
             if (u.profession == ProfessionId.Watchman) return UnitCategory.Watchman;
             if (u.state == UnitState.Free) return UnitCategory.FreeResident;
             return UnitCategory.Worker;

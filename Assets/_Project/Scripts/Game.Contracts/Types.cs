@@ -4,7 +4,7 @@ namespace Game.Contracts
 {
     public enum ResourceId { Stone = 0, Wood = 1, Food = 2, Gold = 3 }
 
-    public enum ProfessionId { Resident = 0, Warrior = 1, Watchman = 2 }
+    public enum ProfessionId { Resident = 0, Warrior = 1, Watchman = 2, Archer = 3 }
 
     /// <summary>Костюм жителя: зависит от того, что он добывает. Воин и дозорный всегда Free.</summary>
     public enum UnitCostume { Free = 0, Farmer = 1, Forester = 2, Miner = 3 }

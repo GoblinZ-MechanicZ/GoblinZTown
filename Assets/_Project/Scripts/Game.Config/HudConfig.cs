@@ -178,5 +178,33 @@ namespace Game.Config
         [Tooltip("Порядок кнопок — id зданий из BuildingCatalog. Пусто — порядок каталога. " +
                  "Здания, не перечисленные здесь, добавляются в конец, поэтому новое здание не потеряется.")]
         public int[] buildMenuOrder;
+
+        [Header("Кнопка «Выход» (ред. 28)")]
+        [Tooltip("Показывать кнопку выхода под панелью ресурсов над меню строительства.")]
+        public bool exitButtonEnabled = true;
+        [Tooltip("Надпись кнопки до подтверждения.")]
+        public string exitButtonLabel = "ВЫХОД";
+        [Tooltip("Надпись кнопки после первого нажатия: выход подтверждается повторным нажатием.")]
+        public string exitConfirmLabel = "ВЫЙТИ?";
+        [Tooltip("Ширина кнопки в виртуальных пикселях. 0 — взять exitButtonWidthFraction от ширины экрана.")]
+        public float exitButtonWidth = 0f;
+        [Tooltip("Ширина кнопки как доля ширины экрана, если exitButtonWidth = 0.")]
+        [Range(0.06f, 0.40f)] public float exitButtonWidthFraction = 0.16f;
+        [Tooltip("Высота кнопки, виртуальные пиксели.")]
+        [Range(20f, 70f)] public float exitButtonHeight = 34f;
+        [Tooltip("Зазор между кнопкой и меню строительства, виртуальные пиксели.")]
+        [Range(0f, 40f)] public float exitButtonGap = 6f;
+        [Tooltip("Дополнительный отступ кнопки от правого края экрана, виртуальные пиксели.")]
+        [Range(0f, 80f)] public float exitButtonRightMargin = 0f;
+        [Tooltip("Сколько секунд после первого нажатия второе нажатие подтверждает выход.")]
+        [Range(0.5f, 10f)] public float exitConfirmTime = 3f;
+        [Tooltip("Спрайт кнопки выхода. Пусто — заливка цветом.")]
+        public Sprite exitButtonSprite;
+        [Tooltip("Спрайт нажатой кнопки выхода. Пусто — кнопка темнеет на pressedDarken.")]
+        public Sprite exitButtonPressedSprite;
+        [Tooltip("Цвет кнопки выхода.")]
+        public Color exitButtonColor = new Color(0.30f, 0.13f, 0.13f, 0.95f);
+        [Tooltip("Цвет кнопки после первого нажатия: «Выйти?».")]
+        public Color exitConfirmColor = new Color(0.62f, 0.10f, 0.08f, 0.95f);
     }
 }

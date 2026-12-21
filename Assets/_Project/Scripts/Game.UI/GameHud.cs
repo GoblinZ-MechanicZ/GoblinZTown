@@ -16,7 +16,7 @@ namespace Game.UI
     /// </summary>
     public sealed class GameHud : MonoBehaviour, IResourceChanged, IGameOver, IWaveStarted
     {
-        private enum PopupAction { None, StartBuilding, StopBuilding, RepairBuilding, Patrol, CancelPlacement }
+        private enum PopupAction { None, StartBuilding, StopBuilding, RepairBuilding, Patrol, Attention, CancelPlacement }
 
         private EntityRegistry _reg;
         private EconomySystem _economy;
@@ -63,6 +63,9 @@ namespace Game.UI
         private int _demolishConfirmId = -1;
         private float _demolishConfirmUntil;
         private Rect _popupRect;
+
+        /// <summary>Выход тоже требует второго нажатия (ред. 28).</summary>
+        private float _exitConfirmUntil;
 
         private GUIStyle _label;
         private GUIStyle _title;
@@ -135,9 +138,29 @@ namespace Game.UI
         private Rect ResourcesRect =>
             new Rect(VW - MX - ResCellW * ResourceCellCount, MY, ResCellW * ResourceCellCount, TopH);
 
+        private bool ShowExitButton => Cfg == null || Cfg.exitButtonEnabled;
+        private float ExitHeight => Cfg != null ? Mathf.Max(0f, Cfg.exitButtonHeight) : 34f;
+        private float ExitGap => Cfg != null ? Mathf.Max(0f, Cfg.exitButtonGap) : 6f;
+
+        /// <summary>Кнопка выхода: анкер к правой стороне, под ресурсами и над меню строительства.</summary>
+        private Rect ExitButtonRect
+        {
+            get
+            {
+                float w = Cfg != null && Cfg.exitButtonWidth > 0f
+                    ? Cfg.exitButtonWidth
+                    : Mathf.Clamp(VW * (Cfg != null ? Cfg.exitButtonWidthFraction : 0.16f), 72f, 260f);
+                w = Mathf.Min(w, Mathf.Max(0f, VW - 2f * MX));
+                float right = VW - MX - (Cfg != null ? Mathf.Max(0f, Cfg.exitButtonRightMargin) : 0f);
+                return new Rect(right - w, MY + TopH + MY, w, ExitHeight);
+            }
+        }
+
+        private float ExitAreaHeight => ShowExitButton ? ExitHeight + ExitGap : 0f;
+
         private Rect MenuPanelRect =>
-            new Rect(VW - MX - Icon - 2f * MenuPadX, MY + TopH + MY,
-                Icon + 2f * MenuPadX, Mathf.Max(0f, VH - TopH - 3f * MY));
+            new Rect(VW - MX - Icon - 2f * MenuPadX, MY + TopH + MY + ExitAreaHeight,
+                Icon + 2f * MenuPadX, Mathf.Max(0f, VH - TopH - 3f * MY - ExitAreaHeight));
 
         private Rect MenuRect
         {
@@ -319,6 +342,7 @@ namespace Game.UI
 
             if (TopBarRect.Contains(p)) return true;
             if (_mobilization != null && MobilizeRect.Contains(p)) return true;
+            if (ShowExitButton && ExitButtonRect.Contains(p)) return true;
             if (MenuPanelRect.Contains(p)) return true;
 
             return _popupRect.width > 0f && _popupRect.Contains(p);
@@ -376,6 +400,7 @@ namespace Game.UI
 
             DrawTopBar();
             DrawMobilizeButton();
+            DrawExitButton();
             DrawBuildMenu();
 
             if (_popupTitle != null) DrawPopup();
@@ -423,7 +448,50 @@ namespace Game.UI
             DrawPanel(r, Cfg != null ? Cfg.iconBackground : null,
                 Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
 
-            GUI.Label(r, Clock(_runSeconds), _center);
+            DrawFittedLabel(r, Clock(_runSeconds), _center, _center.fontSize, 8);
+        }
+
+
+        /// <summary>
+        /// Рисует текст в блоке, уменьшая кегль только для этого блока (ред. 28):
+        /// сначала пробуем базовый размер, затем шагаем вниз до minFont, пока
+        /// текст не впишется в ширину (wrap = false) или высоту (wrap = true).
+        /// </summary>
+        private void DrawFittedLabel(Rect r, string text, GUIStyle style, int baseFont,
+            int minFont = 7, bool wrap = false)
+        {
+            if (style == null || string.IsNullOrEmpty(text)) return;
+
+            int saved = style.fontSize;
+            int fs = Mathf.Max(Mathf.RoundToInt(minFont), Mathf.RoundToInt(baseFont));
+            int floor = Mathf.Max(4, Mathf.RoundToInt(minFont));
+            var content = new GUIContent(text);
+
+            style.fontSize = fs;
+
+            if (r.width > 2f && r.height > 2f)
+            {
+                while (fs > floor)
+                {
+                    bool fits;
+                    if (wrap)
+                    {
+                        fits = style.CalcHeight(content, Mathf.Max(1f, r.width)) <= r.height + 0.5f;
+                    }
+                    else
+                    {
+                        var size = style.CalcSize(content);
+                        fits = size.x <= r.width - 1f && size.y <= r.height + 0.5f;
+                    }
+
+                    if (fits) break;
+                    fs--;
+                    style.fontSize = fs;
+                }
+            }
+
+            GUI.Label(r, content, style);
+            style.fontSize = saved;
         }
 
         private static string Clock(float seconds)
@@ -449,7 +517,7 @@ namespace Game.UI
                 ? $"{gold} / {target}   •   налог через {_economy.TimeToUpkeep:0} с"
                 : $"{gold} / {target}";
 
-            GUI.Label(r, caption, _center);
+            DrawFittedLabel(r, caption, _center, _center.fontSize, 8);
         }
 
         private void DrawResources(Rect row)
@@ -564,18 +632,7 @@ namespace Game.UI
                 Cfg != null ? Cfg.iconBackground : null,
                 Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
 
-            string text = value.ToString();
-            int baseFont = _center.fontSize;
-            int fs = baseFont;
-
-            while (fs > 7 && _center.CalcSize(new GUIContent(text)).x > valueRect.width - 4f)
-            {
-                fs--;
-                _center.fontSize = fs;
-            }
-
-            GUI.Label(valueRect, text, _center);
-            _center.fontSize = baseFont;
+            DrawFittedLabel(valueRect, value.ToString(), _center, _center.fontSize, 7);
         }
 
         private void DrawWaveBanner()
@@ -590,13 +647,8 @@ namespace Game.UI
 
             var rect = new Rect((VW - w) * 0.5f, y, w, StatusHeight * 1.6f);
 
-            int baseFont = _title.fontSize;
-            _title.fontSize = baseFont + 8;
-
             DrawPanel(rect, null, new Color(0.55f, 0.15f, 0.12f, 0.92f));
-            GUI.Label(rect, _bannerText, _title);
-
-            _title.fontSize = baseFont;
+            DrawFittedLabel(rect, _bannerText, _title, _title.fontSize + 8, 8);
         }
 
         // ------------------------------------------------------------ тревога и мобилизация
@@ -643,11 +695,8 @@ namespace Game.UI
             DrawButtonSurface(r, Cfg != null ? Cfg.mobilizeButtonSprite : null,
                 Cfg != null ? Cfg.mobilizeButtonPressedSprite : null, fallback);
 
-            int baseFont = _center.fontSize;
-            if (_mobilization.Active) _center.fontSize = baseFont + 2;
-
-            GUI.Label(r, MobilizeLabel(), _center);
-            _center.fontSize = baseFont;
+            int mobFont = _center.fontSize + (_mobilization.Active ? 2 : 0);
+            DrawFittedLabel(r, MobilizeLabel(), _center, mobFont, 8);
 
             if (GUI.Button(r, GUIContent.none, GUIStyle.none)) ToggleMobilization();
         }
@@ -660,6 +709,54 @@ namespace Game.UI
             if (cd > 0f) return "МОБИЛИЗАЦИЯ " + Mathf.CeilToInt(cd) + "с";
 
             return "МОБИЛИЗАЦИЯ";
+        }
+
+        /// <summary>
+        /// Кнопка «Выход» (ред. 28): справа под панелью ресурсов, над меню строительства.
+        /// Выход только по повторному нажатию в течение exitConfirmTime.
+        /// </summary>
+        private void DrawExitButton()
+        {
+            if (!ShowExitButton) return;
+
+            var r = ExitButtonRect;
+            if (r.width < 8f || r.height < 8f) return;
+
+            bool confirm = Time.unscaledTime < _exitConfirmUntil;
+
+            Color fallback = confirm
+                ? (Cfg != null ? Cfg.exitConfirmColor : new Color(0.62f, 0.10f, 0.08f, 0.95f))
+                : (Cfg != null ? Cfg.exitButtonColor : new Color(0.30f, 0.13f, 0.13f, 0.95f));
+
+            DrawButtonSurface(r, Cfg != null ? Cfg.exitButtonSprite : null,
+                Cfg != null ? Cfg.exitButtonPressedSprite : null, fallback);
+
+            string label = confirm
+                ? (Cfg != null && !string.IsNullOrEmpty(Cfg.exitConfirmLabel) ? Cfg.exitConfirmLabel : "ВЫЙТИ?")
+                : (Cfg != null && !string.IsNullOrEmpty(Cfg.exitButtonLabel) ? Cfg.exitButtonLabel : "ВЫХОД");
+
+            DrawFittedLabel(r, label, _center, _center.fontSize, 7);
+
+            if (!GUI.Button(r, GUIContent.none, GUIStyle.none)) return;
+
+            if (confirm)
+            {
+                QuitGame();
+                return;
+            }
+
+            float wait = Cfg != null ? Mathf.Clamp(Cfg.exitConfirmTime, 0.5f, 10f) : 3f;
+            _exitConfirmUntil = Time.unscaledTime + wait;
+            Message("Нажмите «Выйти?» ещё раз, чтобы выйти из игры");
+        }
+
+        private static void QuitGame()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         private void ToggleMobilization()
@@ -683,10 +780,7 @@ namespace Game.UI
                 ? "БАЗА АТАКОВАНА · врагов: " + _mobilization.AlarmEnemyCount
                 : "ТРЕВОГА · враг рядом";
 
-            int baseFont = _title.fontSize;
-            _title.fontSize = baseFont + 6;
-            GUI.Label(rect, text, _title);
-            _title.fontSize = baseFont;
+            DrawFittedLabel(rect, text, _title, _title.fontSize + 6, 8);
         }
 
         private void DrawBuildMenu()
@@ -726,7 +820,7 @@ namespace Game.UI
 
                 var icon = BuildingIcon(c.id);
                 if (icon != null) DrawSprite(cell, icon, Color.white, Color.white);
-                else GUI.Label(cell, ShortName(c.displayName), _center);
+                else DrawFittedLabel(cell, ShortName(c.displayName), _center, _center.fontSize, 6);
 
                 if (!GUI.Button(cell, GUIContent.none, GUIStyle.none)) continue;
 
@@ -813,7 +907,9 @@ namespace Game.UI
             float lineH = Mathf.Max(12f, FontSize + 4f);
             float maxH = VH * (Cfg != null ? Cfg.popupMaxHeightFraction : 0.5f);
             bool demolish = CanDemolishSelected();
-            float footer = action != PopupAction.None || demolish ? 34f + 2f * InfoButtonPad : InfoPad;
+            bool attention = CanAttentionSelected();
+            float footer = action != PopupAction.None || demolish || attention
+                ? 34f + 2f * InfoButtonPad : InfoPad;
             float h = Mathf.Min(maxH, InfoPad + TitleH + lines * lineH + footer);
 
             _popupRect = new Rect(MX, VH - h - MY, PopupWidth, Mathf.Max(TitleH + InfoPad * 2f, h));
@@ -833,10 +929,11 @@ namespace Game.UI
 
             DrawPanel(titleRect, Cfg != null ? Cfg.infoTitleBackground : null, TitleColor);
 
-            GUI.Label(titleRect, _popupTitle, _title);
+            DrawFittedLabel(titleRect, _popupTitle, _title, _title.fontSize, 8);
 
             float bodyTop = titleRect.yMax + pad * 0.5f;
-            float bodyBottom = _popupAction != PopupAction.None || CanDemolishSelected()
+            bool hasButtons = _popupAction != PopupAction.None || CanDemolishSelected() || CanAttentionSelected();
+            float bodyBottom = hasButtons
                 ? rect.yMax - InfoButtonPad - 34f - InfoButtonPad
                 : rect.yMax - pad;
             float maxW = Mathf.Max(0f, rect.width - 2f * pad);
@@ -847,23 +944,9 @@ namespace Game.UI
 
             var bodyRect = new Rect(rect.x + pad, bodyTop, textW, textH);
 
-            int baseFont = _label.fontSize;
+            DrawFittedLabel(bodyRect, _popupBody, _label, _label.fontSize, Mathf.Min(InfoMinFont, 7), true);
 
-            if (InfoFit && bodyRect.height > 1f)
-            {
-                int fs = baseFont;
-
-                while (fs > InfoMinFont && _label.CalcHeight(new GUIContent(_popupBody), bodyRect.width) > bodyRect.height)
-                {
-                    fs--;
-                    _label.fontSize = fs;
-                }
-            }
-
-            GUI.Label(bodyRect, _popupBody, _label);
-            _label.fontSize = baseFont;
-
-            if (_popupAction == PopupAction.None && !CanDemolishSelected()) return;
+            if (!hasButtons) return;
 
             DrawPopupButtons(rect, _popupAction);
         }
@@ -875,35 +958,74 @@ namespace Game.UI
             float y = rect.yMax - h - pad;
 
             bool demolish = CanDemolishSelected();
+            bool attention = CanAttentionSelected();
 
-            // Две кнопки в одну строку: действие здания и «Разрушить».
-            if (action != PopupAction.None && demolish)
+            int count = (attention ? 1 : 0) + (action != PopupAction.None ? 1 : 0) + (demolish ? 1 : 0);
+            if (count == 0) return;
+
+            float width = rect.width - 2f * pad;
+            float gap = pad;
+            float each = Mathf.Max(28f, (width - gap * (count - 1)) / count);
+            float x = rect.x + pad;
+
+            if (attention)
             {
-                float width = rect.width - 2f * pad;
-                float demolishFraction = Cfg != null
-                    ? Mathf.Clamp(Cfg.demolishWidthFraction, 0.25f, 0.6f)
-                    : 0.38f;
-
-                float destroyW = Mathf.Round(width * demolishFraction);
-                float primaryW = Mathf.Max(40f, width - destroyW - pad);
-
-                var primary = new Rect(rect.x + pad, y, primaryW, h);
-                var destroy = new Rect(primary.xMax + pad, y, width - primaryW - pad, h);
-
-                if (DrawPopupButton(primary, action)) RunAction(action);
-                if (DrawDemolishButton(destroy)) DemolishSelected();
-                return;
+                var r = new Rect(x, y, each, h);
+                if (DrawAttentionButton(r)) ToggleAttentionFlag();
+                x += each + gap;
             }
-
-            var r = new Rect(rect.x + pad, y, rect.width - 2f * pad, h);
 
             if (action != PopupAction.None)
             {
+                var r = new Rect(x, y, each, h);
                 if (DrawPopupButton(r, action)) RunAction(action);
+                x += each + gap;
+            }
+
+            if (demolish)
+            {
+                var r = new Rect(x, y, each, h);
+                if (DrawDemolishButton(r)) DemolishSelected();
+            }
+        }
+
+        /// <summary>Кнопка «Внимание» есть в окне любой клетки (ред. 28).</summary>
+        private bool CanAttentionSelected()
+        {
+            if (_reg == null || _reg.map == null) return false;
+            if (_placementId >= 0 || !_hasCell) return false;
+            return _reg.map.InBounds(_selectedCell.x, _selectedCell.y);
+        }
+
+        private bool DrawAttentionButton(Rect r)
+        {
+            bool active = _reg != null && _reg.AttentionFlagAt(_selectedCell) != null;
+            Color color = active
+                ? (Cfg != null ? Cfg.iconColorActive : new Color(0.62f, 0.48f, 0.12f, 0.95f))
+                : (Cfg != null ? Cfg.buttonBackground != null ? Color.white : new Color(0.36f, 0.30f, 0.14f, 0.95f)
+                    : new Color(0.36f, 0.30f, 0.14f, 0.95f));
+
+            DrawButtonSurface(r, Cfg != null ? Cfg.buttonBackground : null,
+                Cfg != null ? Cfg.buttonPressedBackground : null, color);
+
+            DrawFittedLabel(r, active ? "Снять внимание" : "Внимание", _center, _center.fontSize, 6);
+            return GUI.Button(r, GUIContent.none, GUIStyle.none);
+        }
+
+        private void ToggleAttentionFlag()
+        {
+            if (_reg == null || _reg.map == null) return;
+            if (!_reg.map.InBounds(_selectedCell.x, _selectedCell.y)) return;
+
+            if (_reg.AttentionFlagAt(_selectedCell) != null)
+            {
+                _reg.RemoveAttentionFlagAt(_selectedCell);
+                Message("Флаг внимания снят");
                 return;
             }
 
-            if (DrawDemolishButton(r)) DemolishSelected();
+            _reg.AddAttentionFlag(_selectedCell);
+            Message("Флаг внимания поставлен: свободный житель проверит клетку");
         }
 
         /// <summary>Ратушу сносить нельзя: это условие поражения.</summary>
@@ -924,7 +1046,7 @@ namespace Game.UI
             DrawButtonSurface(r, Cfg != null ? Cfg.demolishButtonSprite : null,
                 Cfg != null ? Cfg.demolishButtonPressedSprite : null, confirm ? confirmColor : idleColor);
 
-            GUI.Label(r, confirm ? "Точно?" : "Разрушить", _center);
+            DrawFittedLabel(r, confirm ? "Точно?" : "Разрушить", _center, _center.fontSize, 7);
 
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
@@ -973,7 +1095,7 @@ namespace Game.UI
             DrawButtonSurface(r, Cfg != null ? Cfg.buttonBackground : null,
                 Cfg != null ? Cfg.buttonPressedBackground : null,
                 new Color(0.22f, 0.25f, 0.31f, 0.95f));
-            GUI.Label(r, ActionLabel(action), _center);
+            DrawFittedLabel(r, ActionLabel(action), _center, _center.fontSize, 7);
 
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
@@ -992,6 +1114,7 @@ namespace Game.UI
                         : "Остановить";
                 case PopupAction.RepairBuilding: return "Ремонт";
                 case PopupAction.Patrol: return _patrolMode ? "Отменить патруль" : "Патрулировать";
+                case PopupAction.Attention: return "Внимание";
                 case PopupAction.CancelPlacement: return "Отмена";
                 default: return "";
             }
@@ -1027,6 +1150,10 @@ namespace Game.UI
 
                 case PopupAction.Patrol:
                     SetPatrolMode(!_patrolMode);
+                    break;
+
+                case PopupAction.Attention:
+                    ToggleAttentionFlag();
                     break;
 
                 case PopupAction.CancelPlacement:
@@ -1193,8 +1320,8 @@ namespace Game.UI
             var rect = new Rect((VW - w) * 0.5f, MyTop + StatusOffsetY, w, StatusHeight);
 
             DrawPanel(rect, StatusSprite, StatusColor);
-            GUI.Label(new Rect(rect.x + StatusPad, rect.y, rect.width - 2f * StatusPad, rect.height),
-                _lastMessage, _status);
+            DrawFittedLabel(new Rect(rect.x + StatusPad, rect.y, rect.width - 2f * StatusPad, rect.height),
+                _lastMessage, _status, _status.fontSize, 8);
         }
 
         private void DrawGameOver()
@@ -1204,13 +1331,13 @@ namespace Game.UI
             float y = VH * 0.5f - 70f;
 
             DrawPanel(new Rect(x, y, w, 150f), InfoSprite, InfoColor);
-            GUI.Label(new Rect(x + 20f, y + 20f, w - 40f, 80f), _gameOverText, _label);
+            DrawFittedLabel(new Rect(x + 20f, y + 20f, w - 40f, 80f), _gameOverText, _label, _label.fontSize, 8, true);
 
             var btn = new Rect(x + (w - 160f) * 0.5f, y + 108f, 160f, 34f);
             DrawButtonSurface(btn, Cfg != null ? Cfg.buttonBackground : null,
                 Cfg != null ? Cfg.buttonPressedBackground : null,
                 new Color(0.22f, 0.25f, 0.31f, 0.95f));
-            GUI.Label(btn, "Новая партия", _center);
+            DrawFittedLabel(btn, "Новая партия", _center, _center.fontSize, 7);
 
             if (!GUI.Button(btn, GUIContent.none, GUIStyle.none)) return;
 

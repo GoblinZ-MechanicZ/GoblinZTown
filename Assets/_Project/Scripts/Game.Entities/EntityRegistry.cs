@@ -16,10 +16,12 @@ namespace Game.Entities
         private int _nextBuildingId = 1;
         private int _nextUnitId = 1;
         private int _nextLootId = 1;
+        private int _nextAttentionFlagId = 1;
 
         public readonly Dictionary<int, RuntimeBuilding> buildings = new Dictionary<int, RuntimeBuilding>();
         public readonly Dictionary<int, RuntimeUnit> units = new Dictionary<int, RuntimeUnit>();
         public readonly List<LootEntity> loots = new List<LootEntity>();
+        public readonly List<AttentionFlag> attentionFlags = new List<AttentionFlag>();
         public readonly List<DamageTicket> buildingDamageQueue = new List<DamageTicket>();
 
         public ConfigRoot config;
@@ -44,6 +46,47 @@ namespace Game.Entities
         public int NewBuildingId() => _nextBuildingId++;
         public int NewUnitId() => _nextUnitId++;
         public int NewLootId() => _nextLootId++;
+
+        public AttentionFlag AddAttentionFlag(GridPos cell)
+        {
+            var flag = new AttentionFlag { id = _nextAttentionFlagId++, cell = cell };
+            attentionFlags.Add(flag);
+            return flag;
+        }
+
+        public AttentionFlag AttentionFlagAt(GridPos cell)
+        {
+            for (int i = 0; i < attentionFlags.Count; i++)
+            {
+                var f = attentionFlags[i];
+                if (f != null && f.cell.x == cell.x && f.cell.y == cell.y) return f;
+            }
+
+            return null;
+        }
+
+        public bool RemoveAttentionFlagAt(GridPos cell)
+        {
+            for (int i = attentionFlags.Count - 1; i >= 0; i--)
+            {
+                var f = attentionFlags[i];
+                if (f == null || (f.cell.x == cell.x && f.cell.y == cell.y))
+                {
+                    attentionFlags.RemoveAt(i);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public AttentionFlag FindAttentionFlag(int id)
+        {
+            for (int i = 0; i < attentionFlags.Count; i++)
+                if (attentionFlags[i] != null && attentionFlags[i].id == id) return attentionFlags[i];
+
+            return null;
+        }
 
         public RuntimeBuilding TownHall =>
             townHallId >= 0 && buildings.TryGetValue(townHallId, out var b) ? b : null;

@@ -42,7 +42,7 @@ namespace Game.MapView
                 return;
             }
 
-            var professions = new[] { ProfessionId.Resident, ProfessionId.Warrior, ProfessionId.Watchman };
+            var professions = new[] { ProfessionId.Resident, ProfessionId.Warrior, ProfessionId.Watchman, ProfessionId.Archer };
             var found = new Dictionary<ProfessionId, Sprite>();
 
             foreach (var guid in AssetDatabase.FindAssets("t:Sprite", new[] { UnitsFolder }))
@@ -402,6 +402,7 @@ namespace Game.MapView
                 case "resident": profession = ProfessionId.Resident; return true;
                 case "warrior": profession = ProfessionId.Warrior; return true;
                 case "watchman": profession = ProfessionId.Watchman; return true;
+                case "archer": profession = ProfessionId.Archer; return true;
                 case "enemy": profession = ProfessionId.Warrior; enemy = true; return true;
                 default: profession = ProfessionId.Resident; return false;
             }

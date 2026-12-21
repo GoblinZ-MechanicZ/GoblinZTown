@@ -116,8 +116,9 @@ namespace Game.Combat
 
                     u.attackTimer = Math.Max(0.05f, u.cfg.attackCooldown);
 
-                    // Дозорный в башне стреляет той же навесной стрелой (визуал в Game.MapView).
-                    if (inPost) _bus.PublishTowerShot(u.cell, targetCell);
+                    // Дозорный в башне и лучник стреляют той же навесной стрелой (визуал в Game.MapView).
+                    if (inPost || u.profession == ProfessionId.Archer)
+                        _bus.PublishTowerShot(u.cell, targetCell);
 
                     if (targetUnit != null) DamageUnit(targetUnit, u.cfg.attackDamage, u);
                     else if (targetBuilding != null) _buildings.ApplyDamage(targetBuilding, u.cfg.attackDamage);

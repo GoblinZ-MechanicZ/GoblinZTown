@@ -27,6 +27,7 @@ namespace Game.MapView
 
             Add(lib, ProfessionId.Warrior, UnitCostume.Free, false, new Color(0.82f, 0.28f, 0.28f));
             Add(lib, ProfessionId.Watchman, UnitCostume.Free, false, new Color(0.32f, 0.58f, 0.88f));
+            Add(lib, ProfessionId.Archer, UnitCostume.Free, false, new Color(0.75f, 0.55f, 0.25f));
             Add(lib, ProfessionId.Warrior, UnitCostume.Free, true, new Color(0.42f, 0.08f, 0.10f));
 
             return lib;

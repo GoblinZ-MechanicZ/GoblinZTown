@@ -51,6 +51,7 @@ namespace Game.MapView
         private const int LayerGate = 2;
         private const int LayerLoot = 3;
         private const int LayerBuilding = 4;
+        private const int LayerFlag = 5;
         private const int LayerUnit = 6;
         private const int DepthStride = 8;
 
@@ -139,7 +140,7 @@ namespace Game.MapView
         private readonly List<GridPos> _gateCells = new List<GridPos>();
 
         private EntityRegistry _reg;
-        private Transform _tileRoot, _buildingRoot, _unitRoot, _lootRoot, _arrowRoot;
+        private Transform _tileRoot, _buildingRoot, _unitRoot, _lootRoot, _arrowRoot, _flagRoot;
         private bool _warnedNoRoadSprite;
 
         private float _gateTimer;
@@ -156,6 +157,20 @@ namespace Game.MapView
 
         private readonly Dictionary<int, LootView> _lootViews = new Dictionary<int, LootView>();
         private readonly List<int> _removeLoot = new List<int>();
+
+        private sealed class FlagView
+        {
+            public GameObject go;
+            public SpriteRenderer renderer;
+            public Sprite sprite;
+            public GridPos cell;
+            public bool seen;
+        }
+
+        private readonly Dictionary<int, FlagView> _attentionFlagViews = new Dictionary<int, FlagView>();
+        private readonly Dictionary<int, FlagView> _patrolFlagViews = new Dictionary<int, FlagView>();
+        private Sprite _attentionFallback;
+        private Sprite _patrolFallback;
 
         private static int SortingOrder(int x, int y, int layer) => (x + y) * DepthStride + layer;
 
@@ -177,6 +192,7 @@ namespace Game.MapView
             _unitRoot = new GameObject("Units").transform;
             _lootRoot = new GameObject("Loot").transform;
             _arrowRoot = new GameObject("Arrows").transform;
+            _flagRoot = new GameObject("Flags").transform;
 
             BuildTiles();
             CollectGateCells();
@@ -600,6 +616,119 @@ namespace Game.MapView
             _removeLoot.Clear();
         }
 
+        /// <summary>
+        /// Флаги ред. 28: «Внимание» на клетке и флаг патруля в центре патруля.
+        /// Спрайты берутся из ViewConfig, без них рисуются цветные ромбы-заглушки.
+        /// </summary>
+        private void TickFlags()
+        {
+            if (_reg == null) return;
+
+            Sprite attentionSprite = viewConfig != null ? viewConfig.attentionFlagSprite : null;
+            if (attentionSprite == null)
+            {
+                if (_attentionFallback == null)
+                    _attentionFallback = FallbackSprites.CreateDiamond(64, new Color(1f, 0.82f, 0.2f, 0.95f));
+                attentionSprite = _attentionFallback;
+            }
+
+            Sprite patrolSprite = viewConfig != null ? viewConfig.patrolFlagSprite : null;
+            if (patrolSprite == null)
+            {
+                if (_patrolFallback == null)
+                    _patrolFallback = FallbackSprites.CreateDiamond(64, new Color(0.25f, 0.6f, 1f, 0.95f));
+                patrolSprite = _patrolFallback;
+            }
+
+            float scale = viewConfig != null ? Mathf.Clamp(viewConfig.flagScale, 0.1f, 1f) : 0.45f;
+
+            foreach (var pair in _attentionFlagViews) pair.Value.seen = false;
+            foreach (var pair in _patrolFlagViews) pair.Value.seen = false;
+
+            var flags = _reg.attentionFlags;
+            for (int i = 0; i < flags.Count; i++)
+            {
+                var f = flags[i];
+                if (f == null) continue;
+                UpdateFlagView(_attentionFlagViews, f.id, "AttentionFlag_" + f.id, f.cell,
+                    attentionSprite, scale);
+            }
+
+            foreach (var u in _reg.AliveUnits())
+            {
+                if (u == null || u.IsEnemy || u.IsDead || !u.hasPatrol) continue;
+                UpdateFlagView(_patrolFlagViews, u.id, "PatrolFlag_" + u.id, u.patrolCenter,
+                    patrolSprite, scale);
+            }
+
+            CleanFlagViews(_attentionFlagViews);
+            CleanFlagViews(_patrolFlagViews);
+        }
+
+        private void UpdateFlagView(Dictionary<int, FlagView> views, int id, string name, GridPos cell,
+            Sprite sprite, float scale)
+        {
+            if (_flagRoot == null) _flagRoot = new GameObject("Flags").transform;
+
+            FlagView view;
+            if (!views.TryGetValue(id, out view) || view.go == null)
+            {
+                var go = new GameObject(name, typeof(SpriteRenderer));
+                go.transform.SetParent(_flagRoot, false);
+
+                view = new FlagView
+                {
+                    go = go,
+                    renderer = go.GetComponent<SpriteRenderer>(),
+                    cell = cell
+                };
+
+                view.renderer.sprite = sprite;
+                view.renderer.sortingOrder = SortingOrder(cell.x, cell.y, LayerFlag);
+                views[id] = view;
+            }
+
+            view.seen = true;
+
+            if (view.sprite != sprite)
+            {
+                view.sprite = sprite;
+                view.renderer.sprite = sprite;
+            }
+
+            if (!view.cell.Equals(cell))
+            {
+                view.cell = cell;
+                view.renderer.sortingOrder = SortingOrder(cell.x, cell.y, LayerFlag);
+            }
+
+            view.go.transform.position = Isometry.ToWorld(cell.x, cell.y, 0.025f);
+            if (sprite != null)
+                view.go.transform.localScale = Isometry.ScaleByWidth(sprite, Isometry.TileW * scale);
+        }
+
+        private void CleanFlagViews(Dictionary<int, FlagView> views)
+        {
+            List<int> remove = null;
+
+            foreach (var pair in views)
+            {
+                if (pair.Value != null && pair.Value.seen) continue;
+                if (remove == null) remove = new List<int>();
+                remove.Add(pair.Key);
+            }
+
+            if (remove == null) return;
+
+            for (int i = 0; i < remove.Count; i++)
+            {
+                FlagView v;
+                if (!views.TryGetValue(remove[i], out v)) continue;
+                if (v != null && v.go != null) Destroy(v.go);
+                views.Remove(remove[i]);
+            }
+        }
+
         public void OnMapReady(MapState map) { }
 
         /// <summary>
@@ -788,6 +917,7 @@ namespace Game.MapView
 
             TickGates(dt);
             TickLoot(dt);
+            TickFlags();
 
             foreach (var pair in _unitViews)
             {

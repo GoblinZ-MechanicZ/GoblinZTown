@@ -98,7 +98,7 @@ namespace Game.MapView
     public sealed class UnitAnimationLibrary : ScriptableObject
     {
         /// <summary>Сколько сетов покрывает матрицу ТЗ: житель (4 костюма) + воин + дозорный + враг, по 4 направления.</summary>
-        public const int ExpectedSetCount = 28;
+        public const int ExpectedSetCount = 32;
 
         public List<UnitAnimationSet> sets = new List<UnitAnimationSet>();
 

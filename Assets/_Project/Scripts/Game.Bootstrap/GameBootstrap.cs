@@ -500,10 +500,12 @@ namespace Game.Bootstrap
                 if (u.state != UnitState.Free && u.state != UnitState.Patrolling) continue;
                 if (u.mobilized) continue;   // ополченец не отвлекается на работу
                 if (u.fleeing) continue;     // убегает от врага — не до работы
+                if (u.hasAttentionOrder) continue; // бежит проверять флаг «Внимание»
                 // В башню берётся воин, на посту он становится дозорным (GDD §9.2).
                 if (prof == ProfessionId.Watchman && u.profession != ProfessionId.Warrior) continue;
                 if (prof == ProfessionId.Resident && u.profession != ProfessionId.Resident) continue;
                 if (prof == ProfessionId.Warrior && u.profession != ProfessionId.Warrior) continue;
+                if (prof == ProfessionId.Archer && u.profession != ProfessionId.Archer) continue;
 
                 int d = MapRules.Distance(u.cell, near);
                 if (d >= bestD) continue;
@@ -551,8 +553,32 @@ namespace Game.Bootstrap
             var tile = _map.Get(cell);
             if (tile.unitId >= 0 || tile.buildingId >= 0) cell = FindFreeNear(b.cell, 0);
 
-            var spawned = _units.Spawn(b.cfg.producedUnit, cell);
+            ProfessionId produced = b.cfg.producedUnit;
+
+            // Ред. 28: если в каталоге нет отдельного здания-стрельбища (producedUnit = Archer),
+            // обычная казарма с воином выпускает каждого второго лучника — иначе новый
+            // юнит никогда не появляется в партии.
+            if (produced == ProfessionId.Warrior && !HasArcherProducer())
+            {
+                b.producedCount++;
+                if (b.producedCount % 2 == 0) produced = ProfessionId.Archer;
+            }
+
+            var spawned = _units.Spawn(produced, cell);
             spawned.homeBuildingId = -1;
+        }
+
+        private bool HasArcherProducer()
+        {
+            if (catalog == null || catalog.buildings == null) return false;
+
+            for (int i = 0; i < catalog.buildings.Count; i++)
+            {
+                var c = catalog.buildings[i];
+                if (c != null && c.hasProducedUnit && c.producedUnit == ProfessionId.Archer) return true;
+            }
+
+            return false;
         }
 
         private void StartWaves()
@@ -629,12 +655,27 @@ namespace Game.Bootstrap
             if (mapView.buildingDamaged == null) mapView.buildingDamaged = FallbackSprites.CreateSquare(24, new Color(0.75f, 0.3f, 0.25f));
             if (mapView.buildingDestroyed == null) mapView.buildingDestroyed = FallbackSprites.CreateSquare(24, new Color(0.25f, 0.2f, 0.2f));
 
-            if (mapView.unitSprites == null || mapView.unitSprites.Length < 3)
+            if (mapView.unitSprites == null)
             {
-                mapView.unitSprites = new Sprite[3];
+                mapView.unitSprites = new Sprite[4];
                 mapView.unitSprites[0] = FallbackSprites.CreateCircle(20, new Color(0.9f, 0.9f, 0.75f));
                 mapView.unitSprites[1] = FallbackSprites.CreateCircle(20, new Color(0.85f, 0.3f, 0.3f));
                 mapView.unitSprites[2] = FallbackSprites.CreateCircle(20, new Color(0.35f, 0.6f, 0.9f));
+                mapView.unitSprites[3] = FallbackSprites.CreateCircle(20, new Color(0.75f, 0.55f, 0.25f));
+            }
+            else if (mapView.unitSprites.Length < 4)
+            {
+                // Старый массив из трёх профессий: добавляем лучника, не трогая настроенные спрайты.
+                int oldLen = mapView.unitSprites.Length;
+                System.Array.Resize(ref mapView.unitSprites, 4);
+                if (oldLen < 3 || mapView.unitSprites[0] == null)
+                    mapView.unitSprites[0] = FallbackSprites.CreateCircle(20, new Color(0.9f, 0.9f, 0.75f));
+                if (oldLen < 3 || mapView.unitSprites[1] == null)
+                    mapView.unitSprites[1] = FallbackSprites.CreateCircle(20, new Color(0.85f, 0.3f, 0.3f));
+                if (oldLen < 3 || mapView.unitSprites[2] == null)
+                    mapView.unitSprites[2] = FallbackSprites.CreateCircle(20, new Color(0.35f, 0.6f, 0.9f));
+                if (mapView.unitSprites[3] == null)
+                    mapView.unitSprites[3] = FallbackSprites.CreateCircle(20, new Color(0.75f, 0.55f, 0.25f));
             }
 
             // Костюмы жителя: 0 свободный, 1 фермер, 2 лесоруб, 3 шахтёр.

@@ -101,6 +101,16 @@ namespace Game.Entities
             u.hasTaskTile = false;
             u.hasPatrol = false;
 
+            // Флаг «Внимание» снимает с исполнителя: следующий свободный житель
+            // подхватит его в AiSystem.
+            if (u.hasAttentionOrder)
+            {
+                var flag = _reg.FindAttentionFlag(u.attentionFlagId);
+                if (flag != null) flag.workerId = -1;
+                u.hasAttentionOrder = false;
+                u.attentionFlagId = -1;
+            }
+
             // Снятый с башни дозорный снова воин (GDD §9.2).
             if (u.profession == ProfessionId.Watchman)
             {
@@ -253,6 +263,32 @@ namespace Game.Entities
         {
             // Мобилизованный житель не гуляет: он держится у ратуши и ждёт цели.
             if (u.mobilized) return;
+
+            // Флаг «Внимание» (ред. 28): бежим проверять клетку, задачу выдаст AiSystem по прибытии.
+            if (u.hasAttentionOrder)
+            {
+                var flag = _reg.FindAttentionFlag(u.attentionFlagId);
+                if (flag == null)
+                {
+                    u.hasAttentionOrder = false;
+                    u.attentionFlagId = -1;
+                }
+                else if (u.cell.x == u.attentionCell.x && u.cell.y == u.attentionCell.y)
+                {
+                    return;
+                }
+                else if (Pathfinder.CanReach(_reg, u, u.cell, u.attentionCell))
+                {
+                    MoveTowards(u, u.attentionCell);
+                    return;
+                }
+                else
+                {
+                    u.hasAttentionOrder = false;
+                    u.attentionFlagId = -1;
+                    flag.workerId = -1;
+                }
+            }
 
             // Ред. 27, п. 4: идём к луту; подбор произойдёт только на его клетке.
             if (u.seekLoot)
@@ -506,7 +542,9 @@ namespace Game.Entities
 
         private GridPos NextPatrolCell(RuntimeUnit u)
         {
-            int r = Math.Max(1, _reg.config != null ? _reg.config.ruleConfig.patrolRadius : 3);
+            // Радиус патруля — из профессии, если задан, иначе общий из RuleConfig (GDD §10).
+            int ruleRadius = _reg.config != null ? _reg.config.ruleConfig.patrolRadius : 3;
+            int r = Math.Max(1, u.cfg != null && u.cfg.patrolRadius > 0 ? u.cfg.patrolRadius : ruleRadius);
             int cx = u.patrolCenter.x;
             int cy = u.patrolCenter.y;
 

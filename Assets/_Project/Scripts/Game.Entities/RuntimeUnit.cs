@@ -67,6 +67,11 @@ namespace Game.Entities
         public bool hasPreLootState;
         public UnitState preLootState = UnitState.Free;
 
+        // Флаг «Внимание» (ред. 28): свободный житель идёт проверять клетку.
+        public bool hasAttentionOrder;
+        public int attentionFlagId = -1;
+        public GridPos attentionCell;
+
         /// <summary>Сколько секунд ещё мирный юнит считается атакованным (может отвечать на удар).</summary>
         public float damagedTimer;
         /// <summary>Кто последним нанёс урон — цель для ответного боя мирного юнита.</summary>
@@ -76,7 +81,7 @@ namespace Game.Entities
         public bool IsDead => state == UnitState.Dead;
         public bool CanWork => cfg != null && cfg.canWork;
         public bool IsCombat => cfg != null && cfg.isCombat;
-        public bool IsAggressive => profession == ProfessionId.Warrior && HasAttack;
+        public bool IsAggressive => (profession == ProfessionId.Warrior || profession == ProfessionId.Archer) && HasAttack;
         public bool HasAttack => cfg != null && cfg.attackDamage > 0;
     }
 }
