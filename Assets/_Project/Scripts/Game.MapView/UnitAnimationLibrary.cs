@@ -14,7 +14,7 @@ namespace Game.MapView
     {
         public ProfessionId profession = ProfessionId.Resident;
         public UnitCostume costume = UnitCostume.Free;
-        public UnitFacing facing = UnitFacing.SE;
+        public UnitFacing facing = UnitFacing.RightDown;
 
         [Tooltip("Враг: в симуляции это ProfessionId.Warrior с флагом IsEnemy, в графике — отдельный тип")]
         public bool enemy;

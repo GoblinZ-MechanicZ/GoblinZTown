@@ -37,6 +37,11 @@ namespace Game.Entities
             _bus = bus;
         }
 
+        /// <summary>Радиус поиска свободной клетки, куда встаёт вытесненный постройкой юнит.</summary>
+        private const int EvictRadius = 6;
+
+        private readonly List<RuntimeUnit> _evictTemp = new List<RuntimeUnit>();
+
         private int Avail(ResourceId r) => Available != null ? Available(r) : 0;
 
         public BuildingPlacementResult TryPlace(BuildingConfig cfg, GridPos cell)
@@ -62,6 +67,10 @@ namespace Game.Entities
 
             var b = BuildingPlacement.Instantiate(_reg, cfg, cell, out var harvestedResource, out var harvestedAmount);
 
+            // Ред. 34: дружественный юнит на клетке не мешает строить — уходит на ближайшую
+            // свободную клетку. Клетку уже заняло здание, поэтому ищем свободную среди соседних.
+            EvacuateFriendlyUnits(b.cell);
+
             if (harvestedAmount > 0 && OnHarvestOnBuild != null)
                 OnHarvestOnBuild(harvestedResource, harvestedAmount);
 
@@ -72,6 +81,42 @@ namespace Game.Entities
             if (!b.cfg.hasWorkerProfession) TryStart(b.id, out _);
 
             return BuildingPlacementResult.Success();
+        }
+
+        /// <summary>
+        /// Ред. 34: дружественный юнит на клетке постройки не мешает строить — он уходит
+        /// на ближайшую свободную клетку. Своих юнитов на клетке может стоять несколько
+        /// (проход сквозь друг друга, ред. 27), поэтому список собираем заранее и расходимся
+        /// по одной свободной клетке каждый. Врагов не трогаем — их CanPlace не пропускает.
+        /// </summary>
+        private void EvacuateFriendlyUnits(GridPos cell)
+        {
+            _evictTemp.Clear();
+
+            foreach (var pair in _reg.units)
+            {
+                var u = pair.Value;
+                if (u == null || u.IsDead || u.IsEnemy) continue;
+                if (u.cell.x != cell.x || u.cell.y != cell.y) continue;
+                _evictTemp.Add(u);
+            }
+
+            if (_evictTemp.Count == 0) return;
+
+            for (int i = 0; i < _evictTemp.Count; i++)
+            {
+                var u = _evictTemp[i];
+                if (u == null || u.IsDead) continue;
+                if (u.cell.x != cell.x || u.cell.y != cell.y) continue;
+
+                // Свободной клетки рядом нет — юнит остаётся (в дружественном здании он
+                // не мешает: вход в свои здания разрешён с ред. 27).
+                if (!Pathfinder.TryFindFreeCell(_reg, cell, EvictRadius, out var free)) continue;
+
+                _reg.MoveUnit(u, free);
+            }
+
+            _evictTemp.Clear();
         }
 
         public bool TryStart(int buildingId, out string reason)

@@ -177,6 +177,19 @@ namespace Game.MapView
 
         private static int SortingOrder(int x, int y, int layer) => (x + y) * DepthStride + layer;
 
+        /// <summary>
+        /// Порядок отрисовки по мировой позиции, а не по клетке. Во время плавного шага
+        /// (ред. 30) юнит стоит между клетками, и его глубина (x + y) промежуточная.
+        /// Ред. 32: порядок брался по клетке назначения, поэтому шаг «в глубину» (x + y
+        /// уменьшается) мгновенно уводил юнита под тайлы, через которые он идёт.
+        /// </summary>
+        private static int SortingOrderAt(Vector3 position, int layer)
+        {
+            float h = Mathf.Max(0.0001f, Isometry.TileH * Isometry.VerticalScale);
+            float depth = -position.y / h;   // x + y из Isometry.ToWorld
+            return Mathf.RoundToInt(depth * DepthStride) + layer;
+        }
+
         public void Initialize(EntityRegistry reg, MapState map, IEventBus bus)
         {
             _reg = reg;
@@ -257,8 +270,40 @@ namespace Game.MapView
             if (_unitByProfession.TryGetValue(profession, out var sprite) && sprite != null) return sprite;
 
             int i = (int)profession;
-            if (unitSprites != null && i >= 0 && i < unitSprites.Length) return unitSprites[i];
-            return isEnemy ? enemySprite : null;
+            if (unitSprites != null && i >= 0 && i < unitSprites.Length) sprite = unitSprites[i];
+
+            // Ред. 31: юнит не должен остаться без спрайта (невидимым). Если ни привязки,
+            // ни массива не дали картинку — рисуем круг-заглушку цвета профессии один раз.
+            if (sprite == null) sprite = EnsureFallbackUnitSprite(profession, isEnemy);
+            return sprite;
+        }
+
+        private readonly Dictionary<ProfessionId, Sprite> _fallbackUnitSprites =
+            new Dictionary<ProfessionId, Sprite>();
+
+        private Sprite EnsureFallbackUnitSprite(ProfessionId profession, bool isEnemy)
+        {
+            if (isEnemy && enemySprite != null) return enemySprite;
+
+            if (_fallbackUnitSprites.TryGetValue(profession, out var cached) && cached != null) return cached;
+
+            Color c;
+            if (isEnemy) c = new Color(0.42f, 0.08f, 0.10f);
+            else
+            {
+                switch (profession)
+                {
+                    case ProfessionId.Resident: c = new Color(0.9f, 0.9f, 0.75f); break;
+                    case ProfessionId.Warrior:  c = new Color(0.85f, 0.3f, 0.3f); break;
+                    case ProfessionId.Watchman: c = new Color(0.35f, 0.6f, 0.9f); break;
+                    case ProfessionId.Archer:   c = new Color(0.75f, 0.55f, 0.25f); break;
+                    default:                    c = new Color(0.7f, 0.7f, 0.7f); break;
+                }
+            }
+
+            var sprite = FallbackSprites.CreateCircle(20, c);
+            _fallbackUnitSprites[profession] = sprite;
+            return sprite;
         }
 
         private Sprite BuildingSpriteFor(int buildingId, BuildingState state)
@@ -940,18 +985,63 @@ namespace Game.MapView
                 if (!_reg.units.TryGetValue(pair.Key, out var u) || u.IsDead) continue;
 
                 var target = Isometry.ToWorld(u.cell.x, u.cell.y, 0.02f);
-                var before = v.transform.position;
+                bool moving = false;
 
-                v.transform.position = Vector3.Lerp(before, target, dt * 12f);
-
-                bool moving = (target - v.transform.position).sqrMagnitude > 0.0009f;
-                if (moving)
+                if (!v.hasVisualCell)
                 {
-                    var delta = target - before;
-                    if (delta.sqrMagnitude > 0.000001f) v.facing = FacingFromDelta(delta);
+                    // Первое появление: юнит сразу в своей клетке, без ложного шага.
+                    v.transform.position = target;
+                    v.moveFrom = target;
+                    v.moveTo = target;
+                    v.moveElapsed = 1f;
+                    v.moveDuration = 0f;
+                    v.visualCell = u.cell;
+                    v.hasVisualCell = true;
+                }
+                else if (v.visualCell.x != u.cell.x || v.visualCell.y != u.cell.y)
+                {
+                    int step = Mathf.Abs(u.cell.x - v.visualCell.x) + Mathf.Abs(u.cell.y - v.visualCell.y);
+
+                    if (step > 1)
+                    {
+                        // Телепорт (появление/смена клетки): ставим сразу, без скольжения через карту.
+                        v.transform.position = target;
+                        v.moveFrom = target;
+                        v.moveTo = target;
+                        v.moveElapsed = 1f;
+                        v.moveDuration = 0f;
+                    }
+                    else
+                    {
+                        float speed = Mathf.Max(0.1f,
+                            (u.cfg != null ? u.cfg.moveSpeed : 1f) * Mathf.Max(0.1f, u.efficiency));
+                        v.moveFrom = v.transform.position;
+                        v.moveTo = target;
+                        v.moveElapsed = 0f;
+                        v.moveDuration = 1f / Mathf.Max(0.05f, speed);
+                    }
+
+                    v.visualCell = u.cell;
                 }
 
-                v.renderer.sortingOrder = SortingOrder(u.cell.x, u.cell.y, LayerUnit);
+                if (v.moveDuration > 0f && v.moveElapsed < v.moveDuration)
+                {
+                    v.moveElapsed += dt;
+                    float k = Mathf.Clamp01(v.moveElapsed / v.moveDuration);
+                    v.transform.position = Vector3.Lerp(v.moveFrom, v.moveTo, k);
+
+                    var delta = v.moveTo - v.moveFrom;
+                    if (delta.sqrMagnitude > 0.000001f) v.facing = FacingFromDelta(delta);
+
+                    moving = k < 1f;
+                    if (k >= 1f) v.transform.position = v.moveTo;
+                }
+                else
+                {
+                    v.transform.position = target;
+                }
+
+                v.renderer.sortingOrder = SortingOrderAt(v.transform.position, LayerUnit);
 
                 PlayUnitAnimation(v, u, moving, dt);
             }
@@ -1048,10 +1138,10 @@ namespace Game.MapView
 
         private static UnitFacing FacingFromDelta(Vector3 delta)
         {
-            if (delta.x >= 0f && delta.y >= 0f) return UnitFacing.NE;
-            if (delta.x >= 0f && delta.y < 0f) return UnitFacing.SE;
-            if (delta.x < 0f && delta.y < 0f) return UnitFacing.SW;
-            return UnitFacing.NW;
+            if (delta.x >= 0f && delta.y >= 0f) return UnitFacing.RightUp;
+            if (delta.x >= 0f && delta.y < 0f) return UnitFacing.RightDown;
+            if (delta.x < 0f && delta.y < 0f) return UnitFacing.LeftDown;
+            return UnitFacing.LeftUp;
         }
 
         private void PlayUnitAnimation(UnitView v, RuntimeUnit u, bool moving, float dt)
@@ -1110,7 +1200,7 @@ namespace Game.MapView
             if (HasCostumeSprite(profession, costume, isEnemy)) return true;
             if (unitAnimations == null) return false;
 
-            var set = unitAnimations.Find(profession, costume, UnitFacing.SE, isEnemy);
+            var set = unitAnimations.Find(profession, costume, UnitFacing.RightDown, isEnemy);
             return set != null && set.costume == costume;
         }
 

@@ -13,8 +13,16 @@ namespace Game.MapView
         public Vector3 targetPosition;
         public float moveSpeed = 4f;
 
+        // Ред. 30: плавное перемещение между тайлами за время одного шага симуляции.
+        public GridPos visualCell;
+        public bool hasVisualCell;
+        public Vector3 moveFrom;
+        public Vector3 moveTo;
+        public float moveElapsed;
+        public float moveDuration;
+
         /// <summary>Текущее направление взгляда — последнее ненулевое смещение.</summary>
-        public UnitFacing facing = UnitFacing.SE;
+        public UnitFacing facing = UnitFacing.RightDown;
 
         /// <summary>Сет, из которого сейчас играет анимация (нужен для кадров смерти).</summary>
         public UnitAnimationSet set;

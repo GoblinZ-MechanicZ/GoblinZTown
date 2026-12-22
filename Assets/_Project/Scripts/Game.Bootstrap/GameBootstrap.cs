@@ -555,30 +555,13 @@ namespace Game.Bootstrap
 
             ProfessionId produced = b.cfg.producedUnit;
 
-            // Ред. 28: если в каталоге нет отдельного здания-стрельбища (producedUnit = Archer),
-            // обычная казарма с воином выпускает каждого второго лучника — иначе новый
-            // юнит никогда не появляется в партии.
-            if (produced == ProfessionId.Warrior && !HasArcherProducer())
-            {
-                b.producedCount++;
-                if (b.producedCount % 2 == 0) produced = ProfessionId.Archer;
-            }
+            // Казарма (и любое здание с hasProducedUnit) выпускает строго ту профессию,
+            // что задана в BuildingConfig.producedUnit. Лучник появляется только у здания,
+            // у которого producedUnit = Archer (ред. 31: подмена каждого второго воина
+            // на лучника убрана — из-за неё второй юнит терял спрайт).
 
             var spawned = _units.Spawn(produced, cell);
             spawned.homeBuildingId = -1;
-        }
-
-        private bool HasArcherProducer()
-        {
-            if (catalog == null || catalog.buildings == null) return false;
-
-            for (int i = 0; i < catalog.buildings.Count; i++)
-            {
-                var c = catalog.buildings[i];
-                if (c != null && c.hasProducedUnit && c.producedUnit == ProfessionId.Archer) return true;
-            }
-
-            return false;
         }
 
         private void StartWaves()
@@ -655,27 +638,28 @@ namespace Game.Bootstrap
             if (mapView.buildingDamaged == null) mapView.buildingDamaged = FallbackSprites.CreateSquare(24, new Color(0.75f, 0.3f, 0.25f));
             if (mapView.buildingDestroyed == null) mapView.buildingDestroyed = FallbackSprites.CreateSquare(24, new Color(0.25f, 0.2f, 0.2f));
 
-            if (mapView.unitSprites == null)
+            // Массив по профессиям: индекс = (int)ProfessionId, всего ConfigRoot.ProfessionCount = 4.
+            // Ред. 31: длина доводится до 4, и КАЖДАЯ пустая ячейка получает круг-заглушку —
+            // иначе юнит профессии без спрайта (лучник) рождался невидимым, «без спрайта».
+            const int unitSlots = ConfigRoot.ProfessionCount;
+
+            if (mapView.unitSprites == null || mapView.unitSprites.Length < unitSlots)
+                System.Array.Resize(ref mapView.unitSprites, unitSlots);
+
+            for (int i = 0; i < unitSlots; i++)
             {
-                mapView.unitSprites = new Sprite[4];
-                mapView.unitSprites[0] = FallbackSprites.CreateCircle(20, new Color(0.9f, 0.9f, 0.75f));
-                mapView.unitSprites[1] = FallbackSprites.CreateCircle(20, new Color(0.85f, 0.3f, 0.3f));
-                mapView.unitSprites[2] = FallbackSprites.CreateCircle(20, new Color(0.35f, 0.6f, 0.9f));
-                mapView.unitSprites[3] = FallbackSprites.CreateCircle(20, new Color(0.75f, 0.55f, 0.25f));
-            }
-            else if (mapView.unitSprites.Length < 4)
-            {
-                // Старый массив из трёх профессий: добавляем лучника, не трогая настроенные спрайты.
-                int oldLen = mapView.unitSprites.Length;
-                System.Array.Resize(ref mapView.unitSprites, 4);
-                if (oldLen < 3 || mapView.unitSprites[0] == null)
-                    mapView.unitSprites[0] = FallbackSprites.CreateCircle(20, new Color(0.9f, 0.9f, 0.75f));
-                if (oldLen < 3 || mapView.unitSprites[1] == null)
-                    mapView.unitSprites[1] = FallbackSprites.CreateCircle(20, new Color(0.85f, 0.3f, 0.3f));
-                if (oldLen < 3 || mapView.unitSprites[2] == null)
-                    mapView.unitSprites[2] = FallbackSprites.CreateCircle(20, new Color(0.35f, 0.6f, 0.9f));
-                if (mapView.unitSprites[3] == null)
-                    mapView.unitSprites[3] = FallbackSprites.CreateCircle(20, new Color(0.75f, 0.55f, 0.25f));
+                if (mapView.unitSprites[i] != null) continue;
+
+                Color c;
+                switch ((ProfessionId)i)
+                {
+                    case ProfessionId.Resident: c = new Color(0.9f, 0.9f, 0.75f); break;
+                    case ProfessionId.Warrior:  c = new Color(0.85f, 0.3f, 0.3f); break;
+                    case ProfessionId.Watchman: c = new Color(0.35f, 0.6f, 0.9f); break;
+                    case ProfessionId.Archer:   c = new Color(0.75f, 0.55f, 0.25f); break;
+                    default:                    c = new Color(0.7f, 0.7f, 0.7f); break;
+                }
+                mapView.unitSprites[i] = FallbackSprites.CreateCircle(20, c);
             }
 
             // Костюмы жителя: 0 свободный, 1 фермер, 2 лесоруб, 3 шахтёр.

@@ -286,8 +286,17 @@ namespace Game.UI
         /// <summary>Оповещение о начале волны (баг из теста в редакторе).</summary>
         public void OnWaveStarted(int waveIndex)
         {
-            _bannerText = $"ВОЛНА {waveIndex + 1}";
+            string format = Cfg != null && !string.IsNullOrEmpty(Cfg.waveBannerFormat)
+                ? Cfg.waveBannerFormat
+                : "ВОЛНА {0}";
+            _bannerText = FormatBanner(format, "ВОЛНА {0}", waveIndex + 1);
             _bannerTimer = 3f;
+        }
+
+        private static string FormatBanner(string format, string fallback, int value)
+        {
+            try { return string.Format(string.IsNullOrEmpty(format) ? fallback : format, value); }
+            catch { return string.Format(fallback, value); }
         }
 
         private void Update()
@@ -648,7 +657,8 @@ namespace Game.UI
 
             var rect = new Rect((VW - w) * 0.5f, y, w, StatusHeight * 1.6f);
 
-            DrawPanel(rect, null, new Color(0.55f, 0.15f, 0.12f, 0.92f));
+            Color fallback = Cfg != null ? Cfg.waveBannerColor : new Color(0.55f, 0.15f, 0.12f, 0.92f);
+            DrawPanel(rect, Cfg != null ? Cfg.waveBannerSprite : null, fallback);
             DrawFittedLabel(rect, _bannerText, _title, _title.fontSize + 8, 8);
         }
 
@@ -774,12 +784,28 @@ namespace Game.UI
             var rect = new Rect((VW - w) * 0.5f, MyTop + StatusHeight + MY, w, StatusHeight * 1.6f);
 
             // Пульсация: тревога бросается в глаза, но не мешает читать цифры.
-            float alpha = 0.55f + 0.35f * Mathf.PingPong(Time.time * 1.6f, 1f);
-            DrawPanel(rect, null, new Color(0.62f, 0.10f, 0.08f, alpha));
+            float pulse = 0.7f + 0.3f * Mathf.PingPong(Time.time * 1.6f, 1f);
+            Color fallback = Cfg != null ? Cfg.alarmBannerColor : new Color(0.62f, 0.10f, 0.08f, 0.92f);
+            fallback.a *= pulse;
 
-            string text = _mobilization.AlarmEnemyCount > 0
-                ? "БАЗА АТАКОВАНА · врагов: " + _mobilization.AlarmEnemyCount
-                : "ТРЕВОГА · враг рядом";
+            // Спрайт баннера тоже пульсирует прозрачностью, как цветовая подложка.
+            Color spriteTint = new Color(1f, 1f, 1f, pulse);
+            DrawSprite(rect, Cfg != null ? Cfg.alarmBannerSprite : null, spriteTint, fallback);
+
+            string text;
+            if (_mobilization.AlarmEnemyCount > 0)
+            {
+                string format = Cfg != null && !string.IsNullOrEmpty(Cfg.alarmAttackFormat)
+                    ? Cfg.alarmAttackFormat
+                    : "БАЗА АТАКОВАНА · врагов: {0}";
+                text = FormatBanner(format, "БАЗА АТАКОВАНА · врагов: {0}", _mobilization.AlarmEnemyCount);
+            }
+            else
+            {
+                text = Cfg != null && !string.IsNullOrEmpty(Cfg.alarmWarningText)
+                    ? Cfg.alarmWarningText
+                    : "ТРЕВОГА · враг рядом";
+            }
 
             DrawFittedLabel(rect, text, _title, _title.fontSize + 6, 8);
         }
@@ -798,8 +824,9 @@ namespace Game.UI
             var content = new Rect(0f, 0f, side, _menu.Count * (side + gap));
             var listRect = new Rect(view.x, view.y, side + 16f, view.height);
 
-            DrawPanel(MenuPanelRect, BuildSprite, BuildColor);
-
+            // Ред. 30: список строений рисуется ПОД плашкой фона меню, а фон — поверх
+            // (рамка обрезает края кнопок). DrawPanel не использует GUI.Button, поэтому
+            // фон прозрачен для кликов: кнопки списка остаются кликабельными.
             if (scroll) HandleListDrag(listRect, content.height);
 
             if (scroll) _scroll = GUI.BeginScrollView(listRect, _scroll, content, false, true);
@@ -841,6 +868,8 @@ namespace Game.UI
             }
 
             if (scroll) GUI.EndScrollView();
+
+            DrawPanel(MenuPanelRect, BuildSprite, BuildColor);
         }
 
         /// <summary>

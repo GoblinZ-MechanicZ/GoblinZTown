@@ -424,11 +424,17 @@ namespace Game.MapView
         {
             switch (token)
             {
-                case "ne": facing = UnitFacing.NE; return true;
-                case "se": facing = UnitFacing.SE; return true;
-                case "sw": facing = UnitFacing.SW; return true;
-                case "nw": facing = UnitFacing.NW; return true;
-                default: facing = UnitFacing.SE; return false;
+                // Имена файлов (unit_resident_farmer_ne_walk_00.png): старое ne/se/sw/nw
+                // и новое rightup/leftup/leftdown/rightdown — значения направления одни и те же.
+                case "ne":
+                case "rightup":    facing = UnitFacing.RightUp; return true;
+                case "se":
+                case "rightdown":  facing = UnitFacing.RightDown; return true;
+                case "sw":
+                case "leftdown":   facing = UnitFacing.LeftDown; return true;
+                case "nw":
+                case "leftup":     facing = UnitFacing.LeftUp; return true;
+                default: facing = UnitFacing.RightDown; return false;
             }
         }
 

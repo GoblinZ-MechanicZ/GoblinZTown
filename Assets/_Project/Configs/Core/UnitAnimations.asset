@@ -60,44 +60,9 @@ MonoBehaviour:
     - {fileID: 3169517840201518033, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
     - {fileID: 6144996883886709826, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
     walk:
-    - {fileID: -1487907184804397426, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: -7553712641213900071, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: 1878049566358127141, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    work:
-    - {fileID: -99462457934539060, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: -8382879353115523834, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 2469851953537456315, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 6115882990543845533, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: -8826732996983151110, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 1655533768352558438, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    carry:
-    - {fileID: -9146749607132105633, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: 4847243412746305158, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: 2050767892140415364, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    fight:
-    - {fileID: 2116812882212657831, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: -996348367818962082, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: 5535315839606789677, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    death:
-    - {fileID: 7387211563040847719, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: 4954451522481809367, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    - {fileID: -2729423477962055735, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
-    fps: 2
-  - profession: 0
-    costume: 0
-    facing: 2
-    enemy: 0
-    idle:
-    - {fileID: -7779096266616654468, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: -2241593317863954393, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 8224514884767338005, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 5637225193727687970, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 3169517840201518033, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    - {fileID: 6144996883886709826, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
-    walk:
-    - {fileID: 7422939203197294136, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
-    - {fileID: -3729460508614200935, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     - {fileID: 2451317129594682281, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: -3729460508614200935, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: 7422939203197294136, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     work:
     - {fileID: -99462457934539060, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
     - {fileID: -8382879353115523834, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
@@ -106,9 +71,9 @@ MonoBehaviour:
     - {fileID: -8826732996983151110, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
     - {fileID: 1655533768352558438, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
     carry:
-    - {fileID: 3966871906652809251, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
-    - {fileID: 8749825268253807566, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     - {fileID: 4941932841906180675, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: 8749825268253807566, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: 3966871906652809251, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     fight:
     - {fileID: 2686490774094898447, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     - {fileID: -8150328413301340171, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
@@ -145,17 +110,52 @@ MonoBehaviour:
     - {fileID: 8749825268253807566, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     - {fileID: 4941932841906180675, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     fight:
-    - {fileID: 210582743263151392, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
-    - {fileID: -2072578678357337486, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
-    - {fileID: 8524428337355034472, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: 2686490774094898447, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: -8150328413301340171, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
+    - {fileID: -7331515187478666191, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     death:
     - {fileID: 3780059363018281359, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     - {fileID: -6281474152431184993, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     - {fileID: -2359084930173106646, guid: 00b575454ce2e9341a1fcc81b77adc47, type: 3}
     fps: 2
   - profession: 0
+    costume: 0
+    facing: 2
+    enemy: 0
+    idle:
+    - {fileID: -7779096266616654468, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: -2241593317863954393, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 8224514884767338005, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 5637225193727687970, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 3169517840201518033, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 6144996883886709826, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    walk:
+    - {fileID: -1487907184804397426, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: -7553712641213900071, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: 1878049566358127141, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    work:
+    - {fileID: -99462457934539060, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: -8382879353115523834, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 2469851953537456315, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 6115882990543845533, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: -8826732996983151110, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    - {fileID: 1655533768352558438, guid: e912c7cc4ae5fc8498b65eb4167a0050, type: 3}
+    carry:
+    - {fileID: -9146749607132105633, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: 4847243412746305158, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: 2050767892140415364, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    fight:
+    - {fileID: 2116812882212657831, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: -996348367818962082, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: 5535315839606789677, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    death:
+    - {fileID: 7387211563040847719, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: 4954451522481809367, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    - {fileID: -2729423477962055735, guid: eff6bb9e5868cd1438b530542b25ffd2, type: 3}
+    fps: 2
+  - profession: 0
     costume: 1
-    facing: 0
+    facing: 1
     enemy: 0
     idle:
     - {fileID: -1875809643259333196, guid: 0577d1ee92a8d6147a6e67db324167e6, type: 3}
@@ -184,7 +184,7 @@ MonoBehaviour:
     fps: 2
   - profession: 0
     costume: 1
-    facing: 1
+    facing: 0
     enemy: 0
     idle:
     - {fileID: -1875809643259333196, guid: 0577d1ee92a8d6147a6e67db324167e6, type: 3}
@@ -213,7 +213,7 @@ MonoBehaviour:
     fps: 2
   - profession: 0
     costume: 1
-    facing: 2
+    facing: 3
     enemy: 0
     idle:
     - {fileID: 5258936757352398427, guid: bd839c4649187b74293bd55c8b76eac6, type: 3}
@@ -242,7 +242,7 @@ MonoBehaviour:
     fps: 2
   - profession: 0
     costume: 1
-    facing: 3
+    facing: 2
     enemy: 0
     idle:
     - {fileID: 5258936757352398427, guid: bd839c4649187b74293bd55c8b76eac6, type: 3}
@@ -271,35 +271,6 @@ MonoBehaviour:
     fps: 2
   - profession: 0
     costume: 2
-    facing: 0
-    enemy: 0
-    idle:
-    - {fileID: -6762985388887568525, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 6283429628550527998, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 7850919041980351460, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    walk:
-    - {fileID: 2245791869447914061, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 7518882388864896219, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 1236416719385534274, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    work:
-    - {fileID: 2263363759080465567, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 4627180771859714985, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 1080798124043128538, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    carry:
-    - {fileID: -1980399510943369148, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: -2575754003361358196, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 8511326566860285809, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    fight:
-    - {fileID: -6210601152588721026, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 6736492649312158484, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 4994452376978562309, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    death:
-    - {fileID: 2547147096544216726, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: -3163979652127391244, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    - {fileID: 4361463600871004495, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
-    fps: 2
-  - profession: 0
-    costume: 2
     facing: 1
     enemy: 0
     idle:
@@ -329,32 +300,32 @@ MonoBehaviour:
     fps: 2
   - profession: 0
     costume: 2
-    facing: 2
+    facing: 0
     enemy: 0
     idle:
-    - {fileID: 8356076067501179381, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: 6268986233499957953, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -4947111167175863660, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -6762985388887568525, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 6283429628550527998, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 7850919041980351460, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
     walk:
-    - {fileID: -8052929744749471872, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: 8476658178155337944, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -2753362298605695594, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: 2245791869447914061, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 7518882388864896219, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 1236416719385534274, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
     work:
-    - {fileID: 5332890459002994079, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: 8341353916946778972, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -4243644393160122541, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: 2263363759080465567, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 4627180771859714985, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 1080798124043128538, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
     carry:
-    - {fileID: -6272558827490810555, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -1704524824698311469, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -3797467144723730144, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -1980399510943369148, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: -2575754003361358196, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 8511326566860285809, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
     fight:
-    - {fileID: -7903780016117653839, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -8307189964132064656, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -5029130115533107220, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -6210601152588721026, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 6736492649312158484, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 4994452376978562309, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
     death:
-    - {fileID: 2034210151939341070, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -2011327400814982445, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
-    - {fileID: -7622114528723000387, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: 2547147096544216726, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: -3163979652127391244, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
+    - {fileID: 4361463600871004495, guid: 9c475da0ae245d24a865855abee20ab6, type: 3}
     fps: 2
   - profession: 0
     costume: 2
@@ -386,33 +357,33 @@ MonoBehaviour:
     - {fileID: -7622114528723000387, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     fps: 2
   - profession: 0
-    costume: 3
-    facing: 0
+    costume: 2
+    facing: 2
     enemy: 0
     idle:
-    - {fileID: -246755085053041894, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 6976343070444444816, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 4979134697036144883, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 8356076067501179381, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: 6268986233499957953, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -4947111167175863660, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     walk:
-    - {fileID: -1974876320681469684, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 6840067285857319495, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: -1225707189014018993, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: -8052929744749471872, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: 8476658178155337944, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -2753362298605695594, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     work:
-    - {fileID: -2564131563828193983, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: -399203501422720841, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 5429962939895441012, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 5332890459002994079, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: 8341353916946778972, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -4243644393160122541, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     carry:
-    - {fileID: -5353907932408920440, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 2567704249810328005, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: -8289047406289080717, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: -6272558827490810555, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -1704524824698311469, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -3797467144723730144, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     fight:
-    - {fileID: -1382422220581189786, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 6318987601914186684, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 598262234866383555, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: -7903780016117653839, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -8307189964132064656, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -5029130115533107220, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     death:
-    - {fileID: 2324072049220190915, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 7341529343404076212, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
-    - {fileID: 2457280427172441203, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 2034210151939341070, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -2011327400814982445, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
+    - {fileID: -7622114528723000387, guid: c145b858e5fbbce4ab87d8921a994680, type: 3}
     fps: 2
   - profession: 0
     costume: 3
@@ -445,32 +416,32 @@ MonoBehaviour:
     fps: 2
   - profession: 0
     costume: 3
-    facing: 2
+    facing: 0
     enemy: 0
     idle:
-    - {fileID: 5289552726874794610, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 3298599244275593930, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 6020392607018632715, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -246755085053041894, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 6976343070444444816, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 4979134697036144883, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
     walk:
-    - {fileID: 7914979938952550109, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: -2422643005830352888, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 5048284864672619449, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -1974876320681469684, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 6840067285857319495, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: -1225707189014018993, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
     work:
-    - {fileID: -7995452637375370319, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 6524991755556156920, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: -3482204872166878699, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -2564131563828193983, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: -399203501422720841, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 5429962939895441012, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
     carry:
-    - {fileID: -6448218196574331184, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 7615094961392220142, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: -4101724200691306276, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -5353907932408920440, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 2567704249810328005, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: -8289047406289080717, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
     fight:
-    - {fileID: 8399149201754874063, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 4152781479599211437, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: -3182110646198531908, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -1382422220581189786, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 6318987601914186684, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 598262234866383555, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
     death:
-    - {fileID: 7667846676243745759, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: 115243709651658951, guid: b6c6e114d580529429615a1965d48788, type: 3}
-    - {fileID: -1815894167971398739, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 2324072049220190915, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 7341529343404076212, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
+    - {fileID: 2457280427172441203, guid: 5cdbdee9ab47a0546b736d1ab8e97118, type: 3}
     fps: 2
   - profession: 0
     costume: 3
@@ -501,34 +472,34 @@ MonoBehaviour:
     - {fileID: 115243709651658951, guid: b6c6e114d580529429615a1965d48788, type: 3}
     - {fileID: -1815894167971398739, guid: b6c6e114d580529429615a1965d48788, type: 3}
     fps: 2
-  - profession: 1
-    costume: 0
-    facing: 0
+  - profession: 0
+    costume: 3
+    facing: 2
     enemy: 0
     idle:
-    - {fileID: -7218955556552286732, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: -8312438547219197286, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: -806672282185018528, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 5289552726874794610, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 3298599244275593930, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 6020392607018632715, guid: b6c6e114d580529429615a1965d48788, type: 3}
     walk:
-    - {fileID: 8153858360777556116, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: 1367868309315768309, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: 3774094748845624661, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 7914979938952550109, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -2422643005830352888, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 5048284864672619449, guid: b6c6e114d580529429615a1965d48788, type: 3}
     work:
-    - {fileID: 7361896223283006936, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: 805220987970104750, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: 581865250277942514, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -7995452637375370319, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 6524991755556156920, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -3482204872166878699, guid: b6c6e114d580529429615a1965d48788, type: 3}
     carry:
-    - {fileID: -7047471939055401172, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: 1185794489563003442, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: 885353773371562478, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -6448218196574331184, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 7615094961392220142, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -4101724200691306276, guid: b6c6e114d580529429615a1965d48788, type: 3}
     fight:
-    - {fileID: 1330572513357380855, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: -5975662421952581670, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: -344075492965878874, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 8399149201754874063, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 4152781479599211437, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -3182110646198531908, guid: b6c6e114d580529429615a1965d48788, type: 3}
     death:
-    - {fileID: -6283417638396614936, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: -3894800298551408579, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
-    - {fileID: -7786749259132846361, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 7667846676243745759, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: 115243709651658951, guid: b6c6e114d580529429615a1965d48788, type: 3}
+    - {fileID: -1815894167971398739, guid: b6c6e114d580529429615a1965d48788, type: 3}
     fps: 2
   - profession: 1
     costume: 0
@@ -561,7 +532,36 @@ MonoBehaviour:
     fps: 2
   - profession: 1
     costume: 0
-    facing: 2
+    facing: 0
+    enemy: 0
+    idle:
+    - {fileID: -7218955556552286732, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -8312438547219197286, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -806672282185018528, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    walk:
+    - {fileID: 8153858360777556116, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 1367868309315768309, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 3774094748845624661, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    work:
+    - {fileID: 7361896223283006936, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 805220987970104750, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 581865250277942514, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    carry:
+    - {fileID: -7047471939055401172, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 1185794489563003442, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: 885353773371562478, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    fight:
+    - {fileID: 1330572513357380855, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -5975662421952581670, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -344075492965878874, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    death:
+    - {fileID: -6283417638396614936, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -3894800298551408579, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    - {fileID: -7786749259132846361, guid: 950c6d3ea2d53bc4b90992dfba5b7fb7, type: 3}
+    fps: 2
+  - profession: 1
+    costume: 0
+    facing: 3
     enemy: 0
     idle:
     - {fileID: -1830940520032341850, guid: 3c93ead0ecb957643970ff6691771dc8, type: 3}
@@ -590,7 +590,7 @@ MonoBehaviour:
     fps: 2
   - profession: 1
     costume: 0
-    facing: 3
+    facing: 2
     enemy: 0
     idle:
     - {fileID: -1830940520032341850, guid: 3c93ead0ecb957643970ff6691771dc8, type: 3}
@@ -619,7 +619,7 @@ MonoBehaviour:
     fps: 2
   - profession: 2
     costume: 0
-    facing: 0
+    facing: 1
     enemy: 0
     idle:
     - {fileID: -6647904344916297915, guid: 86d13a4abc17a05458c44ad80704d2ab, type: 3}
@@ -648,7 +648,7 @@ MonoBehaviour:
     fps: 2
   - profession: 2
     costume: 0
-    facing: 1
+    facing: 0
     enemy: 0
     idle:
     - {fileID: -1569792336056234375, guid: 86d13a4abc17a05458c44ad80704d2ab, type: 3}
@@ -674,35 +674,6 @@ MonoBehaviour:
     - {fileID: -2061445930724095264, guid: 86d13a4abc17a05458c44ad80704d2ab, type: 3}
     - {fileID: -5266908379605601405, guid: 86d13a4abc17a05458c44ad80704d2ab, type: 3}
     - {fileID: 8200197327203937770, guid: 86d13a4abc17a05458c44ad80704d2ab, type: 3}
-    fps: 2
-  - profession: 2
-    costume: 0
-    facing: 2
-    enemy: 0
-    idle:
-    - {fileID: -7762772488562343864, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: -1662716188679521454, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: 7680583467006797095, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    walk:
-    - {fileID: -3413300965731586872, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: 2093056972990488610, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: 3597855124130995383, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    work:
-    - {fileID: 473840756112430290, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: 7514375283165840196, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: -6632537977561868579, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    carry:
-    - {fileID: -8806578443900932770, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: 4422839531703524782, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: -6387190408260882252, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    fight:
-    - {fileID: 6901810463511663178, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: -3389404003799518945, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: -1473694387287019904, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    death:
-    - {fileID: -1376473322629120200, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: 8331144830751772551, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
-    - {fileID: -3790056423392964696, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     fps: 2
   - profession: 2
     costume: 0
@@ -733,34 +704,34 @@ MonoBehaviour:
     - {fileID: 8331144830751772551, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     - {fileID: -3790056423392964696, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     fps: 2
-  - profession: 1
+  - profession: 2
     costume: 0
-    facing: 0
-    enemy: 1
+    facing: 2
+    enemy: 0
     idle:
-    - {fileID: 7701624259117778460, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: -167148285806553, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: -6193754775120683866, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: -7762772488562343864, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: -1662716188679521454, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: 7680583467006797095, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     walk:
-    - {fileID: -1988174100663195727, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 5242898255516699599, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 2242777537899760518, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: -3413300965731586872, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: 2093056972990488610, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: 3597855124130995383, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     work:
-    - {fileID: 2410294882248672976, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 23312180428066716, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 2135356902222905425, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 473840756112430290, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: 7514375283165840196, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: -6632537977561868579, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     carry:
-    - {fileID: 1313912973403544601, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 8461474517538181713, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 542667831156339420, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: -8806578443900932770, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: 4422839531703524782, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: -6387190408260882252, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     fight:
-    - {fileID: -6829984098883373411, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 1464339710801293841, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 227116278370434021, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 6901810463511663178, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: -3389404003799518945, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: -1473694387287019904, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     death:
-    - {fileID: -6690528106308490675, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 6673443999019039799, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
-    - {fileID: 8615110180036877379, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: -1376473322629120200, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: 8331144830751772551, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
+    - {fileID: -3790056423392964696, guid: e284a504f3c5c51499e8ad5b7cf81f78, type: 3}
     fps: 2
   - profession: 1
     costume: 0
@@ -790,6 +761,35 @@ MonoBehaviour:
     - {fileID: -6690528106308490675, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
     - {fileID: 6673443999019039799, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
     - {fileID: 8615110180036877379, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    fps: 2
+  - profession: 1
+    costume: 0
+    facing: 0
+    enemy: 1
+    idle:
+    - {fileID: -1356253725520563540, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: 3602980594253255301, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -1417060187582358345, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    walk:
+    - {fileID: 1731307667093652379, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: 3698235293243886282, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -2009402701158186719, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    work:
+    - {fileID: 4121850978100801218, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: 2542042527284872061, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -2624365565117194116, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    carry:
+    - {fileID: 4290808548132665197, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: 1143960789953788645, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -8213236210852650081, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    fight:
+    - {fileID: -2270077941670724768, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -1283537438166581381, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -3990992573159303719, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    death:
+    - {fileID: 7974890547243700351, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: -9105332383648770216, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    - {fileID: 8727485367634119665, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
     fps: 2
   - profession: 1
     costume: 0
@@ -819,4 +819,33 @@ MonoBehaviour:
     - {fileID: 7974890547243700351, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
     - {fileID: -9105332383648770216, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
     - {fileID: 8727485367634119665, guid: a90f7ad20c76c5740876a4212090354c, type: 3}
+    fps: 2
+  - profession: 1
+    costume: 0
+    facing: 2
+    enemy: 1
+    idle:
+    - {fileID: 7701624259117778460, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: -167148285806553, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: -6193754775120683866, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    walk:
+    - {fileID: -1988174100663195727, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 5242898255516699599, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 2242777537899760518, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    work:
+    - {fileID: 2135356902222905425, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 23312180428066716, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 2410294882248672976, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    carry:
+    - {fileID: 1313912973403544601, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 8461474517538181713, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 542667831156339420, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    fight:
+    - {fileID: -6829984098883373411, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 1464339710801293841, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 227116278370434021, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    death:
+    - {fileID: -6690528106308490675, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 6673443999019039799, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
+    - {fileID: 8615110180036877379, guid: dab097194d6da1d49965020294fdbd4a, type: 3}
     fps: 2

@@ -64,8 +64,18 @@ namespace Game.Entities
             if (tile.buildingId >= 0 && reg.buildings.TryGetValue(tile.buildingId, out var existing) && existing.IsAlive)
                 return BuildingPlacementResult.Fail("Клетка занята зданием");
 
-            if (tile.unitId >= 0 && reg.units.TryGetValue(tile.unitId, out var u) && !u.IsDead)
-                return BuildingPlacementResult.Fail("На клетке стоит юнит");
+            // Ред. 34: дружественный юнит на клетке — НЕ препятствие для постройки.
+            // Его выставляет на ближайшую свободную клетку BuildingSystem.TryPlace
+            // (EvacuateFriendlyUnits). Строить нельзя только на клетке с врагом.
+            if (tile.unitId >= 0 && reg.units.TryGetValue(tile.unitId, out var u) && !u.IsDead && u.IsEnemy)
+                return BuildingPlacementResult.Fail("На клетке стоит враг");
+
+            foreach (var pair in reg.units)
+            {
+                var other = pair.Value;
+                if (other != null && !other.IsDead && other.IsEnemy && other.cell.x == x && other.cell.y == y)
+                    return BuildingPlacementResult.Fail("На клетке стоит враг");
+            }
 
             if (cfg.buildCost != null && available != null)
             {

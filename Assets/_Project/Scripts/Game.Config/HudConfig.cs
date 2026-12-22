@@ -187,6 +187,22 @@ namespace Game.Config
                  "Здания, не перечисленные здесь, добавляются в конец, поэтому новое здание не потеряется.")]
         public int[] buildMenuOrder;
 
+        [Header("Оповещения о волне и атаке базы (ред. 30)")]
+        [Tooltip("Спрайт фона баннера «Волна». Пусто — заливка цветом waveBannerColor.")]
+        public Sprite waveBannerSprite;
+        [Tooltip("Спрайт фона баннера тревоги «База атакована». Пусто — заливка цветом alarmBannerColor.")]
+        public Sprite alarmBannerSprite;
+        [Tooltip("Формат текста баннера волны. {0} — номер волны (с единицы).")]
+        public string waveBannerFormat = "ВОЛНА {0}";
+        [Tooltip("Формат текста баннера атаки базы. {0} — количество врагов поблизости.")]
+        public string alarmAttackFormat = "БАЗА АТАКОВАНА · врагов: {0}";
+        [Tooltip("Текст баннера тревоги, когда враг рядом, но счётчик врагов не передан.")]
+        public string alarmWarningText = "ТРЕВОГА · враг рядом";
+        [Tooltip("Цвет фона баннера волны, если спрайт не задан.")]
+        public Color waveBannerColor = new Color(0.55f, 0.15f, 0.12f, 0.92f);
+        [Tooltip("Цвет фона баннера атаки базы, если спрайт не задан.")]
+        public Color alarmBannerColor = new Color(0.62f, 0.10f, 0.08f, 0.92f);
+
         [Header("Кнопка «Выход» (ред. 28)")]
         [Tooltip("Показывать кнопку выхода под панелью ресурсов над меню строительства.")]
         public bool exitButtonEnabled = true;

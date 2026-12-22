@@ -41,26 +41,29 @@ MonoBehaviour:
   - {fileID: -1983711027, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   - {fileID: -60890415, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   - {fileID: 1998564988, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
-  menuItemFraction: 0.0917
-  marginX: 4.5
-  marginY: 10.3
+  menuItemFraction: 0.0739
+  marginX: 3.1
+  marginY: 0
   topBarHeight: 60
-  popupWidthFraction: 0.246
-  popupMaxHeightFraction: 0.633
-  menuPaddingX: 0
-  menuPaddingY: 27.5
+  popupWidthFraction: 0.288
+  popupMaxHeightFraction: 0.526
+  menuPaddingX: 9.14
+  menuPaddingY: 24.12
   infoTextAnchor: 4
   infoTitleAnchor: 4
-  infoTitleHeight: 48.6
+  infoTitleHeight: 40.4
   infoTextWidth: 1
   infoTextHeight: 1
   infoFitToPanel: 1
   infoMinFontSize: 6
   infoPadding: 0
-  infoButtonPadding: 0
+  infoButtonPadding: 16.94
+  popupHighlightBackground: {fileID: -278213488, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
+  popupCostColor: {r: 0.36, g: 0.29, b: 0.12, a: 0.95}
+  popupStatusColor: {r: 0.14, g: 0.25, b: 0.36, a: 0.95}
   progressPaddingLeft: 22.6
-  progressPaddingTop: 13.5
-  progressPaddingBottom: 8.8
+  progressPaddingTop: 12.77
+  progressPaddingBottom: 12.42
   statusPanelBackground: {fileID: -6930905788870033850, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
   statusWidthFraction: 0.728
   statusHeight: 49.8
@@ -96,6 +99,15 @@ MonoBehaviour:
   demolishButtonPressedSprite: {fileID: 0}
   pressedDarken: 1
   buildMenuOrder: 
+  waveBannerSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  alarmBannerSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
+  waveBannerFormat: "\u0412\u041E\u041B\u041D\u0410 {0}"
+  alarmAttackFormat: "\u0411\u0410\u0417\u0410 \u0410\u0422\u0410\u041A\u041E\u0412\u0410\u041D\u0410
+    \xB7 \u0432\u0440\u0430\u0433\u043E\u0432: {0}"
+  alarmWarningText: "\u0422\u0420\u0415\u0412\u041E\u0413\u0410 \xB7 \u0432\u0440\u0430\u0433
+    \u0440\u044F\u0434\u043E\u043C"
+  waveBannerColor: {r: 0.55, g: 0.15, b: 0.12, a: 0.92}
+  alarmBannerColor: {r: 0.62, g: 0.1, b: 0.08, a: 0.92}
   exitButtonEnabled: 1
   exitButtonLabel: "\u0412\u042B\u0425\u041E\u0414"
   exitConfirmLabel: "\u0412\u042B\u0419\u0422\u0418?"

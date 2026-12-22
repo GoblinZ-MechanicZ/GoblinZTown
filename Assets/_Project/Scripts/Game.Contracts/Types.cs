@@ -9,8 +9,12 @@ namespace Game.Contracts
     /// <summary>Костюм жителя: зависит от того, что он добывает. Воин и дозорный всегда Free.</summary>
     public enum UnitCostume { Free = 0, Farmer = 1, Forester = 2, Miner = 3 }
 
-    /// <summary>Четыре изометрических направления взгляда.</summary>
-    public enum UnitFacing { NE = 0, SE = 1, SW = 2, NW = 3 }
+    /// <summary>
+    /// Четыре изометрических направления взгляда: вверх-вправо, вниз-вправо, вниз-влево,
+    /// вверх-влево. Ред. 35: имена бывшие NE/SE/SW/NW, значения (0..3) те же — сохранённые
+    /// ассеты и сцены (facing в них число) читаются без пересборки.
+    /// </summary>
+    public enum UnitFacing { RightUp = 0, RightDown = 1, LeftDown = 2, LeftUp = 3 }
 
     /// <summary>Действие для анимации: 6 штук по ТЗ.</summary>
     public enum UnitAction { Idle = 0, Walk = 1, Work = 2, Carry = 3, Fight = 4, Death = 5 }

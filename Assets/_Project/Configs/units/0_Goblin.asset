@@ -16,9 +16,9 @@ MonoBehaviour:
   canWork: 1
   isCombat: 0
   maxHp: 10
-  moveSpeed: 2
-  visionRange: 5
-  patrolRadius: 3
+  moveSpeed: 0.75
+  visionRange: 2
+  patrolRadius: 0
   attackDamage: 1
   attackRange: 1
   attackCooldown: 3
