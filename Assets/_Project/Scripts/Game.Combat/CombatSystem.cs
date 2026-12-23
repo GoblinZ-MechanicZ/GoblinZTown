@@ -120,6 +120,9 @@ namespace Game.Combat
                     if (inPost || u.profession == ProfessionId.Archer)
                         _bus.PublishTowerShot(u.cell, targetCell);
 
+                    // Ред. 36: звук боя — на каждый удар (SoundRuntime, только в кадре камеры).
+                    _bus.PublishUnitAttack(u.id, u.cell);
+
                     if (targetUnit != null) DamageUnit(targetUnit, u.cfg.attackDamage, u);
                     else if (targetBuilding != null) _buildings.ApplyDamage(targetBuilding, u.cfg.attackDamage);
                 }

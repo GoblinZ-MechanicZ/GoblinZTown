@@ -16,6 +16,9 @@ namespace Game.MapView
         public float timer;
         public int frame;
 
+        /// <summary>Кадр, о начале которого уже сообщили звуку (ред. 36); -1 — ещё не сообщали.</summary>
+        public int soundFrame = -1;
+
         /// <summary>Массив кадров сменился — начинаем с первого. true, если кадры новые.</summary>
         public bool Play(Sprite[] src, float rate)
         {
@@ -25,6 +28,7 @@ namespace Game.MapView
             fps = rate <= 0f ? 4f : rate;
             timer = 0f;
             frame = 0;
+            soundFrame = -1;
             return true;
         }
 
@@ -34,6 +38,7 @@ namespace Game.MapView
             frames = null;
             timer = 0f;
             frame = 0;
+            soundFrame = -1;
         }
 
         /// <summary>Двигает кадр по таймеру; true — кадр сменился.</summary>

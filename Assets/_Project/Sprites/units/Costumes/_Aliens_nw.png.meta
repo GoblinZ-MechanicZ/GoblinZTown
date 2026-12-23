@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: 9b5b93ab32680ab4ba95d00e2c23be9f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2327230253224469436
+    second: _Aliens_nw_0
+  - first:
+      213: 1973215121934000981
+    second: _Aliens_nw_1
+  - first:
+      213: -1856345930675336720
+    second: _Aliens_nw_2
+  - first:
+      213: -8543134168540054703
+    second: _Aliens_nw_3
+  - first:
+      213: -7019479503968553423
+    second: _Aliens_nw_4
+  - first:
+      213: 1620031191391234090
+    second: _Aliens_nw_5
+  - first:
+      213: -6580567851013263020
+    second: _Aliens_nw_6
+  - first:
+      213: 3914150022838904000
+    second: _Aliens_nw_7
+  - first:
+      213: 281358355064713883
+    second: _Aliens_nw_8
+  - first:
+      213: 1803757606072100883
+    second: _Aliens_nw_9
+  - first:
+      213: 5799342703067240862
+    second: _Aliens_nw_10
+  - first:
+      213: 8352955221532749999
+    second: _Aliens_nw_11
+  - first:
+      213: 1317740234842884551
+    second: _Aliens_nw_12
+  - first:
+      213: -1314814054465610746
+    second: _Aliens_nw_13
+  - first:
+      213: 7678934832744119195
+    second: _Aliens_nw_14
+  - first:
+      213: -83697474045392196
+    second: _Aliens_nw_15
+  - first:
+      213: 5169472556047052406
+    second: _Aliens_nw_16
+  - first:
+      213: -231347781043816568
+    second: _Aliens_nw_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _Aliens_nw_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1135
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c53063a6404bfd0800000000000000
+      internalID: -2327230253224469436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_1
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 1135
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5532e48e2b4426b10800000000000000
+      internalID: 1973215121934000981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_2
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 1135
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9cadd163fec36e0800000000000000
+      internalID: -1856345930675336720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 908
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15bfaa7bcb0b07980800000000000000
+      internalID: -8543134168540054703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_4
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 908
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136b1d9f49cc59e90800000000000000
+      internalID: -7019479503968553423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_5
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 908
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a286de709c18b7610800000000000000
+      internalID: 1620031191391234090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 681
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451bff3a7602da4a0800000000000000
+      internalID: -6580567851013263020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_7
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 681
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c466ec25bad15630800000000000000
+      internalID: 3914150022838904000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_8
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 681
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b927838eee597e300800000000000000
+      internalID: 281358355064713883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 454
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31826da6cfb380910800000000000000
+      internalID: 1803757606072100883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_10
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 454
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99931356776b7050800000000000000
+      internalID: 5799342703067240862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_11
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 454
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa03434a488abe370800000000000000
+      internalID: 8352955221532749999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 227
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9cc0c03cd894210800000000000000
+      internalID: 1317740234842884551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_13
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 227
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cd2e96597d0cde0800000000000000
+      internalID: -1314814054465610746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_14
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 227
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b361fab8e019a60800000000000000
+      internalID: 7678934832744119195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba4dee3795a6def0800000000000000
+      internalID: -83697474045392196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_16
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 0
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ea05396e7adb740800000000000000
+      internalID: 5169472556047052406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _Aliens_nw_17
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 0
+        width: 411
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887fe4b3b661accf0800000000000000
+      internalID: -231347781043816568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 12a1e8b3ccacf474ebcbc199539f8196
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":6.0},"gridSpriteSize":{"x":411.0,"y":227.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _Aliens_nw_0: -2327230253224469436
+      _Aliens_nw_1: 1973215121934000981
+      _Aliens_nw_10: 5799342703067240862
+      _Aliens_nw_11: 8352955221532749999
+      _Aliens_nw_12: 1317740234842884551
+      _Aliens_nw_13: -1314814054465610746
+      _Aliens_nw_14: 7678934832744119195
+      _Aliens_nw_15: -83697474045392196
+      _Aliens_nw_16: 5169472556047052406
+      _Aliens_nw_17: -231347781043816568
+      _Aliens_nw_2: -1856345930675336720
+      _Aliens_nw_3: -8543134168540054703
+      _Aliens_nw_4: -7019479503968553423
+      _Aliens_nw_5: 1620031191391234090
+      _Aliens_nw_6: -6580567851013263020
+      _Aliens_nw_7: 3914150022838904000
+      _Aliens_nw_8: 281358355064713883
+      _Aliens_nw_9: 1803757606072100883
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

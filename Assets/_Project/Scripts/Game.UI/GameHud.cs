@@ -26,6 +26,9 @@ namespace Game.UI
         private HudConfig _hud;
         private IMobilization _mobilization;
 
+        /// <summary>Звук (ред. 36): флаг «Внимание» и прочие отклики интерфейса. Может быть пустым.</summary>
+        public ISoundService Sound;
+
         /// <summary>Номер системного сообщения мобилизации: показываем один раз.</summary>
         private int _mobMessageSerial = -1;
 
@@ -1073,6 +1076,10 @@ namespace Game.UI
             }
 
             _reg.AddAttentionFlag(_selectedCell);
+
+            // Ред. 36: флаг «Внимание» поставлен — звук в клетке флага.
+            if (Sound != null) Sound.PlayAttentionOrder(_selectedCell);
+
             Message("Флаг внимания поставлен: свободный житель проверит клетку");
         }
 

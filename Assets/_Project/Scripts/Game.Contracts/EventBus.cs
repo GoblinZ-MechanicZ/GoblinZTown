@@ -22,6 +22,15 @@ namespace Game.Contracts
     /// <summary>Выстрел башни: от клетки к клетке — для стрелы-визуала (Game.MapView).</summary>
     public interface ITowerShot { void OnTowerShot(GridPos from, GridPos to); }
 
+    /// <summary>Удар в бою (ред. 36): юнит атаковал — для звука боя.</summary>
+    public interface IUnitAttack { void OnUnitAttack(int id, GridPos cell); }
+
+    /// <summary>Начало кадра анимации юнита (ред. 36): действие и номер кадра, направление не важно.</summary>
+    public interface IUnitAnimationFrame { void OnUnitAnimationFrame(ProfessionId profession, UnitAction action, int frame, GridPos cell); }
+
+    /// <summary>Начало кадра анимации здания (ред. 36): id, состояние и номер кадра.</summary>
+    public interface IBuildingAnimationFrame { void OnBuildingAnimationFrame(int buildingId, BuildingState state, int frame, GridPos cell); }
+
     public interface IEventBus
     {
         void Subscribe(object listener);
@@ -43,6 +52,9 @@ namespace Game.Contracts
         void PublishSpawnEnemy(GridPos cell);
         void PublishWaveStarted(int waveIndex);
         void PublishTowerShot(GridPos from, GridPos to);
+        void PublishUnitAttack(int id, GridPos cell);
+        void PublishUnitAnimationFrame(ProfessionId profession, UnitAction action, int frame, GridPos cell);
+        void PublishBuildingAnimationFrame(int buildingId, BuildingState state, int frame, GridPos cell);
     }
 
     /// <summary>
@@ -160,6 +172,24 @@ namespace Game.Contracts
         {
             for (int i = 0; i < _listeners.Count; i++)
                 if (_listeners[i] is ITowerShot h) h.OnTowerShot(from, to);
+        }
+
+        public void PublishUnitAttack(int id, GridPos cell)
+        {
+            for (int i = 0; i < _listeners.Count; i++)
+                if (_listeners[i] is IUnitAttack h) h.OnUnitAttack(id, cell);
+        }
+
+        public void PublishUnitAnimationFrame(ProfessionId profession, UnitAction action, int frame, GridPos cell)
+        {
+            for (int i = 0; i < _listeners.Count; i++)
+                if (_listeners[i] is IUnitAnimationFrame h) h.OnUnitAnimationFrame(profession, action, frame, cell);
+        }
+
+        public void PublishBuildingAnimationFrame(int buildingId, BuildingState state, int frame, GridPos cell)
+        {
+            for (int i = 0; i < _listeners.Count; i++)
+                if (_listeners[i] is IBuildingAnimationFrame h) h.OnBuildingAnimationFrame(buildingId, state, frame, cell);
         }
     }
 }

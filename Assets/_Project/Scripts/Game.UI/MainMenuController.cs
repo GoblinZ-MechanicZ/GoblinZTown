@@ -12,7 +12,7 @@ namespace Game.UI
     /// фон на весь экран, панель 1:1, кнопки, шрифт и спрайты страниц туториала.
     /// Все поля конфига необязательны — без них рисуются однотонные плашки.
     /// Кнопки: «Начать игру» — загрузка сцены game; «Туториал» — страницы с текстом
-    /// и спрайтами; «Настройки» — пока заглушка; «Выход» — закрытие приложения.
+    /// и спрайтами; «Настройки» — общая громкость звука (ред. 36); «Выход» — закрытие приложения.
     /// </summary>
     public sealed class MainMenuController : MonoBehaviour
     {
@@ -43,8 +43,9 @@ namespace Game.UI
         [Tooltip("Страницы туториала. Пусто — встроенные страницы (если не заданы спрайты страниц).")]
         public string[] tutorialPages = new string[0];
 
-        [TextArea(2, 6)]
-        public string settingsText = "Настройки пока в разработке.\n\nЗдесь появятся громкость, язык и графика.";
+        [Header("Настройки: звук (ред. 36)")]
+        [Tooltip("Подпись регулятора общей громкости звука")]
+        public string soundVolumeLabel = "Громкость звука";
 
         private MainMenuPage _page = MainMenuPage.Main;
         private int _tutorialIndex;
@@ -60,6 +61,7 @@ namespace Game.UI
         private GUIStyle _smallButtonStyle;
         private GUIStyle _headerStyle;
         private GUIStyle _bodyStyle;
+        private GUIStyle _settingsStyle;
         private GUIStyle _errorStyle;
 
         private static readonly string[] DefaultTutorialPages =
@@ -275,6 +277,7 @@ namespace Game.UI
             _subtitleStyle = MakeLabel(45, FontStyle.Normal, TextAnchor.MiddleCenter, false, SubtitleColor); //20
             _headerStyle = MakeLabel(24, FontStyle.Bold, TextAnchor.MiddleLeft, false, TitleColor);
             _bodyStyle = MakeLabel(20, FontStyle.Normal, TextAnchor.UpperLeft, true, BodyColor);
+            _settingsStyle = MakeLabel(20, FontStyle.Normal, TextAnchor.MiddleLeft, false, BodyColor);
             _errorStyle = MakeLabel(16, FontStyle.Normal, TextAnchor.MiddleCenter, true, ErrorColor);
             _buttonStyle = MakeLabel(26, FontStyle.Bold, TextAnchor.MiddleCenter, false, buttonText);
             _smallButtonStyle = MakeLabel(18, FontStyle.Normal, TextAnchor.MiddleCenter, false, buttonText);
@@ -285,6 +288,7 @@ namespace Game.UI
             _subtitleStyle.font = font;
             _headerStyle.font = font;
             _bodyStyle.font = font;
+            _settingsStyle.font = font;
             _errorStyle.font = font;
             _buttonStyle.font = font;
             _smallButtonStyle.font = font;
@@ -496,10 +500,24 @@ namespace Game.UI
             float by = panel.y + panel.height - pad - bh;
 
             float sp = SettingsPadding;
-            float textY = headerY + headerH + 8f + sp;
-            float textH = Mathf.Max(0f, by - 8f - sp - textY);
-            GUI.Label(new Rect(panel.x + pad + sp, textY, Mathf.Max(0f, contentW - 2f * sp), textH),
-                settingsText, _bodyStyle);
+            float rowX = panel.x + pad + sp;
+            float rowW = Mathf.Max(0f, contentW - 2f * sp);
+            float y = headerY + headerH + 8f + sp + 12f;
+
+            // Громкость звука (ред. 36): та же запись PlayerPrefs (SoundSettings.Volume),
+            // которую читает SoundRuntime перед каждым звуком, — менять её можно на ходу.
+            GUI.Label(new Rect(rowX, y, rowW, 30f), soundVolumeLabel, _settingsStyle);
+
+            y += 38f;
+            const float valueW = 72f;
+            float sliderW = Mathf.Max(80f, rowW - valueW - 12f);
+
+            float volume = GUI.HorizontalSlider(new Rect(rowX, y + 4f, sliderW, 24f),
+                SoundSettings.Volume, 0f, 1f);
+            if (Mathf.Abs(volume - SoundSettings.Volume) > 0.0005f) SoundSettings.Volume = volume;
+
+            GUI.Label(new Rect(rowX + sliderW + 12f, y, valueW, 30f),
+                Mathf.RoundToInt(SoundSettings.Volume * 100f) + "%", _settingsStyle);
 
             if (MenuButton(new Rect(panel.x + pad + (contentW - 200f) * 0.5f, by, 200f, bh),
                     "Назад", _smallButtonStyle))

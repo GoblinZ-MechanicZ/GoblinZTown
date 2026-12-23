@@ -15,6 +15,7 @@ namespace Game.Bootstrap
         public BuildingCatalog Catalog;
         public GameHud Hud;
         public UnitSystem Units;
+        public ISoundService Sound;
         public Camera cam;
 
         private int _pendingId = -1;
@@ -156,6 +157,9 @@ namespace Game.Bootstrap
         {
             if (!Registry.map.InBounds(_hoverCell.x, _hoverCell.y)) return;
 
+            // Ред. 36: клик по тайлу — звук биома (шум воды, шуршание леса…).
+            if (Sound != null) Sound.PlayTile(Registry.map.Get(_hoverCell).biome, _hoverCell);
+
             // Одно окно HUD показывает всё про клетку: биом, ресурс, здание и юнита.
             if (Hud != null) Hud.SelectTile(_hoverCell);
 
@@ -166,6 +170,9 @@ namespace Game.Bootstrap
             var tile = Registry.map.Get(_hoverCell);
             if (tile.unitId >= 0) Registry.units.TryGetValue(tile.unitId, out u);
             if (Hud != null) Hud.SelectUnit(u);
+
+            // Ред. 36: выбран юнит — звук по его состоянию (Dead тоже выбирается).
+            if (u != null && Sound != null) Sound.PlayUnitState(u.state, u.cell);
         }
 
         /// <summary>Приказ патруля (GDD §13.5): выбранному дозорному — область вокруг клетки.</summary>
@@ -183,6 +190,10 @@ namespace Game.Bootstrap
             }
 
             bool ok = Units.AssignPatrol(u, _hoverCell);
+
+            // Ред. 36: приказ патруля назначен — звук в точке приказа.
+            if (ok && Sound != null) Sound.PlayPatrolOrder(_hoverCell);
+
             Hud.SetPatrolMode(false);
             Hud.Message(ok ? "Патруль назначен" : "Патруль недоступен этому юниту");
         }

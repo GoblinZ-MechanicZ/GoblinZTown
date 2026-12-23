@@ -35,6 +35,13 @@ namespace Game.MapView
         private float _timer;
         private int _index;
 
+        /// <summary>Кадр, о начале которого уже сообщили звуку (ред. 36); -1 — ещё не сообщали.</summary>
+        public int soundFrame = -1;
+
+        public int FrameIndex => _index;
+
+        public bool HasFrames => _frames != null && _frames.Length > 0;
+
         /// <summary>Проигрывать массив кадров. Тот же массив повторно не перезапускает анимацию.</summary>
         public void Play(Sprite[] frames, float fps)
         {
@@ -44,6 +51,7 @@ namespace Game.MapView
             _fps = fps <= 0f ? 6f : fps;
             _timer = 0f;
             _index = 0;
+            soundFrame = -1;
             Apply();
         }
 
@@ -51,6 +59,7 @@ namespace Game.MapView
         public void PlayStatic(Sprite sprite)
         {
             _frames = null;
+            soundFrame = -1;
             dying = false;
             deathDone = false;
             if (renderer != null) renderer.sprite = sprite;

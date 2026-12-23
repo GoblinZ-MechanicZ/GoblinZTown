@@ -143,6 +143,7 @@ namespace Game.MapView
         private readonly List<GridPos> _gateCells = new List<GridPos>();
 
         private EntityRegistry _reg;
+        private IEventBus _bus;
         private Transform _tileRoot, _buildingRoot, _unitRoot, _lootRoot, _arrowRoot, _flagRoot;
         private bool _warnedNoRoadSprite;
 
@@ -194,6 +195,7 @@ namespace Game.MapView
         {
             _reg = reg;
             _map = map;
+            _bus = bus;
 
             BuildSpriteMaps();
 
@@ -1095,6 +1097,13 @@ namespace Game.MapView
             bool restarted = v.Play(frames, set.fps);
             v.Tick(dt);
 
+            // Ред. 36: звук на начало кадра анимации здания.
+            if (v.frame != v.soundFrame)
+            {
+                v.soundFrame = v.frame;
+                _bus?.PublishBuildingAnimationFrame(b.cfg.id, b.state, v.frame, b.cell);
+            }
+
             var frame = v.Current;
             if (restarted || frame != v.renderer.sprite) ApplyBuildingSprite(v, frame);
         }
@@ -1147,6 +1156,7 @@ namespace Game.MapView
         private void PlayUnitAnimation(UnitView v, RuntimeUnit u, bool moving, float dt)
         {
             var costume = CostumeOf(u);
+            var action = ActionOf(u, moving);
 
             // Врагу разрешён запасной вариант: пока листы unit_enemy_* не нарисованы,
             // он берёт мирный сет той же профессии, а не превращается в статичную заглушку.
@@ -1167,7 +1177,7 @@ namespace Game.MapView
             else if (set != null)
             {
                 v.set = set;
-                v.Play(set.FramesFor(ActionOf(u, moving)), set.fps);
+                v.Play(set.FramesFor(action), set.fps);
             }
             else
             {
@@ -1179,6 +1189,21 @@ namespace Game.MapView
                 WarnMissingCostume(costume);
 
             v.Tick(dt);
+
+            // Ред. 36: звук на начало кадра анимации (действие и номер кадра, направление не важно).
+            if (v.HasFrames)
+            {
+                int frameIndex = v.FrameIndex;
+                if (frameIndex != v.soundFrame)
+                {
+                    v.soundFrame = frameIndex;
+                    _bus?.PublishUnitAnimationFrame(u.profession, action, frameIndex, u.cell);
+                }
+            }
+            else
+            {
+                v.soundFrame = -1;
+            }
 
             var frame = v.renderer.sprite;
             if (frame != null) v.transform.localScale = Isometry.ScaleByWidth(frame, Isometry.TileW * 0.5f);

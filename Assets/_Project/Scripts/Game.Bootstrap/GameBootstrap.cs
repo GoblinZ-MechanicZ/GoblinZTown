@@ -47,6 +47,7 @@ namespace Game.Bootstrap
         private MobilizationSystem _mobilization;
         private ResourcePool _pool;
         private GameLoop _loop;
+        private SoundRuntime _sound;
 
         private void Start()
         {
@@ -112,6 +113,17 @@ namespace Game.Bootstrap
             _ai = new AiSystem(_reg, _bus, config.ruleConfig, config.economyConfig, _buildings);
             _mobilization = new MobilizationSystem(_reg, _buildings, _units, config.ruleConfig);
 
+            // Ред. 36: звук партии. Конфига звуков нет — звука нет, ошибок тоже.
+            if (config.soundConfig != null)
+            {
+                _sound = gameObject.AddComponent<SoundRuntime>();
+                _sound.Init(config.soundConfig, _reg, _bus, _mobilization, cam);
+            }
+            else
+            {
+                Debug.Log("[Звук] SoundConfig не назначен в ConfigRoot — партия идёт без звука.");
+            }
+
             WireCallbacks();
 
             _bus.Subscribe(hud);
@@ -133,8 +145,11 @@ namespace Game.Bootstrap
             StartWaves();
 
             if (hud != null)
+            {
                 hud.Initialize(_reg, _economy, config.economyConfig, config.ruleConfig, _buildings,
                     catalog.buildings, config.hudConfig, _mobilization);
+                hud.Sound = _sound;
+            }
 
             if (placement != null)
             {
@@ -144,6 +159,7 @@ namespace Game.Bootstrap
                 placement.Hud = hud;
                 placement.cam = Camera.main;
                 placement.Units = _units;
+                placement.Sound = _sound;
             }
 
             Debug.Log($"[Bootstrap] Партия начата. Зерно: {_map.biomeMap.parameters.seed}, " +
