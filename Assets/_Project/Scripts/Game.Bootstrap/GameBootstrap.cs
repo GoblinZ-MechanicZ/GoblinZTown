@@ -43,6 +43,7 @@ namespace Game.Bootstrap
         private UnitSystem _units;
         private CombatSystem _combat;
         private EconomySystem _economy;
+        private CowSystem _cows;
         private AiSystem _ai;
         private MobilizationSystem _mobilization;
         private ResourcePool _pool;
@@ -113,6 +114,19 @@ namespace Game.Bootstrap
             _ai = new AiSystem(_reg, _bus, config.ruleConfig, config.economyConfig, _buildings);
             _mobilization = new MobilizationSystem(_reg, _buildings, _units, config.ruleConfig);
 
+            // Ред. 45: коровы. CowConfig в ConfigRoot не назначен — берём встроенные
+            // значения по умолчанию (спрайтов нет, вид — круг-заглушка).
+            var cowCfg = config.cowConfig != null
+                ? config.cowConfig
+                : ScriptableObject.CreateInstance<CowConfig>();
+
+            if (config.cowConfig == null)
+                Debug.Log("[Коровы] CowConfig не назначен в ConfigRoot — значения по умолчанию: 5 пищи на корову, без своих кадров.");
+
+            _reg.cowConfig = cowCfg;
+            _cows = new CowSystem(_reg, _pool, cowCfg);
+            _ai.OnCowGrab = (u, cow) => _cows.GrabCow(u, cow);
+
             // Ред. 36: звук партии. Конфига звуков нет — звука нет, ошибок тоже.
             if (config.soundConfig != null)
             {
@@ -134,6 +148,7 @@ namespace Game.Bootstrap
             _loop.Units = _units;
             _loop.Combat = _combat;
             _loop.Economy = _economy;
+            _loop.Cows = _cows;
             _loop.Ai = _ai;
             _loop.Mobilization = _mobilization;
             _loop.Map = _map;

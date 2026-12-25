@@ -38,6 +38,10 @@ namespace Game.Entities
         public int targetId = -1;
         public bool targetIsBuilding;
         public float attackTimer;
+        /// <summary>Ред. 47: секунды боя, в котором враг не нанёс ни одного удара (не дошёл до цели).</summary>
+        public float combatNoHitTimer;
+        /// <summary>Ред. 47: сколько секунд враг после такого боя не вступает в бой заново.</summary>
+        public float combatBanTimer;
 
         // Патруль
         public bool hasPatrol;
@@ -71,6 +75,13 @@ namespace Game.Entities
         public bool hasAttentionOrder;
         public int attentionFlagId = -1;
         public GridPos attentionCell;
+
+        // Корова (ред. 45): враг схватил корову и несёт её к воротам.
+        public bool cowCarrying;
+        /// <summary>Сколько пищи упадёт из врага, если его убить по дороге (5).</summary>
+        public int cowFood;
+        /// <summary>Ворота, к которым враг уносит корову.</summary>
+        public GridPos cowExitCell;
 
         /// <summary>Сколько секунд ещё мирный юнит считается атакованным (может отвечать на удар).</summary>
         public float damagedTimer;

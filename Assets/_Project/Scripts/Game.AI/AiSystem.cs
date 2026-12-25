@@ -23,6 +23,12 @@ namespace Game.AI
         /// <summary>Есть ли место в пуле ратуши: назначается Bootstrap → ResourcePool.PoolHasRoom.</summary>
         public Func<ResourceId, bool> PoolHasRoom;
 
+        /// <summary>
+        /// Ред. 45: враг схватил корову. Назначается Bootstrap → CowSystem.GrabCow:
+        /// корова исчезает, пища −5, враг получает «переноску». false — коровы уже нет.
+        /// </summary>
+        public Func<RuntimeUnit, CowEntity, bool> OnCowGrab;
+
         public AiSystem(EntityRegistry reg, IEventBus bus, RuleConfig rules, EconomyConfig eco,
             BuildingSystem buildings)
         {
@@ -622,10 +628,10 @@ namespace Game.AI
 
                 _hasBlocked = false;
 
-                // 1) Ратуша рядом — бьём.
-                if (th != null && th.IsAlive && MapRules.Distance(e.cell, th.cell) <= 1)
+                // 0) Ред. 45: враг с коровой идёт к воротам и уходит с ней с карты.
+                if (e.cowCarrying)
                 {
-                    AttackBuilding(e, th, dt);
+                    CarryCowToGate(e, StepReady(e, dt));
                     continue;
                 }
 
@@ -633,6 +639,17 @@ namespace Game.AI
                 // один шаг за накопленные cfg.moveSpeed «клеток в секунду».
                 // Раньше враг шагал каждый тик (10 Гц) и обгонял жителя в 5–10 раз.
                 bool canStep = StepReady(e, dt);
+
+                // 1) Ред. 45: приоритет врага — украсть корову. Корова в поле зрения:
+                // идём к ней и хватаем. Нет коровы — остальной маршрут без изменений.
+                if (TryStealCow(e, canStep)) continue;
+
+                // 1а) Ратуша рядом — бьём.
+                if (th != null && th.IsAlive && MapRules.Distance(e.cell, th.cell) <= 1)
+                {
+                    AttackBuilding(e, th, dt);
+                    continue;
+                }
 
                 // 2) Дорожный маршрут (GDD §14.1): шаг по дороге к точке схождения.
                 if (TryRoadStep(e, out var roadStep))
@@ -737,6 +754,82 @@ namespace Game.AI
                         _reg.MoveUnit(e, fstep);
                     }
                 }
+            }
+        }
+
+        // ------------------------------------------------------------ коровы (ред. 45)
+
+        /// <summary>Ближайшая корова в поле зрения врага; null — коров рядом нет.</summary>
+        private CowEntity NearestCowInSight(RuntimeUnit e)
+        {
+            var cows = _reg.cows;
+            if (cows == null || cows.Count == 0) return null;
+
+            int sight = Math.Max(1, e.cfg != null ? e.cfg.visionRange : 3);
+            CowEntity best = null;
+            int bestD = int.MaxValue;
+
+            for (int i = 0; i < cows.Count; i++)
+            {
+                var cow = cows[i];
+                if (cow == null) continue;
+
+                int d = MapRules.Distance(e.cell, cow.cell);
+                if (d > sight || d >= bestD) continue;
+
+                bestD = d;
+                best = cow;
+            }
+
+            return best;
+        }
+
+        /// <summary>
+        /// Приоритет врага (ред. 45): украсть корову. Корова в поле зрения — враг идёт к ней,
+        /// а встав рядом (или на её клетку), хватает: корова исчезает, пища −5, враг
+        /// переходит в «переноску». Коровы нет — враг идёт дальше своим маршрутом.
+        /// </summary>
+        private bool TryStealCow(RuntimeUnit e, bool canStep)
+        {
+            var cow = NearestCowInSight(e);
+            if (cow == null) return false;
+
+            int d = MapRules.Distance(e.cell, cow.cell);
+
+            if (d <= 1)
+            {
+                if (OnCowGrab == null || !OnCowGrab(e, cow)) return false;
+                SetUnitState(e, UnitState.Hauling);   // «переноска»
+                return true;
+            }
+
+            if (canStep && Pathfinder.TryNextStep(_reg, e.cell, cow.cell, true, out var step)
+                && Pathfinder.CanEnter(_reg, step.x, step.y, e))
+            {
+                _reg.MoveUnit(e, step);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Враг с коровой: шаг к воротам; дошёл — уходит с карты вместе с коровой.</summary>
+        private void CarryCowToGate(RuntimeUnit e, bool canStep)
+        {
+            // Встал к воротам — ушёл с карты. В саму клетку периметра не заходим: она
+            // непроходима по правилам карты, поэтому «у ворот» — это соседняя клетка.
+            // Вид юнита убирается тем же событием, что и при смерти.
+            if (MapRules.Distance(e.cell, e.cowExitCell) <= 1)
+            {
+                _reg.RemoveUnit(e);
+                _bus.PublishUnitDied(e.id, e.cell);
+                return;
+            }
+
+            if (canStep && Pathfinder.TryNextStep(_reg, e.cell, e.cowExitCell, true, out var step)
+                && Pathfinder.CanEnter(_reg, step.x, step.y, e))
+            {
+                _reg.MoveUnit(e, step);
             }
         }
 
@@ -983,6 +1076,12 @@ namespace Game.AI
 
         private void AttackBuilding(RuntimeUnit e, RuntimeBuilding b, float dt)
         {
+            // Ред. 47: удар только вплотную. Дистанцию проверяют все вызывающие выше
+            // (MapRules.Distance <= 1), но проверка держится и здесь: урон по зданию
+            // уходит в очередь без дистанции (GameLoop.DrainDamageQueue), и «выстрел
+            // через карту» из-за новой ветви ИИ больше не случится.
+            if (e == null || b == null || MapRules.Distance(e.cell, b.cell) > 1) return;
+
             e.attackTimer -= dt;
             if (e.attackTimer > 0f) return;
 

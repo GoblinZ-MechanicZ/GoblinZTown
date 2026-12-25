@@ -17,11 +17,14 @@ namespace Game.Entities
         private int _nextUnitId = 1;
         private int _nextLootId = 1;
         private int _nextAttentionFlagId = 1;
+        private int _nextCowId = 1;
 
         public readonly Dictionary<int, RuntimeBuilding> buildings = new Dictionary<int, RuntimeBuilding>();
         public readonly Dictionary<int, RuntimeUnit> units = new Dictionary<int, RuntimeUnit>();
         public readonly List<LootEntity> loots = new List<LootEntity>();
         public readonly List<AttentionFlag> attentionFlags = new List<AttentionFlag>();
+        /// <summary>Коровы (ред. 45): объекты карты, не юниты и не лут.</summary>
+        public readonly List<CowEntity> cows = new List<CowEntity>();
         public readonly List<DamageTicket> buildingDamageQueue = new List<DamageTicket>();
 
         public ConfigRoot config;
@@ -30,6 +33,12 @@ namespace Game.Entities
 
         /// <summary>Профессии из GameBootstrap — приоритетнее конфига, чтобы не мутировать SO (P1).</summary>
         public ProfessionConfig[] professions;
+
+        /// <summary>
+        /// Коровы (ред. 45): конфиг берётся из ConfigRoot.cowConfig, а если он пуст —
+        /// встроенный экземпляр по умолчанию (ставит GameBootstrap). Нужен и виду.
+        /// </summary>
+        public CowConfig cowConfig;
 
         public IEnumerable<RuntimeBuilding> AliveBuildings()
         {
@@ -46,6 +55,7 @@ namespace Game.Entities
         public int NewBuildingId() => _nextBuildingId++;
         public int NewUnitId() => _nextUnitId++;
         public int NewLootId() => _nextLootId++;
+        public int NewCowId() => _nextCowId++;
 
         public AttentionFlag AddAttentionFlag(GridPos cell)
         {

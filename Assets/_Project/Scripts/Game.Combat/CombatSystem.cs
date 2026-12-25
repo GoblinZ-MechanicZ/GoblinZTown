@@ -17,6 +17,16 @@ namespace Game.Combat
         public Action<RuntimeUnit> OnUnitKilled;
         public Action<RuntimeBuilding> OnBuildingKilled;
 
+        /// <summary>
+        /// Ред. 47: сколько секунд враг терпит бой, в котором так и не нанёс ни одного удара
+        /// (цель недостижима, дорогу держат свои юниты, цель убегает быстрее). Потом он
+        /// выходит из боя и отдаётся ИИ. Не меньше двух проходов радиуса зрения при его скорости.
+        /// </summary>
+        private const float EnemyFightGiveUpSeconds = 3f;
+
+        /// <summary>Ред. 47: сколько секунд после такого выхода враг не вступает в бой заново.</summary>
+        private const float EnemyFightBanSeconds = 5f;
+
         /// <summary>Запрос шага к цели: назначается Bootstrap → UnitSystem.MoveTowards.</summary>
         public Action<RuntimeUnit, GridPos> MoveRequest;
 
@@ -50,6 +60,7 @@ namespace Game.Combat
                 if (u.cfg == null) continue;
 
                 if (u.damagedTimer > 0f) u.damagedTimer = Math.Max(0f, u.damagedTimer - dt);
+                if (u.combatBanTimer > 0f) u.combatBanTimer = Math.Max(0f, u.combatBanTimer - dt);
 
                 // Ред. 27, п. 6: мирный юнит (не боец и не ополченец) при виде врага
                 // убегает; в бой вступает только если его ударили и сняли здоровье.
@@ -81,7 +92,11 @@ namespace Game.Combat
                 }
 
                 bool shouldEngage;
-                if (u.IsEnemy) shouldEngage = found && targetUnit != null; // здания враг бьёт через ИИ
+                // Ред. 45: враг с украденной коровой идёт к воротам и в бой не вступает.
+                // Ред. 47: после боя, из которого враг не смог подойти, он EnemyFightBanSeconds
+                // не вступает в бой заново — успевает уйти по маршруту ИИ.
+                if (u.IsEnemy) shouldEngage = found && targetUnit != null && !u.cowCarrying
+                                                  && u.combatBanTimer <= 0f; // здания враг бьёт через ИИ
                 // Ред. 42: скрытый в здании работник не стреляет «из невидимости»: за башню
                 // стреляет сама башня (TickTowers, attackRequiresWorker). Юнит в бой не
                 // вступает и остаётся скрытым — только отвечает на прямую атаку по нему.
@@ -119,11 +134,56 @@ namespace Game.Combat
 
                     if (dist > range)
                     {
+                        // Скорость шага — общая для всех (жители, маршрут ИИ, бой):
+                        // один шаг за cfg.moveSpeed «клеток в секунду».
+                        float speed = Math.Max(0.1f, u.cfg.moveSpeed * Math.Max(0.1f, u.efficiency));
+
                         // Дозорный в башне не покидает пост. Остальные подходят на дистанцию удара,
                         // а не бьют через всю карту.
-                        if (!inPost) MoveRequest?.Invoke(u, targetCell);
+                        if (!inPost)
+                        {
+                            // Ред. 47: подход в бою — тем же счётчиком шага, что маршрут ИИ и
+                            // жители (один шаг за cfg.moveSpeed «клеток в секунду»). Раньше бой
+                            // шагал каждый тик (10 Гц): дерущийся обгонял свой вид в 5–10 раз,
+                            // спрайт отставал на несколько клеток, и удар с соседней клетки
+                            // выглядел ударом издалека. Теперь ход боя и вид идут в одном темпе.
+                            u.moveTimer += dt * speed;
+
+                            if (u.moveTimer >= 1f)
+                            {
+                                u.moveTimer = 0f;
+                                MoveRequest?.Invoke(u, targetCell);
+                            }
+                        }
+
+                        // Ред. 47: враг, который в бою EnemyFightGiveUpSeconds не нанёс ни одного
+                        // удара, выходит из боя и возвращается к маршруту ИИ. Причины: цель на
+                        // недостижимой клетке (лес, горы), дорогу держат свои юниты
+                        // (Pathfinder.CanEnter), цель убегает быстрее врага (житель 2.0 против 1.8).
+                        // Без этого враг стоял в Fighting на расстоянии с анимацией удара, а
+                        // AiSystem.EnemyBehaviour врагов в Fighting пропускает — волна вставала.
+                        // Вышли из боя — EnemyFightBanSeconds враг не вступает в бой заново
+                        // и успевает уйти по маршруту (за коровой, к ратуше).
+                        if (u.IsEnemy)
+                        {
+                            u.combatNoHitTimer += dt;
+
+                            // Порог не меньше двух проходов радиуса зрения при его скорости:
+                            // медленный враг должен успеть дойти, а не сдаться на полпути.
+                            float giveUp = Math.Max(EnemyFightGiveUpSeconds,
+                                2f * Math.Max(1, u.cfg.visionRange) / speed);
+
+                            if (u.combatNoHitTimer >= giveUp)
+                            {
+                                u.combatBanTimer = EnemyFightBanSeconds;
+                                LeaveCombat(u);
+                                continue;
+                            }
+                        }
                         continue;
                     }
+
+                    u.combatNoHitTimer = 0f;
 
                     u.attackTimer -= dt;
                     if (u.attackTimer > 0f) continue;
@@ -142,39 +202,49 @@ namespace Game.Combat
                 }
                 else if (u.state == UnitState.Fighting)
                 {
-                    u.targetId = -1;
-                    u.hasTaskTile = false; // тайл мог быть исчерпан, пока шёл бой
-                    u.attackTimer = 0f;
-
-                    if (u.mobilized)
-                    {
-                        // Возвращаться некуда: место работы брошено при мобилизации.
-                        u.homeBuildingId = -1;
-                        SetState(u, UnitState.Free);
-                    }
-                    else if (u.preCombatWasPatrolling && u.hasPatrol)
-                    {
-                        SetState(u, UnitState.Patrolling);
-                    }
-                    else if (u.preCombatBuildingId >= 0
-                             && _reg.buildings.TryGetValue(u.preCombatBuildingId, out var home)
-                             && home.IsAlive
-                             && home.workerId == u.id)
-                    {
-                        // Возвращаемся только в своё здание: если за время боя его работником
-                        // стал кто-то другой (или работника сняли), юнит «повисал» в чужом
-                        // здании без задания навсегда. Груз, который несли до боя, несём дальше.
-                        u.homeBuildingId = u.preCombatBuildingId;
-                        SetState(u, u.carrying && u.preCombatState == UnitState.Hauling
-                            ? UnitState.Hauling
-                            : UnitState.Assigned);
-                    }
-                    else
-                    {
-                        u.homeBuildingId = -1;
-                        SetState(u, UnitState.Free);
-                    }
+                    LeaveCombat(u);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Ред. 47: выход из боя — общий путь для «цель пропала» и «враг не нанёс удара».
+        /// Возвращает юнита туда, откуда он пришёл в бой, или в свободные.
+        /// </summary>
+        private void LeaveCombat(RuntimeUnit u)
+        {
+            u.targetId = -1;
+            u.hasTaskTile = false; // тайл мог быть исчерпан, пока шёл бой
+            u.attackTimer = 0f;
+            u.combatNoHitTimer = 0f;
+
+            if (u.mobilized)
+            {
+                // Возвращаться некуда: место работы брошено при мобилизации.
+                u.homeBuildingId = -1;
+                SetState(u, UnitState.Free);
+            }
+            else if (u.preCombatWasPatrolling && u.hasPatrol)
+            {
+                SetState(u, UnitState.Patrolling);
+            }
+            else if (u.preCombatBuildingId >= 0
+                     && _reg.buildings.TryGetValue(u.preCombatBuildingId, out var home)
+                     && home.IsAlive
+                     && home.workerId == u.id)
+            {
+                // Возвращаемся только в своё здание: если за время боя его работником
+                // стал кто-то другой (или работника сняли), юнит «повисал» в чужом
+                // здании без задания навсегда. Груз, который несли до боя, несём дальше.
+                u.homeBuildingId = u.preCombatBuildingId;
+                SetState(u, u.carrying && u.preCombatState == UnitState.Hauling
+                    ? UnitState.Hauling
+                    : UnitState.Assigned);
+            }
+            else
+            {
+                u.homeBuildingId = -1;
+                SetState(u, UnitState.Free);
             }
         }
 
@@ -325,6 +395,13 @@ namespace Game.Combat
                 // башню (здание-преграду, AiSystem.AttackBuilding), урон идёт только ей.
                 if (attacker.IsEnemy && IsHiddenInside(e)) continue;
 
+                // Ред. 46: враг не может войти в клетку здания (IsWalkable для врага её не пускает),
+                // поэтому юнит, стоящий на клетке здания, ему не цель — он за стеной. Без этого
+                // враг брал в цель работника фермы, вставал в трёх клетках от неё в бою,
+                // не мог подойти (Pathfinder.TryNextStepFor не доводит до клетки здания) и
+                // оставался в состоянии Fighting навсегда, никого не атакуя.
+                if (attacker.IsEnemy && _reg.map != null && _reg.map.Get(e.cell).buildingId >= 0) continue;
+
                 // Ополчение защищает базу, а не гоняется за врагом по всей карте.
                 if (defendBase && MapRules.Distance(e.cell, hall.cell) > range) continue;
 
@@ -332,12 +409,18 @@ namespace Game.Combat
                 if (d > range) continue;
 
                 int priority = e.IsCombat ? 0 : 1;
-                if (d < bestDist || (d == bestDist && priority < bestPriority))
-                {
-                    bestDist = d;
-                    bestPriority = priority;
-                    unit = e;
-                }
+                if (!(d < bestDist || (d == bestDist && priority < bestPriority))) continue;
+
+                // Ред. 47: враг не берёт в цель юнита, к которому не может подойти.
+                // Лес, горы, вода, стена, здание и периметр врагу непроходимы (Pathfinder.IsWalkable),
+                // поэтому лесоруб на клетке леса или шахтёр на клетке горы для него недостижимы:
+                // раньше враг включал Fighting на расстоянии до 4 клеток, шага не делал (маршрута
+                // нет), а AiSystem.EnemyBehaviour таких пропускает — волна вставала.
+                if (attacker.IsEnemy && d > 1 && !EnemyCanReach(attacker, e)) continue;
+
+                bestDist = d;
+                bestPriority = priority;
+                unit = e;
             }
 
             // Здания — цели только для врагов, иначе свои бойцы ломали свою же ратушу.
@@ -359,6 +442,20 @@ namespace Game.Combat
             }
 
             return unit != null || building != null;
+        }
+
+        /// <summary>
+        /// Ред. 47: дойдёт ли враг до клетки цели. Сначала — проходима ли сама клетка для врага,
+        /// потом маршрут по его правилам (Pathfinder.CanReach). Дойдя до клетки цели, враг
+        /// встанет вплотную (на клетку с мирным жителем его не пускает Pathfinder.CanEnter),
+        /// и дистанции хватит для удара. Лесоруб на клетке леса, шахтёр на горе, житель за
+        /// водой или стеной — не цель.
+        /// </summary>
+        private bool EnemyCanReach(RuntimeUnit attacker, RuntimeUnit target)
+        {
+            if (attacker == null || target == null || _reg.map == null) return false;
+            if (!Pathfinder.IsWalkable(_reg, target.cell.x, target.cell.y, true)) return false;
+            return Pathfinder.CanReach(_reg, attacker, attacker.cell, target.cell);
         }
 
         /// <summary>
@@ -416,6 +513,25 @@ namespace Game.Combat
                     lifetime = -_rules.lootAppearDelay
                 });
                 u.pocketGold = 0;
+            }
+
+            // Ред. 45: враг нёс украденную корову — из него выпадает пища (5 единиц),
+            // обычным лутом и с той же задержкой появления. Пища уже была списана при краже,
+            // вернётся в пул — корова появится снова.
+            if (u.cowCarrying)
+            {
+                _reg.loots.Add(new LootEntity
+                {
+                    id = _reg.NewLootId(),
+                    resource = ResourceId.Food,
+                    amount = Math.Max(1, u.cowFood),
+                    cell = u.cell,
+                    picked = false,
+                    lifetime = -_rules.lootAppearDelay
+                });
+
+                u.cowCarrying = false;
+                u.cowFood = 0;
             }
 
             if (u.homeBuildingId >= 0 && _reg.buildings.TryGetValue(u.homeBuildingId, out var b))

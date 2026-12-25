@@ -162,6 +162,23 @@ namespace Game.MapView
         private readonly Dictionary<int, LootView> _lootViews = new Dictionary<int, LootView>();
         private readonly List<int> _removeLoot = new List<int>();
 
+        // Коровы (ред. 45): объект карты, не юнит — свой вид и свой список.
+        private sealed class CowView
+        {
+            public GameObject go;
+            public SpriteRenderer renderer;
+            public GridPos cell;
+            public bool hasVisualCell;
+            public Vector3 moveFrom, moveTo;
+            public float moveElapsed, moveDuration;
+            public float animTime;
+        }
+
+        private Transform _cowRoot;
+        private readonly Dictionary<int, CowView> _cowViews = new Dictionary<int, CowView>();
+        private readonly List<int> _removeCows = new List<int>();
+        private Sprite _cowFallback;
+
         private sealed class FlagView
         {
             public GameObject go;
@@ -211,6 +228,7 @@ namespace Game.MapView
             _lootRoot = new GameObject("Loot").transform;
             _arrowRoot = new GameObject("Arrows").transform;
             _flagRoot = new GameObject("Flags").transform;
+            _cowRoot = new GameObject("Cows").transform;
 
             BuildTiles();
             CollectGateCells();
@@ -667,6 +685,163 @@ namespace Game.MapView
         }
 
         /// <summary>
+        /// Коровы (ред. 45): объект карты, не юнит. Кадры — из CowConfig, два состояния:
+        /// «гуляет» (walkFrames) и «ждёт» (waitFrames); кадров нет — круг-заглушка.
+        /// Шаг плавный, как у юнитов; порядок отрисовки — по мировой позиции.
+        /// </summary>
+        private void TickCows(float dt)
+        {
+            if (_reg == null || _reg.cows == null || _cowRoot == null) return;
+
+            var cfg = _reg.cowConfig;
+            float stepSeconds = cfg != null ? Mathf.Max(0.05f, cfg.stepSeconds) : 0.35f;
+            float scale = cfg != null ? Mathf.Clamp(cfg.scale, 0.1f, 2f) : 0.6f;
+
+            var cows = _reg.cows;
+
+            for (int i = 0; i < cows.Count; i++)
+            {
+                var cow = cows[i];
+                if (cow == null) continue;
+
+                CowView view;
+                if (!_cowViews.TryGetValue(cow.id, out view))
+                {
+                    var go = new GameObject($"Cow_{cow.id}", typeof(SpriteRenderer));
+                    go.transform.SetParent(_cowRoot, false);
+
+                    view = new CowView
+                    {
+                        go = go,
+                        renderer = go.GetComponent<SpriteRenderer>()
+                    };
+
+                    _cowViews[cow.id] = view;
+                }
+
+                var target = Isometry.ToWorld(cow.cell.x, cow.cell.y, 0.02f);
+
+                if (!view.hasVisualCell)
+                {
+                    view.go.transform.position = target;
+                    view.moveFrom = target;
+                    view.moveTo = target;
+                    view.moveElapsed = 1f;
+                    view.moveDuration = 0f;
+                    view.cell = cow.cell;
+                    view.hasVisualCell = true;
+                }
+                else if (view.cell.x != cow.cell.x || view.cell.y != cow.cell.y)
+                {
+                    view.moveFrom = view.go.transform.position;
+                    view.moveTo = target;
+                    view.moveElapsed = 0f;
+                    view.moveDuration = stepSeconds;
+                    view.cell = cow.cell;
+                }
+
+                bool moving = false;
+
+                if (view.moveDuration > 0f && view.moveElapsed < view.moveDuration)
+                {
+                    view.moveElapsed += dt;
+                    float k = Mathf.Clamp01(view.moveElapsed / view.moveDuration);
+                    view.go.transform.position = Vector3.Lerp(view.moveFrom, view.moveTo, k);
+                    moving = k < 1f;
+                    if (k >= 1f) view.go.transform.position = view.moveTo;
+                }
+                else
+                {
+                    view.go.transform.position = target;
+                }
+
+                view.animTime += dt;
+                view.renderer.sprite = CowSprite(cfg, moving || cow.state == CowState.Walking, cow.facing, view.animTime);
+
+                if (view.renderer.sprite != null)
+                    view.go.transform.localScale = Isometry.ScaleByWidth(view.renderer.sprite, Isometry.TileW * scale);
+
+                view.renderer.sortingOrder = SortingOrderAt(view.go.transform.position, LayerLoot);
+            }
+
+            // Ушли с карты (украли, лишняя исчезла) — убираем вид.
+            _removeCows.Clear();
+
+            foreach (var pair in _cowViews)
+            {
+                bool alive = false;
+
+                for (int i = 0; i < cows.Count; i++)
+                {
+                    if (cows[i] != null && cows[i].id == pair.Key) { alive = true; break; }
+                }
+
+                if (!alive) _removeCows.Add(pair.Key);
+            }
+
+            for (int i = 0; i < _removeCows.Count; i++)
+            {
+                CowView v;
+                if (!_cowViews.TryGetValue(_removeCows[i], out v)) continue;
+                if (v.go != null) Destroy(v.go);
+                _cowViews.Remove(_removeCows[i]);
+            }
+
+            _removeCows.Clear();
+        }
+
+        /// <summary>
+        /// Кадр коровы (ред. 46): состояние «гуляет» / «ждёт» и направление — вправо
+        /// (право-верх и право-низ) или влево. Кадры направления из CowConfig, иначе
+        /// общие, для «ждёт» иначе кадры «гуляет», совсем без кадров — круг-заглушка.
+        /// </summary>
+        private Sprite CowSprite(CowConfig cfg, bool walking, CowFacing facing, float time)
+        {
+            Sprite[] frames = null;
+            float fps = 4f;
+
+            if (cfg != null)
+            {
+                bool right = facing == CowFacing.Right;
+
+                if (walking)
+                {
+                    frames = FirstFrames(right ? cfg.walkFramesRight : cfg.walkFramesLeft, cfg.walkFrames);
+                    fps = cfg.walkFps;
+                }
+                else
+                {
+                    frames = FirstFrames(right ? cfg.waitFramesRight : cfg.waitFramesLeft, cfg.waitFrames);
+                    fps = cfg.waitFps;
+
+                    if (frames == null)
+                    {
+                        frames = FirstFrames(right ? cfg.walkFramesRight : cfg.walkFramesLeft, cfg.walkFrames);
+                        fps = cfg.walkFps;
+                    }
+                }
+            }
+
+            if (frames != null && frames.Length > 0)
+            {
+                int idx = fps > 0.01f ? Mathf.FloorToInt(time * fps) % frames.Length : 0;
+                return frames[idx];
+            }
+
+            if (_cowFallback == null)
+                _cowFallback = FallbackSprites.CreateCircle(24, new Color(0.78f, 0.68f, 0.50f, 1f));
+
+            return _cowFallback;
+        }
+
+        private static Sprite[] FirstFrames(Sprite[] a, Sprite[] b)
+        {
+            if (a != null && a.Length > 0) return a;
+            if (b != null && b.Length > 0) return b;
+            return null;
+        }
+
+        /// <summary>
         /// Флаги ред. 28: «Внимание» на клетке и флаг патруля в центре патруля.
         /// Спрайты берутся из ViewConfig, без них рисуются цветные ромбы-заглушки.
         /// </summary>
@@ -1012,6 +1187,7 @@ namespace Game.MapView
 
             TickGates(dt);
             TickLoot(dt);
+            TickCows(dt);
             TickFlags();
 
             foreach (var pair in _unitViews)

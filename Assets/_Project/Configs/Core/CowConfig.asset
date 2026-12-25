@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ace84cc5e0246bc95493f3354f70b6e, type: 3}
+  m_Name: CowConfig
+  m_EditorClassIdentifier: Game.Config::Game.Config.CowConfig
+  foodPerCow: 5
+  spawnRadius: 3
+  wanderRadius: 3
+  waitMin: 1.5
+  waitMax: 4
+  stepSeconds: 0.35
+  walkFramesRight:
+  - {fileID: -5345560241079780920, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  - {fileID: -4869823119220342073, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  - {fileID: -669365864856186339, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  walkFramesLeft:
+  - {fileID: -4797732397066665168, guid: ae890f1b50b7cf44fb6130b7916a5f55, type: 3}
+  - {fileID: 8005845697605511121, guid: ae890f1b50b7cf44fb6130b7916a5f55, type: 3}
+  - {fileID: -4820688491283792835, guid: ae890f1b50b7cf44fb6130b7916a5f55, type: 3}
+  walkFrames:
+  - {fileID: -5345560241079780920, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  walkFps: 6
+  waitFramesRight:
+  - {fileID: 2891947546793131660, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  - {fileID: -6875353315287953894, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  - {fileID: -2863708138371949116, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  waitFramesLeft:
+  - {fileID: -9144725288643841052, guid: ae890f1b50b7cf44fb6130b7916a5f55, type: 3}
+  - {fileID: -8699714552876692158, guid: ae890f1b50b7cf44fb6130b7916a5f55, type: 3}
+  - {fileID: -609402218145164965, guid: ae890f1b50b7cf44fb6130b7916a5f55, type: 3}
+  waitFrames:
+  - {fileID: 2891947546793131660, guid: 92dc691c77357cf4bbae9a40f3ac007c, type: 3}
+  waitFps: 2
+  scale: 0.6

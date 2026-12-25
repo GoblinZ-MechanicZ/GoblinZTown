@@ -17,6 +17,7 @@ namespace Game.Bootstrap
         public UnitSystem Units;
         public CombatSystem Combat;
         public EconomySystem Economy;
+        public CowSystem Cows;
         public AiSystem Ai;
         public MobilizationSystem Mobilization;
         public MapState Map;
@@ -98,6 +99,9 @@ namespace Game.Bootstrap
             Ai.Tick(dt);
             Combat.Tick(dt);
             Economy.Tick(dt);
+            // Ред. 45: коровы — после экономики: пища уже списана за содержание,
+            // и стадо догоняет её количество в этом же тике.
+            if (Cows != null) Cows.Tick(dt);
             DrainDamageQueue();
 
             if (Economy.CheckVictory())

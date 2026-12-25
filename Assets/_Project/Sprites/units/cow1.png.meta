@@ -1,0 +1,691 @@
+fileFormatVersion: 2
+guid: ae890f1b50b7cf44fb6130b7916a5f55
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3016999036246731383
+    second: cow1_0
+  - first:
+      213: -1559009168217424292
+    second: cow1_1
+  - first:
+      213: 6710458274288582253
+    second: cow1_2
+  - first:
+      213: -4820688491283792835
+    second: cow1_3
+  - first:
+      213: 8005845697605511121
+    second: cow1_4
+  - first:
+      213: -4797732397066665168
+    second: cow1_5
+  - first:
+      213: -9144725288643841052
+    second: cow1_6
+  - first:
+      213: -8699714552876692158
+    second: cow1_7
+  - first:
+      213: -609402218145164965
+    second: cow1_8
+  - first:
+      213: 3842775037134367151
+    second: cow1_9
+  - first:
+      213: 6253843917834165880
+    second: cow1_10
+  - first:
+      213: 25049504774832442
+    second: cow1_11
+  - first:
+      213: 6632817774571837692
+    second: cow1_12
+  - first:
+      213: 2907469500046051958
+    second: cow1_13
+  - first:
+      213: -1005909741445423698
+    second: cow1_14
+  - first:
+      213: 4573387070097332559
+    second: cow1_15
+  - first:
+      213: -9113922751754003818
+    second: cow1_16
+  - first:
+      213: 3170629789240930474
+    second: cow1_17
+  - first:
+      213: 4990799203100831792
+    second: cow1_18
+  - first:
+      213: -1948453903509462430
+    second: cow1_19
+  - first:
+      213: 7227681803810217172
+    second: cow1_20
+  - first:
+      213: -1334080258528891675
+    second: cow1_21
+  - first:
+      213: -8387331985267672301
+    second: cow1_22
+  - first:
+      213: 9013876685227398520
+    second: cow1_23
+  - first:
+      213: -3091630749627355670
+    second: cow1_24
+  - first:
+      213: 4765600464719802168
+    second: cow1_25
+  - first:
+      213: -3194965297276517155
+    second: cow1_26
+  - first:
+      213: 3765076748489153747
+    second: cow1_27
+  - first:
+      213: 6064449176736337511
+    second: cow1_28
+  - first:
+      213: -7787519034046691858
+    second: cow1_29
+  - first:
+      213: 2307006302940368217
+    second: cow1_30
+  - first:
+      213: -4126929365894196628
+    second: cow1_31
+  - first:
+      213: -6317439930847157
+    second: cow1_32
+  - first:
+      213: -2534926874044391966
+    second: cow1_33
+  - first:
+      213: 936927759627129612
+    second: cow1_34
+  - first:
+      213: -5784856002638399241
+    second: cow1_35
+  - first:
+      213: 7503647898652505962
+    second: cow1_36
+  - first:
+      213: -6616596725906832687
+    second: cow1_37
+  - first:
+      213: -7402754719451761356
+    second: cow1_38
+  - first:
+      213: -6493269121812640450
+    second: cow1_39
+  - first:
+      213: -5660037636474893126
+    second: cow1_40
+  - first:
+      213: -6396090889931966965
+    second: cow1_41
+  - first:
+      213: -411950156299049000
+    second: cow1_42
+  - first:
+      213: 3675898635375469294
+    second: cow1_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cow1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 854
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98551dc7c577126d0800000000000000
+      internalID: -3016999036246731383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_1
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 854
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5eb2d6eb694d5ae0800000000000000
+      internalID: -1559009168217424292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_2
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 854
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e3d073f36502d50800000000000000
+      internalID: 6710458274288582253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 684
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c3738bb59791db0800000000000000
+      internalID: -4820688491283792835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_4
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 684
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7ad54ce3a7a1f60800000000000000
+      internalID: 8005845697605511121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_5
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 684
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0334579edc70b6db0800000000000000
+      internalID: -4797732397066665168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 514
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e33ad10dc8671180800000000000000
+      internalID: -9144725288643841052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_7
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 514
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d0d7c05b7644780800000000000000
+      internalID: -8699714552876692158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_8
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 514
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b515f1e49e7fa87f0800000000000000
+      internalID: -609402218145164965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 344
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9e1205987445530800000000000000
+      internalID: 3842775037134367151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_10
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 344
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e1e33b8ed1ac650800000000000000
+      internalID: 6253843917834165880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_11
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 344
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3147e1546ef85000800000000000000
+      internalID: 25049504774832442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf85041bf908c0c50800000000000000
+      internalID: 6632817774571837692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_13
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 174
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a07891b18695820800000000000000
+      internalID: 2907469500046051958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_14
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 174
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead5a017b6a4a02f0800000000000000
+      internalID: -1005909741445423698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4914853f4fe77f30800000000000000
+      internalID: 4573387070097332559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_16
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 4
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a1a5f7b87d48180800000000000000
+      internalID: -9113922751754003818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cow1_17
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 4
+        width: 341
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa03afd9ef6500c20800000000000000
+      internalID: 3170629789240930474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 502941a547c38a645937a0635e213703
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":6.0},"gridSpriteSize":{"x":341.0,"y":170.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      cow1_0: -3016999036246731383
+      cow1_1: -1559009168217424292
+      cow1_10: 6253843917834165880
+      cow1_11: 25049504774832442
+      cow1_12: 6632817774571837692
+      cow1_13: 2907469500046051958
+      cow1_14: -1005909741445423698
+      cow1_15: 4573387070097332559
+      cow1_16: -9113922751754003818
+      cow1_17: 3170629789240930474
+      cow1_2: 6710458274288582253
+      cow1_3: -4820688491283792835
+      cow1_4: 8005845697605511121
+      cow1_5: -4797732397066665168
+      cow1_6: -9144725288643841052
+      cow1_7: -8699714552876692158
+      cow1_8: -609402218145164965
+      cow1_9: 3842775037134367151
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

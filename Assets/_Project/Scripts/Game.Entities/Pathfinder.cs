@@ -531,7 +531,12 @@ namespace Game.Entities
             return false;
         }
 
-        private static bool IsSpawnFree(EntityRegistry reg, GridPos p)
+        /// <summary>
+        /// Клетка свободна для появления: в границах, без юнита и здания, не горы,
+        /// проходимость выше 1. Нужна и коровам (ред. 45) — они встают и ходят
+        /// только по таким клеткам.
+        /// </summary>
+        public static bool IsSpawnFree(EntityRegistry reg, GridPos p)
         {
             if (!reg.map.InBounds(p.x, p.y)) return false;
 

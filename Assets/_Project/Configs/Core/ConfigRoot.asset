@@ -40,7 +40,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e5cbd5699f01bad49ab97335cd723b35, type: 2}
   roadSpriteConfig: {fileID: 11400000, guid: 435288a166c8936449cc9ac2d8491339, type: 2}
   hudConfig: {fileID: 11400000, guid: c352aff50efbd304d9d8fd843baeba54, type: 2}
-  soundConfig: {fileID: 0}
+  soundConfig: {fileID: 11400000, guid: 2775d6372dd653a4da3ab0ee05f1c6f5, type: 2}
+  cowConfig: {fileID: 11400000, guid: 90c0fe64829b6cb4faf77220c5063ca7, type: 2}
   professions:
   - {fileID: 11400000, guid: 76c705b9a30648c4fa9587cccd4a49de, type: 2}
   - {fileID: 11400000, guid: c02528bfaa5df834082f1954b0adcc61, type: 2}
