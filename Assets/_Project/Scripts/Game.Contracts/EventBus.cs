@@ -16,7 +16,8 @@ namespace Game.Contracts
     public interface IResourceChanged { void OnResourceChanged(ResourceId resource, int total); }
     public interface ITileChanged { void OnTileChanged(int x, int y); }
     public interface IGameOver { void OnGameOver(GameOverInfo info); }
-    public interface IUnitSpawnCommand { void OnSpawnEnemy(GridPos cell); }
+    /// <summary>Волна просит создать врага у врат. variantIndex — номер варианта из RuleConfig.enemyVariants, -1 — враг по умолчанию (ред. 38).</summary>
+    public interface IUnitSpawnCommand { void OnSpawnEnemy(GridPos cell, int variantIndex); }
     public interface IWaveStarted { void OnWaveStarted(int waveIndex); }
 
     /// <summary>Выстрел башни: от клетки к клетке — для стрелы-визуала (Game.MapView).</summary>
@@ -49,7 +50,7 @@ namespace Game.Contracts
         void PublishResourceChanged(ResourceId resource, int total);
         void PublishTileChanged(int x, int y);
         void PublishGameOver(GameOverInfo info);
-        void PublishSpawnEnemy(GridPos cell);
+        void PublishSpawnEnemy(GridPos cell, int variantIndex);
         void PublishWaveStarted(int waveIndex);
         void PublishTowerShot(GridPos from, GridPos to);
         void PublishUnitAttack(int id, GridPos cell);
@@ -156,10 +157,10 @@ namespace Game.Contracts
                 if (_listeners[k] is IGameOver h) h.OnGameOver(i);
         }
 
-        public void PublishSpawnEnemy(GridPos c)
+        public void PublishSpawnEnemy(GridPos c, int variantIndex)
         {
             for (int i = 0; i < _listeners.Count; i++)
-                if (_listeners[i] is IUnitSpawnCommand h) h.OnSpawnEnemy(c);
+                if (_listeners[i] is IUnitSpawnCommand h) h.OnSpawnEnemy(c, variantIndex);
         }
 
         public void PublishWaveStarted(int index)

@@ -55,7 +55,9 @@ namespace Game.Bootstrap
 
                 if (cell.HasValue)
                 {
-                    Bus.PublishSpawnEnemy(cell.Value);
+                    // Ред. 38: вариант врага — по вероятностям RuleConfig.enemyVariants.
+                    // Список пуст — -1, враг по умолчанию.
+                    Bus.PublishSpawnEnemy(cell.Value, Rules.PickEnemyVariant(Random.value));
                     _spawnedThisWave++;
                 }
 

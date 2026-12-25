@@ -1,6 +1,6 @@
 === Аудит конфигов GorodTD ===
-Время: 2026-12-21 10:25:52
-Платформа: Android
+Время: 2026-12-24 08:04:34
+Платформа: WebGL
 
 --- Сцены в Build Settings ---
 [x] 0: Assets/_Project/Scenes/MainMenu.unity
@@ -35,7 +35,7 @@
   buildings[9] 9_Wall → Assets/_Project/Configs/Builds/9_Wall.asset
 
 --- Скрипты у .asset в Assets/_Project/Configs ---
-ассетов найдено: 34
+ассетов найдено: 35
   Assets/_Project/Configs/Biomes/0_Water.asset → BiomeConfig
   Assets/_Project/Configs/Biomes/1_Sand.asset → BiomeConfig
   Assets/_Project/Configs/Biomes/2_Grass.asset → BiomeConfig
@@ -70,6 +70,7 @@
   Assets/_Project/Configs/units/1_Warrior.asset → ProfessionConfig
   Assets/_Project/Configs/units/2_Watchman.asset → ProfessionConfig
   Assets/_Project/Configs/units/3_Enemy.asset → ProfessionConfig
+  Assets/_Project/Configs/units/4_Archer.asset → ProfessionConfig
   все ассеты с рабочим скриптом
 
 --- GameBootstrap в загруженных сценах ---
@@ -80,7 +81,7 @@
 --- Зависимости сцен сборки ---
 Сцена Assets/_Project/Scenes/MainMenu.unity: зависимостей 17
   сцена без GameBootstrap — ассеты конфигов ей не нужны
-Сцена Assets/_Project/Scenes/Game.unity: зависимостей 137
+Сцена Assets/_Project/Scenes/Game.unity: зависимостей 127
   [ok] Assets/_Project/Configs/Core/ConfigRoot.asset
   [ok] Assets/_Project/Configs/Core/MapGenConfig.asset
   [ok] Assets/_Project/Configs/Core/RoadConfig.asset
@@ -99,6 +100,6 @@
   link.xml: C:/Storage/unity project/GorodTD_v2/Assets\link.xml
 
 --- Свежесть файла сборки ---
-[!] Файл сборки не найден: C:/Storage/unity project/GorodTD_v2/_Publish/GoblinTown_v1_0_1_24_2.apk
+[!] В папке сборки нет файлов: C:/Storage/unity project/_Publish/GoblinZTown_web_v1_0_39
 
 Итог: ошибок 0, предупреждений 1

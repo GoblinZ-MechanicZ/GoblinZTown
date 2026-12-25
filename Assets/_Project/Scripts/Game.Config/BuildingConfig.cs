@@ -93,6 +93,12 @@ namespace Game.Config
         [Tooltip("Кто именно нужен зданию. Рекомендовано: Resident у Хижины, добывающих, Фермы и Казармы; Watchman у Башни.")]
         public ProfessionId workerProfession;
 
+        [Header("Работник в здании")]
+        [Tooltip("Скрывать работника, пока он работает в здании: юнит стоит на клетке здания и работает по его заявке " +
+                 "(производство Timer — состояние Working; дозорный в башне — attackRequiresWorker). " +
+                 "Ремонт не учитывается — ремонтник остаётся виден. Рекомендовано: true у Хижины, Фермы, Казармы и Башни.")]
+        public bool hideWorkerInside;
+
         [Header("Добыча")]
         [Tooltip("Здание добывает ресурс с карты, а не производит его внутри. Рекомендовано: true у Лесопилки и Каменоломни.")]
         public bool hasGatherResource;

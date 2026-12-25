@@ -27,12 +27,12 @@ MonoBehaviour:
   startingWarriorProfession: 0
   cannibal: 1
   cannibalLootDelay: 2
-  cannibalFoodAmount: 1
+  cannibalFoodAmount: 10
   enemyPocketGold: 2
   lootAppearDelay: 3
-  alarmRadius: 8
+  alarmRadius: 6
   alarmCooldown: 3
-  mobilizeRadius: 16
+  mobilizeRadius: 8
   mobilizeCooldown: 60
   mobilizeReturnToWork: 1
   patrolRadius: 2
@@ -45,7 +45,8 @@ MonoBehaviour:
   tickRate: 10
   trackLifetimeGold: 0
   firstWaveDelay: 120
-  waveInterval: 60
+  waveInterval: 120
   waveBaseCount: 1
   waveCountGrowth: 1
   waveSpawnStagger: 3
+  enemyVariants: []

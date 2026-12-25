@@ -434,6 +434,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 76c705b9a30648c4fa9587cccd4a49de, type: 2}
   - {fileID: 11400000, guid: c02528bfaa5df834082f1954b0adcc61, type: 2}
   - {fileID: 11400000, guid: 714c4edc324f2ae4dad63ade0d0f7888, type: 2}
+  - {fileID: 11400000, guid: 3dbdb843ab6ac5842b1ac7adb98424a2, type: 2}
   mapView: {fileID: 1309266693}
   hud: {fileID: 1309266692}
   cameraController: {fileID: 1309266690}

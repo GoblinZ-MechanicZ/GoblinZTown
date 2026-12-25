@@ -1,0 +1,670 @@
+fileFormatVersion: 2
+guid: e45213012e55c8743b749e59467dfd9a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8795065679987884889
+    second: _woodstorage_0
+  - first:
+      213: -42964188777847980
+    second: _woodstorage_1
+  - first:
+      213: 9080995854677322522
+    second: _woodstorage_2
+  - first:
+      213: 8625434747040047940
+    second: _woodstorage_3
+  - first:
+      213: -2635646162084294514
+    second: _woodstorage_4
+  - first:
+      213: -5824374296366272305
+    second: _woodstorage_5
+  - first:
+      213: -6018856184874963481
+    second: _woodstorage_6
+  - first:
+      213: 103405267849005332
+    second: _woodstorage_7
+  - first:
+      213: 3225216866064542901
+    second: _woodstorage_8
+  - first:
+      213: 84776561541911105
+    second: _woodstorage_9
+  - first:
+      213: -8734269320649135982
+    second: _woodstorage_10
+  - first:
+      213: 5324248874175855325
+    second: _woodstorage_11
+  - first:
+      213: -6323379877260621569
+    second: _woodstorage_12
+  - first:
+      213: -5835616315578377296
+    second: _woodstorage_13
+  - first:
+      213: 4766917484827488167
+    second: _woodstorage_14
+  - first:
+      213: 1047760540148846655
+    second: _woodstorage_15
+  - first:
+      213: 6239659845463727542
+    second: _woodstorage_16
+  - first:
+      213: 1229441384282615251
+    second: _woodstorage_17
+  - first:
+      213: -475440070695915791
+    second: _woodstorage_18
+  - first:
+      213: -73811830947527024
+    second: _woodstorage_19
+  - first:
+      213: -4373316380637010421
+    second: _woodstorage_20
+  - first:
+      213: -1913690791201629592
+    second: _woodstorage_21
+  - first:
+      213: -907308290919114463
+    second: _woodstorage_22
+  - first:
+      213: -3046352838731396020
+    second: _woodstorage_23
+  - first:
+      213: -6733907204392531163
+    second: _woodstorage_24
+  - first:
+      213: -514185232888575042
+    second: _woodstorage_25
+  - first:
+      213: -4983809681901070111
+    second: _woodstorage_26
+  - first:
+      213: -6348467838278290881
+    second: _woodstorage_27
+  - first:
+      213: 1060476421515396325
+    second: _woodstorage_28
+  - first:
+      213: 2332259943327260517
+    second: _woodstorage_29
+  - first:
+      213: -3042212641447864788
+    second: _woodstorage_30
+  - first:
+      213: -5318333414255325784
+    second: _woodstorage_31
+  - first:
+      213: -438167789058889381
+    second: _woodstorage_32
+  - first:
+      213: -1359173047554415420
+    second: _woodstorage_33
+  - first:
+      213: 7650906086889727515
+    second: _woodstorage_34
+  - first:
+      213: -7819280771697568511
+    second: _woodstorage_35
+  - first:
+      213: -5535424821418544123
+    second: _woodstorage_36
+  - first:
+      213: -8520581479861954870
+    second: _woodstorage_37
+  - first:
+      213: 5524350660756443534
+    second: _woodstorage_38
+  - first:
+      213: -433391530831849813
+    second: _woodstorage_39
+  - first:
+      213: 4388638700779932482
+    second: _woodstorage_40
+  - first:
+      213: -8046289464963728438
+    second: _woodstorage_41
+  - first:
+      213: 3910035377708566781
+    second: _woodstorage_42
+  - first:
+      213: -7650323058669750316
+    second: _woodstorage_43
+  - first:
+      213: 7343397913277842023
+    second: _woodstorage_44
+  - first:
+      213: -9019334487833308730
+    second: _woodstorage_45
+  - first:
+      213: 7955296674419375206
+    second: _woodstorage_46
+  - first:
+      213: 5983912824750676812
+    second: _woodstorage_47
+  - first:
+      213: 8854300895290311638
+    second: _woodstorage_48
+  - first:
+      213: 6425814868169675169
+    second: _woodstorage_49
+  - first:
+      213: 4625955141568523736
+    second: _woodstorage_50
+  - first:
+      213: 9174028298508353951
+    second: _woodstorage_51
+  - first:
+      213: 6386450784732834461
+    second: _woodstorage_52
+  - first:
+      213: 5289999327209219167
+    second: _woodstorage_53
+  - first:
+      213: 1424744738387291579
+    second: _woodstorage_54
+  - first:
+      213: -6126331939725836169
+    second: _woodstorage_55
+  - first:
+      213: 4562641685765261553
+    second: _woodstorage_56
+  - first:
+      213: -2104706729188347300
+    second: _woodstorage_57
+  - first:
+      213: 8794448130775004048
+    second: _woodstorage_58
+  - first:
+      213: 845555779209927420
+    second: _woodstorage_59
+  - first:
+      213: -6966788995832867873
+    second: _woodstorage_60
+  - first:
+      213: 5227215199320195976
+    second: _woodstorage_61
+  - first:
+      213: -6366904680058342070
+    second: _woodstorage_62
+  - first:
+      213: 8983400156763013183
+    second: _woodstorage_63
+  - first:
+      213: 3395914234160804898
+    second: _woodstorage_64
+  - first:
+      213: -1518696214036710948
+    second: _woodstorage_65
+  - first:
+      213: 2648777060372601883
+    second: _woodstorage_66
+  - first:
+      213: 1770291055555466869
+    second: _woodstorage_67
+  - first:
+      213: -1984298985695783617
+    second: _woodstorage_68
+  - first:
+      213: 1038972919857688124
+    second: _woodstorage_69
+  - first:
+      213: -6817837572456559583
+    second: _woodstorage_70
+  - first:
+      213: -2721815265560837949
+    second: _woodstorage_71
+  - first:
+      213: 8714724746374012279
+    second: _woodstorage_72
+  - first:
+      213: -8583445803288113798
+    second: _woodstorage_73
+  - first:
+      213: 128497851947694110
+    second: _woodstorage_74
+  - first:
+      213: 804449889534846059
+    second: _woodstorage_75
+  - first:
+      213: 5116411783297421891
+    second: _woodstorage_76
+  - first:
+      213: -6093720186181116301
+    second: _woodstorage_77
+  - first:
+      213: 6338424425258787831
+    second: _woodstorage_78
+  - first:
+      213: 8336979816390386084
+    second: _woodstorage_79
+  - first:
+      213: -5536109758818241135
+    second: _woodstorage_80
+  - first:
+      213: -4636765738514110887
+    second: _woodstorage_81
+  - first:
+      213: -5847140649257759561
+    second: _woodstorage_82
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _woodstorage_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acb710cc56a1f580800000000000000
+      internalID: -8795065679987884889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45365d54c4c576ff0800000000000000
+      internalID: -42964188777847980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b26dcdd9d260e70800000000000000
+      internalID: 9080995854677322522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44322a2f333b3b770800000000000000
+      internalID: 8625434747040047940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e801853a7cd4c6bd0800000000000000
+      internalID: -2635646162084294514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc03c22bf6aab2fa0800000000000000
+      internalID: -5824374296366272305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed6d5a603ab87ca0800000000000000
+      internalID: -6018856184874963481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4194b021b8e5f6100800000000000000
+      internalID: 103405267849005332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc2069d6a542cc20800000000000000
+      internalID: 3225216866064542901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1421cf365df2d2100800000000000000
+      internalID: 84776561541911105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298ad1a3454a9c680800000000000000
+      internalID: -8734269320649135982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _woodstorage_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda7609542883e940800000000000000
+      internalID: 5324248874175855325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a5d4ec9f55a00ab4a82a7ebea5fac63a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":400.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _woodstorage_0: -8795065679987884889
+      _woodstorage_1: -42964188777847980
+      _woodstorage_10: -8734269320649135982
+      _woodstorage_11: 5324248874175855325
+      _woodstorage_2: 9080995854677322522
+      _woodstorage_3: 8625434747040047940
+      _woodstorage_4: -2635646162084294514
+      _woodstorage_5: -5824374296366272305
+      _woodstorage_6: -6018856184874963481
+      _woodstorage_7: 103405267849005332
+      _woodstorage_8: 3225216866064542901
+      _woodstorage_9: 84776561541911105
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -36,7 +36,7 @@ namespace Game.Bootstrap
             _ended = false;
         }
 
-        public void OnSpawnEnemy(GridPos cell)
+        public void OnSpawnEnemy(GridPos cell, int variantIndex)
         {
             if (Units == null || Registry == null) return;
 
@@ -49,7 +49,24 @@ namespace Game.Bootstrap
             }
 
             spawn = free;
-            Units.Spawn(ProfessionId.Warrior, spawn, true);
+
+            // Ред. 38: вариант врага из RuleConfig.enemyVariants — профессия и свои характеристики.
+            // Номера нет (-1) — враг по умолчанию: воин с профилем ConfigRoot.enemyProfession.
+            ProfessionId profession = ProfessionId.Warrior;
+            ProfessionConfig stats = null;
+
+            if (Rules != null && Rules.enemyVariants != null
+                && variantIndex >= 0 && variantIndex < Rules.enemyVariants.Count)
+            {
+                var v = Rules.enemyVariants[variantIndex];
+                if (v != null)
+                {
+                    profession = v.profession;
+                    stats = v.stats;
+                }
+            }
+
+            Units.Spawn(profession, spawn, true, -1, stats);
         }
 
         public void OnWaveStarted(int waveIndex) { }

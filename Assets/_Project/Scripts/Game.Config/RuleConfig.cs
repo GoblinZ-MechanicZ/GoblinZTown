@@ -1,9 +1,32 @@
+using System;
 using System.Collections.Generic;
 using Game.Contracts;
 using UnityEngine;
 
 namespace Game.Config
 {
+    /// <summary>
+    /// Вариант врага в волне (ред. 38): профессия, профиль характеристик и вероятность появления.
+    /// Пока вариант один; список в RuleConfig.enemyVariants готов к нескольким.
+    /// </summary>
+    [Serializable]
+    public sealed class EnemyVariant
+    {
+        [Tooltip("Подпись для инспектора; в игре не используется.")]
+        public string name = "Враг";
+
+        [Tooltip("Профессия: поведение (воин бьёт, лучник стреляет), спрайт и анимации.")]
+        public ProfessionId profession = ProfessionId.Warrior;
+
+        [Tooltip("Характеристики врага: здоровье, урон, скорость, содержание. Пусто — ConfigRoot.enemyProfession.")]
+        public ProfessionConfig stats;
+
+        [Tooltip("Вероятность появления в волне (вес): доли всех вариантов приводятся к 100 % — " +
+                 "1 и 3 дают 25 % и 75 %.")]
+        [Min(0f)]
+        public float probability = 1f;
+    }
+
     [CreateAssetMenu(fileName = "RuleConfig", menuName = "GorodTD/Rules")]
     public sealed class RuleConfig : ScriptableObject
     {
@@ -90,7 +113,7 @@ namespace Game.Config
         [Tooltip("Задержка до первой волны врагов, секунды. Рекомендовано: 60.")]
         public float firstWaveDelay = 60f;
 
-        [Tooltip("Интервал между волнами, секунды. Рекомендовано: 45.")]
+        [Tooltip("Время между волнами, секунды: отсчёт от последнего врага предыдущей волны. Рекомендовано: 45.")]
         public float waveInterval = 45f;
 
         [Tooltip("Базовое число врагов в первой волне. Рекомендовано: 3.")]
@@ -101,5 +124,53 @@ namespace Game.Config
 
         [Tooltip("Разброс момента появления врагов внутри одной волны, секунды. Рекомендовано: 0.6.")]
         public float waveSpawnStagger = 0.6f;
+
+        [Tooltip("Варианты врагов в волне и вероятность каждого. Пусто — один враг по умолчанию: " +
+                 "ProfessionId.Warrior с характеристиками ConfigRoot.enemyProfession.")]
+        public List<EnemyVariant> enemyVariants = new List<EnemyVariant>();
+
+        /// <summary>Сумма вероятностей (весов) вариантов врагов; 0 — вариантов нет.</summary>
+        public float EnemyWeightTotal()
+        {
+            if (enemyVariants == null) return 0f;
+
+            float sum = 0f;
+            for (int i = 0; i < enemyVariants.Count; i++)
+            {
+                var v = enemyVariants[i];
+                if (v != null && v.probability > 0f) sum += v.probability;
+            }
+
+            return sum;
+        }
+
+        /// <summary>
+        /// Номер варианта врага по жребию roll в [0, 1) (например, Random.value).
+        /// Список пуст или все вероятности 0 — -1: враг по умолчанию (ProfessionId.Warrior,
+        /// ConfigRoot.enemyProfession).
+        /// </summary>
+        public int PickEnemyVariant(float roll)
+        {
+            float total = EnemyWeightTotal();
+            if (total <= 0f) return -1;
+
+            float target = Mathf.Clamp01(roll) * total;
+            float sum = 0f;
+
+            for (int i = 0; i < enemyVariants.Count; i++)
+            {
+                var v = enemyVariants[i];
+                if (v == null || v.probability <= 0f) continue;
+
+                sum += v.probability;
+                if (target < sum) return i;
+            }
+
+            // roll на самой границе суммы — берём последний вариант с ненулевой вероятностью.
+            for (int i = enemyVariants.Count - 1; i >= 0; i--)
+                if (enemyVariants[i] != null && enemyVariants[i].probability > 0f) return i;
+
+            return -1;
+        }
     }
 }

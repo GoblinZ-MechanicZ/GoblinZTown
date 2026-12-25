@@ -60,6 +60,8 @@ namespace Game.Combat
                 if (!u.HasAttack) continue;
 
                 bool inPost = u.profession == ProfessionId.Watchman && IsInTower(u);
+                // Ред. 41: назначен в башню и ещё не дошёл — идёт на пост, не отвлекаясь.
+                bool towerEnRoute = IsTowerPost(u) && !IsInTower(u);
 
                 bool found = FindTarget(u, out var targetUnit, out var targetBuilding);
 
@@ -80,6 +82,18 @@ namespace Game.Combat
 
                 bool shouldEngage;
                 if (u.IsEnemy) shouldEngage = found && targetUnit != null; // здания враг бьёт через ИИ
+                // Ред. 42: скрытый в здании работник не стреляет «из невидимости»: за башню
+                // стреляет сама башня (TickTowers, attackRequiresWorker). Юнит в бой не
+                // вступает и остаётся скрытым — только отвечает на прямую атаку по нему.
+                else if (IsHiddenInside(u)) shouldEngage = hungryFrenzy
+                                                           || (found && u.damagedTimer > 0f && targetUnit != null);
+                // Ред. 41: боец, назначенный в башню и ещё не дошедший, торопится на пост:
+                // на вид врага и на угрозу зданиям рядом не реагирует. Исключение — прямая
+                // атака по нему (damagedTimer) или враг на пути (следующий шаг маршрута).
+                // Дойдя до башни, он снова стреляет по врагам в зоне видимости (inPost ниже);
+                // при включённой hideWorkerInside за него стреляет сама башня (см. выше).
+                else if (towerEnRoute) shouldEngage = hungryFrenzy
+                    || (found && targetUnit != null && (u.damagedTimer > 0f || EnemyOnTowerPath(u)));
                 else if (u.IsAggressive) shouldEngage = found;
                 // Мобилизованный житель бросается на врага в радиусе обороны,
                 // не дожидаясь, пока тот ударит по конкретному зданию.
@@ -213,6 +227,51 @@ namespace Game.Combat
                    && u.cell.x == b.cell.x && u.cell.y == b.cell.y;
         }
 
+        /// <summary>
+        /// Ред. 42: работник скрыт в здании по BuildingConfig.hideWorkerInside
+        /// (см. RuntimeBuilding.HidesWorker). Такой работник как юнит не воюет:
+        /// за башню стреляет сама башня (TickTowers).
+        /// </summary>
+        private bool IsHiddenInside(RuntimeUnit u)
+        {
+            if (u == null || u.IsEnemy || u.homeBuildingId < 0) return false;
+            if (!_reg.buildings.TryGetValue(u.homeBuildingId, out var b) || b == null || !b.IsAlive) return false;
+            return b.HidesWorker(u);
+        }
+
+        /// <summary>
+        /// Ред. 40: боец назначен в башню — он работник башни с attackRequiresWorker.
+        /// </summary>
+        private bool IsTowerPost(RuntimeUnit u)
+        {
+            if (u == null || u.homeBuildingId < 0) return false;
+            if (!_reg.buildings.TryGetValue(u.homeBuildingId, out var b) || b == null || !b.IsAlive) return false;
+            if (b.cfg == null || !b.cfg.attackRequiresWorker) return false;
+
+            return b.workerId == u.id;
+        }
+
+        /// <summary>
+        /// Ред. 41: враг на пути к башне. Маршрут строится без учёта занятости, а пройти
+        /// сквозь вражеского юнита нельзя (Pathfinder.CanEnter) — если следующий шаг
+        /// маршрута занят врагом, боец на пути к посту вступает в бой.
+        /// </summary>
+        private bool EnemyOnTowerPath(RuntimeUnit u)
+        {
+            if (u == null || u.homeBuildingId < 0) return false;
+            if (!_reg.buildings.TryGetValue(u.homeBuildingId, out var b) || b == null || !b.IsAlive) return false;
+            if (u.cell.x == b.cell.x && u.cell.y == b.cell.y) return false;
+            if (_reg.map == null) return false;
+
+            if (!Pathfinder.TryNextStepFor(_reg, u, u.cell, b.cell, out var step)) return false;
+
+            var tile = _reg.map.Get(step);
+            if (tile.unitId < 0) return false;
+
+            return _reg.units.TryGetValue(tile.unitId, out var other)
+                   && other != null && !other.IsDead && other.IsEnemy;
+        }
+
         private bool IsThreatNearby(RuntimeUnit u)
         {
             int range = Math.Max(1, u.cfg.visionRange);
@@ -260,6 +319,11 @@ namespace Game.Combat
             {
                 if (e.IsEnemy == attacker.IsEnemy) continue;
                 if (e.IsDead) continue;
+
+                // Ред. 43: скрытый в здании работник (BuildingConfig.hideWorkerInside) врагу
+                // не цель — он внутри. Дозорный в башне врагу не виден: враг ломает саму
+                // башню (здание-преграду, AiSystem.AttackBuilding), урон идёт только ей.
+                if (attacker.IsEnemy && IsHiddenInside(e)) continue;
 
                 // Ополчение защищает базу, а не гоняется за врагом по всей карте.
                 if (defendBase && MapRules.Distance(e.cell, hall.cell) > range) continue;

@@ -1,0 +1,883 @@
+fileFormatVersion: 2
+guid: ec53a7bbd49303548a091e038b5fbe3f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2911814205089005158
+    second: _farm_0
+  - first:
+      213: 7661681303683474816
+    second: _farm_1
+  - first:
+      213: 2867934386029432303
+    second: _farm_2
+  - first:
+      213: 1369070570820279723
+    second: _farm_3
+  - first:
+      213: 5793151188321288200
+    second: _farm_4
+  - first:
+      213: 7182827717302129915
+    second: _farm_5
+  - first:
+      213: 6612859933090094507
+    second: _farm_6
+  - first:
+      213: 5017551710261924600
+    second: _farm_7
+  - first:
+      213: -6340353370694953085
+    second: _farm_8
+  - first:
+      213: -922340433599494057
+    second: _farm_9
+  - first:
+      213: 6133319218493774783
+    second: _farm_10
+  - first:
+      213: -5679330800428674753
+    second: _farm_11
+  - first:
+      213: 4545395033022383911
+    second: _farm_12
+  - first:
+      213: -7364821903483353936
+    second: _farm_13
+  - first:
+      213: -5177364698798489825
+    second: _farm_14
+  - first:
+      213: -1504293196192073715
+    second: _farm_15
+  - first:
+      213: 2026084503436826838
+    second: _farm_16
+  - first:
+      213: -6182163662438106940
+    second: _farm_17
+  - first:
+      213: 3497092080321762731
+    second: _farm_18
+  - first:
+      213: -4371159732055818162
+    second: _farm_19
+  - first:
+      213: -2052876382468052735
+    second: _farm_20
+  - first:
+      213: 621023722862742193
+    second: _farm_21
+  - first:
+      213: -633857383961343646
+    second: _farm_22
+  - first:
+      213: 1778747242606332379
+    second: _farm_23
+  - first:
+      213: -1176241587058596508
+    second: _farm_24
+  - first:
+      213: 2914015085432524475
+    second: _farm_25
+  - first:
+      213: 5950060456511883572
+    second: _farm_26
+  - first:
+      213: -2903196903411539281
+    second: _farm_27
+  - first:
+      213: 4864125201332282627
+    second: _farm_28
+  - first:
+      213: -5451964728441361044
+    second: _farm_29
+  - first:
+      213: -6033580170082280777
+    second: _farm_30
+  - first:
+      213: 417178358958835000
+    second: _farm_31
+  - first:
+      213: 2421925910821060642
+    second: _farm_32
+  - first:
+      213: -2919283913250562096
+    second: _farm_33
+  - first:
+      213: 5066247175069326081
+    second: _farm_34
+  - first:
+      213: 6275792696619513377
+    second: _farm_35
+  - first:
+      213: -4114228006532366140
+    second: _farm_36
+  - first:
+      213: 492212153017773988
+    second: _farm_37
+  - first:
+      213: -6434969165228991692
+    second: _farm_38
+  - first:
+      213: -6070597339903845723
+    second: _farm_39
+  - first:
+      213: 7507937438307729275
+    second: _farm_40
+  - first:
+      213: -2688021093746834799
+    second: _farm_41
+  - first:
+      213: 8938667855734045358
+    second: _farm_42
+  - first:
+      213: 3459119928236932026
+    second: _farm_43
+  - first:
+      213: -7337231437690042831
+    second: _farm_44
+  - first:
+      213: -8210401199082311756
+    second: _farm_45
+  - first:
+      213: -6355117131741653738
+    second: _farm_46
+  - first:
+      213: 8945264449397465183
+    second: _farm_47
+  - first:
+      213: 2738109966291885838
+    second: _farm_48
+  - first:
+      213: 183358302893818698
+    second: _farm_49
+  - first:
+      213: -6847199479321198454
+    second: _farm_50
+  - first:
+      213: -3637534745676974316
+    second: _farm_51
+  - first:
+      213: -6690627404487837010
+    second: _farm_52
+  - first:
+      213: -4233106530570581444
+    second: _farm_53
+  - first:
+      213: -4769540063922465581
+    second: _farm_54
+  - first:
+      213: 1431554074230552547
+    second: _farm_55
+  - first:
+      213: -8676404774265641784
+    second: _farm_56
+  - first:
+      213: -9080089880000213381
+    second: _farm_57
+  - first:
+      213: 6663712318232936865
+    second: _farm_58
+  - first:
+      213: 5446291573253280124
+    second: _farm_59
+  - first:
+      213: -763348244449249615
+    second: _farm_60
+  - first:
+      213: -6327759135406859269
+    second: _farm_61
+  - first:
+      213: -4547960389562789946
+    second: _farm_62
+  - first:
+      213: 8551505402172967920
+    second: _farm_63
+  - first:
+      213: 1629663843518314224
+    second: _farm_64
+  - first:
+      213: -1885455031676932925
+    second: _farm_65
+  - first:
+      213: -3004586693295723343
+    second: _farm_66
+  - first:
+      213: 1833393623441732281
+    second: _farm_67
+  - first:
+      213: -3116533742545385230
+    second: _farm_68
+  - first:
+      213: 5839688594743566617
+    second: _farm_69
+  - first:
+      213: -9081389878986287490
+    second: _farm_70
+  - first:
+      213: -3936554049617695804
+    second: _farm_71
+  - first:
+      213: -6319502627707900083
+    second: _farm_72
+  - first:
+      213: 485510712472877939
+    second: _farm_73
+  - first:
+      213: 6003527676079426818
+    second: _farm_74
+  - first:
+      213: -1173548184451454927
+    second: _farm_75
+  - first:
+      213: -6980158286107801738
+    second: _farm_76
+  - first:
+      213: 1650570323096807496
+    second: _farm_77
+  - first:
+      213: -3785824714772662075
+    second: _farm_78
+  - first:
+      213: 2967860011864270372
+    second: _farm_79
+  - first:
+      213: 5841105292415009968
+    second: _farm_80
+  - first:
+      213: 2196456885428109493
+    second: _farm_81
+  - first:
+      213: 2971107555055819001
+    second: _farm_82
+  - first:
+      213: -5769710436658934664
+    second: _farm_83
+  - first:
+      213: -5834934817554272132
+    second: _farm_84
+  - first:
+      213: 5003839895438619960
+    second: _farm_85
+  - first:
+      213: 5301656887402785943
+    second: _farm_86
+  - first:
+      213: -1337105810899531543
+    second: _farm_87
+  - first:
+      213: -1363246036887068809
+    second: _farm_88
+  - first:
+      213: -2751137987688080150
+    second: _farm_89
+  - first:
+      213: -5303877267954308484
+    second: _farm_90
+  - first:
+      213: -8797832006468203504
+    second: _farm_91
+  - first:
+      213: 2911014273315412246
+    second: _farm_92
+  - first:
+      213: 8904565444118401792
+    second: _farm_93
+  - first:
+      213: 4829168161920079715
+    second: _farm_94
+  - first:
+      213: 2207469553262992141
+    second: _farm_95
+  - first:
+      213: -4463202608650135200
+    second: _farm_96
+  - first:
+      213: 6019297784805003361
+    second: _farm_97
+  - first:
+      213: 6371375506418553213
+    second: _farm_98
+  - first:
+      213: -8288673692489269588
+    second: _farm_99
+  - first:
+      213: -5908752512595025137
+    second: _farm_100
+  - first:
+      213: 1105797127813382313
+    second: _farm_101
+  - first:
+      213: -5039761197110336412
+    second: _farm_102
+  - first:
+      213: 8420269118909950620
+    second: _farm_103
+  - first:
+      213: -8188510416322192062
+    second: _farm_104
+  - first:
+      213: -5611467926972556186
+    second: _farm_105
+  - first:
+      213: -8058703318187724437
+    second: _farm_106
+  - first:
+      213: 8054280464004491097
+    second: _farm_107
+  - first:
+      213: -3853674343178951291
+    second: _farm_108
+  - first:
+      213: -8908775164952833386
+    second: _farm_109
+  - first:
+      213: -7357248527293503597
+    second: _farm_110
+  - first:
+      213: -6079353575094304540
+    second: _farm_111
+  - first:
+      213: -6554588147906432382
+    second: _farm_112
+  - first:
+      213: -5874401275334486297
+    second: _farm_113
+  - first:
+      213: 7344567942021880130
+    second: _farm_114
+  - first:
+      213: -3276856570389765270
+    second: _farm_115
+  - first:
+      213: 7611219977427872901
+    second: _farm_116
+  - first:
+      213: -702304513873098009
+    second: _farm_117
+  - first:
+      213: -6246930040843731118
+    second: _farm_118
+  - first:
+      213: -8818565475752939893
+    second: _farm_119
+  - first:
+      213: -2923313836897459957
+    second: _farm_120
+  - first:
+      213: -616547039561755950
+    second: _farm_121
+  - first:
+      213: 6168429668982774785
+    second: _farm_122
+  - first:
+      213: -1328610054346425667
+    second: _farm_123
+  - first:
+      213: 3277383269983534009
+    second: _farm_124
+  - first:
+      213: -5127888177915031103
+    second: _farm_125
+  - first:
+      213: -2964030813383145048
+    second: _farm_126
+  - first:
+      213: -7784018539440701010
+    second: _farm_127
+  - first:
+      213: -59481261553058142
+    second: _farm_128
+  - first:
+      213: 8253130192545194710
+    second: _farm_129
+  - first:
+      213: 930113378059418118
+    second: _farm_130
+  - first:
+      213: 4842349728829835972
+    second: _farm_131
+  - first:
+      213: -1665998778157242005
+    second: _farm_132
+  - first:
+      213: -1985124702294214652
+    second: _farm_133
+  - first:
+      213: -4739972643983973036
+    second: _farm_134
+  - first:
+      213: 7292859813887701385
+    second: _farm_135
+  - first:
+      213: -6735377798613079330
+    second: _farm_136
+  - first:
+      213: 7595832825883894001
+    second: _farm_137
+  - first:
+      213: -1910196952034426475
+    second: _farm_138
+  - first:
+      213: -5409447381556005749
+    second: _farm_139
+  - first:
+      213: -7600005750438584808
+    second: _farm_140
+  - first:
+      213: 4895981320940057515
+    second: _farm_141
+  - first:
+      213: -6581209504796125669
+    second: _farm_142
+  - first:
+      213: 3633456284601278556
+    second: _farm_143
+  - first:
+      213: -28911953881908696
+    second: _farm_144
+  - first:
+      213: 418152725376797207
+    second: _farm_145
+  - first:
+      213: 2197588648733817253
+    second: _farm_146
+  - first:
+      213: 8223920376036887763
+    second: _farm_147
+  - first:
+      213: -7401274215851527088
+    second: _farm_148
+  - first:
+      213: 3680140338745834329
+    second: _farm_149
+  - first:
+      213: -2252165533186936007
+    second: _farm_150
+  - first:
+      213: 3389298887112884530
+    second: _farm_151
+  - first:
+      213: 3428142789828274424
+    second: _farm_152
+  - first:
+      213: 5291879531563896832
+    second: _farm_153
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _farm_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91cbbd68682797d0800000000000000
+      internalID: -2911814205089005158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0852e486d82c35a60800000000000000
+      internalID: 7661681303683474816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed896e0123fcc720800000000000000
+      internalID: 2867934386029432303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad1f263e6aeff210800000000000000
+      internalID: 1369070570820279723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800c506ff48656050800000000000000
+      internalID: 5793151188321288200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf49f9ca0c78ea360800000000000000
+      internalID: 7182827717302129915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad9f3d921995cb50800000000000000
+      internalID: 6612859933090094507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2d05442bce1a540800000000000000
+      internalID: 5017551710261924600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387d645b33a8208a0800000000000000
+      internalID: -6340353370694953085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758825d23403333f0800000000000000
+      internalID: -922340433599494057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbd560655ded1550800000000000000
+      internalID: 6133319218493774783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _farm_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3193863ab6fe21b0800000000000000
+      internalID: -5679330800428674753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d1832a5453313c3418c2adfa1413f65f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":400.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _farm_0: -2911814205089005158
+      _farm_1: 7661681303683474816
+      _farm_10: 6133319218493774783
+      _farm_11: -5679330800428674753
+      _farm_2: 2867934386029432303
+      _farm_3: 1369070570820279723
+      _farm_4: 5793151188321288200
+      _farm_5: 7182827717302129915
+      _farm_6: 6612859933090094507
+      _farm_7: 5017551710261924600
+      _farm_8: -6340353370694953085
+      _farm_9: -922340433599494057
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

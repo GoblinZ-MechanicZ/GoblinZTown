@@ -30,6 +30,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fc7de3fed17f96e4b99c38dd4fca1f61, type: 2}
   - {fileID: 11400000, guid: 6df55bc463d36de4ab42c025c903a74f, type: 2}
   - {fileID: 11400000, guid: df56b2ee45fe9a24ebecc25e2b17d23f, type: 2}
+  - {fileID: 11400000, guid: 9e9f90c7eb7fe5c47ba38de006154e6a, type: 2}
   biomes:
   - {fileID: 11400000, guid: 983bc13a1d03f3042a7256c492c0249c, type: 2}
   - {fileID: 11400000, guid: 79ed6cb3f062e5a4a8f45b5262fe008d, type: 2}
@@ -39,8 +40,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e5cbd5699f01bad49ab97335cd723b35, type: 2}
   roadSpriteConfig: {fileID: 11400000, guid: 435288a166c8936449cc9ac2d8491339, type: 2}
   hudConfig: {fileID: 11400000, guid: c352aff50efbd304d9d8fd843baeba54, type: 2}
+  soundConfig: {fileID: 0}
   professions:
   - {fileID: 11400000, guid: 76c705b9a30648c4fa9587cccd4a49de, type: 2}
   - {fileID: 11400000, guid: c02528bfaa5df834082f1954b0adcc61, type: 2}
   - {fileID: 11400000, guid: 714c4edc324f2ae4dad63ade0d0f7888, type: 2}
+  - {fileID: 11400000, guid: 3dbdb843ab6ac5842b1ac7adb98424a2, type: 2}
   enemyProfession: {fileID: 11400000, guid: 1fefe6e5ab5f8824ca260e74fc6096d4, type: 2}

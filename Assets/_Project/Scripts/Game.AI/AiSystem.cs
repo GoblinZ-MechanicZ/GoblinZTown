@@ -285,6 +285,13 @@ namespace Game.AI
                 && u.cell.x == home.cell.x && u.cell.y == home.cell.y)
                 return false;
 
+            // Ред. 40: назначение в башню не прерывается — лут по дороге на пост не подбираем.
+            if (u.homeBuildingId >= 0
+                && _reg.buildings.TryGetValue(u.homeBuildingId, out var post)
+                && post != null && post.IsAlive && post.cfg.attackRequiresWorker
+                && post.workerId == u.id)
+                return false;
+
             return true;
         }
 

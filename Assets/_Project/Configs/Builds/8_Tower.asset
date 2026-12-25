@@ -36,6 +36,7 @@ MonoBehaviour:
   maxStock: 50
   hasWorkerProfession: 1
   workerProfession: 2
+  hideWorkerInside: 1
   hasGatherResource: 0
   gatherResource: 0
   hasMaxResourceRange: 0

@@ -42,5 +42,21 @@ namespace Game.Entities
         public bool CanStore(ResourceId r) => cfg.hasProducedResource
                                               && cfg.producedResource == r
                                               && cfg.productionMode != ProductionMode.Timer;
+
+        /// <summary>
+        /// Ред. 40: BuildingConfig.hideWorkerInside — работник скрыт в здании: стоит на его
+        /// клетке и работает по заявке здания (Working; дозорный в башне — Assigned, он
+        /// в клетке башни не доходит до Arrive). Ремонт — внешнее воздействие, не скрывается.
+        /// </summary>
+        public bool HidesWorker(RuntimeUnit u)
+        {
+            if (u == null || u.IsDead || cfg == null || !cfg.hideWorkerInside) return false;
+            if (!IsAlive || workerId != u.id) return false;
+            if (u.cell.x != cell.x || u.cell.y != cell.y) return false;
+            if (u.state == UnitState.Repairing) return false;
+
+            return u.state == UnitState.Working
+                   || (cfg.attackRequiresWorker && u.state == UnitState.Assigned);
+        }
     }
 }

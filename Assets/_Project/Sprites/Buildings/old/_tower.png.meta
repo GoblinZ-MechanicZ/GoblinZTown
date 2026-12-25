@@ -1,0 +1,691 @@
+fileFormatVersion: 2
+guid: b7923a6a43be1d646a874632dc9f2aa0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3611531718464509908
+    second: _tower_0
+  - first:
+      213: 8200385972143872304
+    second: _tower_1
+  - first:
+      213: -7455403617967341785
+    second: _tower_2
+  - first:
+      213: 2486425371659114630
+    second: _tower_3
+  - first:
+      213: -8906228679602975235
+    second: _tower_4
+  - first:
+      213: 4534491078037837547
+    second: _tower_5
+  - first:
+      213: 4570036001310368939
+    second: _tower_6
+  - first:
+      213: 8787714322185146076
+    second: _tower_7
+  - first:
+      213: 3669544736673325411
+    second: _tower_8
+  - first:
+      213: 3747110137165728821
+    second: _tower_9
+  - first:
+      213: -6679126874773465041
+    second: _tower_10
+  - first:
+      213: 6448965533000683802
+    second: _tower_11
+  - first:
+      213: -8541619827450245388
+    second: _tower_12
+  - first:
+      213: 6144548628697949308
+    second: _tower_13
+  - first:
+      213: -7050810656161027738
+    second: _tower_14
+  - first:
+      213: 5500336565395361302
+    second: _tower_15
+  - first:
+      213: -2169900174097792475
+    second: _tower_16
+  - first:
+      213: 873368542804367837
+    second: _tower_17
+  - first:
+      213: 5591207725465596640
+    second: _tower_18
+  - first:
+      213: 9036669151290373810
+    second: _tower_19
+  - first:
+      213: -2160239433844768121
+    second: _tower_20
+  - first:
+      213: -8198810550547671681
+    second: _tower_21
+  - first:
+      213: 595001357723269274
+    second: _tower_22
+  - first:
+      213: -4830047311315052199
+    second: _tower_23
+  - first:
+      213: -6728683090810211896
+    second: _tower_24
+  - first:
+      213: 9168675586152662680
+    second: _tower_25
+  - first:
+      213: 7278742961357702807
+    second: _tower_26
+  - first:
+      213: 5405585551868006931
+    second: _tower_27
+  - first:
+      213: 113671550521479384
+    second: _tower_28
+  - first:
+      213: -6503687165546253816
+    second: _tower_29
+  - first:
+      213: 4083151190543431482
+    second: _tower_30
+  - first:
+      213: -135371322126348638
+    second: _tower_31
+  - first:
+      213: 1691367093066773914
+    second: _tower_32
+  - first:
+      213: -8226515131939869836
+    second: _tower_33
+  - first:
+      213: -7363171622183686280
+    second: _tower_34
+  - first:
+      213: -8180063925598218492
+    second: _tower_35
+  - first:
+      213: -130464001284632817
+    second: _tower_36
+  - first:
+      213: -1813445677499157864
+    second: _tower_37
+  - first:
+      213: -8066942095928831683
+    second: _tower_38
+  - first:
+      213: -3903514381857452393
+    second: _tower_39
+  - first:
+      213: 1920891471833278651
+    second: _tower_40
+  - first:
+      213: -1455559746905365312
+    second: _tower_41
+  - first:
+      213: 7732923269539681088
+    second: _tower_42
+  - first:
+      213: 5766173630271386538
+    second: _tower_43
+  - first:
+      213: -3364073209039348732
+    second: _tower_44
+  - first:
+      213: 1357885641026852548
+    second: _tower_45
+  - first:
+      213: -4530419607380849090
+    second: _tower_46
+  - first:
+      213: -5083981252127977504
+    second: _tower_47
+  - first:
+      213: 1015752861792747584
+    second: _tower_48
+  - first:
+      213: -9120311359597129313
+    second: _tower_49
+  - first:
+      213: -6409950193924042684
+    second: _tower_50
+  - first:
+      213: 8427575092389325103
+    second: _tower_51
+  - first:
+      213: 4016920770585090533
+    second: _tower_52
+  - first:
+      213: 7615449075305705086
+    second: _tower_53
+  - first:
+      213: -7063758610221257335
+    second: _tower_54
+  - first:
+      213: -8772345876880170377
+    second: _tower_55
+  - first:
+      213: -750552560862398349
+    second: _tower_56
+  - first:
+      213: -8675490990756406356
+    second: _tower_57
+  - first:
+      213: 6484190379420264702
+    second: _tower_58
+  - first:
+      213: -8432662150459910700
+    second: _tower_59
+  - first:
+      213: -8384380876838864642
+    second: _tower_60
+  - first:
+      213: 7426500071812949048
+    second: _tower_61
+  - first:
+      213: 7971437259525411260
+    second: _tower_62
+  - first:
+      213: -9139945368397538562
+    second: _tower_63
+  - first:
+      213: -4440442477237293738
+    second: _tower_64
+  - first:
+      213: 8262035638148753748
+    second: _tower_65
+  - first:
+      213: -3069278553953817871
+    second: _tower_66
+  - first:
+      213: -4371491252745475554
+    second: _tower_67
+  - first:
+      213: -427885541700759000
+    second: _tower_68
+  - first:
+      213: -5678438725863002743
+    second: _tower_69
+  - first:
+      213: -4535638424307320452
+    second: _tower_70
+  - first:
+      213: -7458079171034019807
+    second: _tower_71
+  - first:
+      213: 5153433533934361160
+    second: _tower_72
+  - first:
+      213: -5884994347071309642
+    second: _tower_73
+  - first:
+      213: 5268599408610737266
+    second: _tower_74
+  - first:
+      213: 8494045716608772136
+    second: _tower_75
+  - first:
+      213: -6510951788167693814
+    second: _tower_76
+  - first:
+      213: 6034527887151483417
+    second: _tower_77
+  - first:
+      213: 2810531362593867264
+    second: _tower_78
+  - first:
+      213: -4161611132354889688
+    second: _tower_79
+  - first:
+      213: 4265943068890880622
+    second: _tower_80
+  - first:
+      213: 8738700249324104111
+    second: _tower_81
+  - first:
+      213: -9148198336540857971
+    second: _tower_82
+  - first:
+      213: 279316243746853270
+    second: _tower_83
+  - first:
+      213: 7980556747279693304
+    second: _tower_84
+  - first:
+      213: -8742342314079993237
+    second: _tower_85
+  - first:
+      213: -3416472512274201289
+    second: _tower_86
+  - first:
+      213: 8117385124492796561
+    second: _tower_87
+  - first:
+      213: 5950791675599678629
+    second: _tower_88
+  - first:
+      213: 1459817855367665729
+    second: _tower_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _tower_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28edd9690341edc0800000000000000
+      internalID: -3611531718464509908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0395bba189f9dc170800000000000000
+      internalID: 8200385972143872304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ff4ede8e5198890800000000000000
+      internalID: -7455403617967341785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688924ea3be818220800000000000000
+      internalID: 2486425371659114630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd4edff338b66480800000000000000
+      internalID: -8906228679602975235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be69f975c9fbdee30800000000000000
+      internalID: 4534491078037837547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4e9d4b7870c6f30800000000000000
+      internalID: 4570036001310368939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde4571ed9b34f970800000000000000
+      internalID: 8787714322185146076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36161d4fe77dce230800000000000000
+      internalID: 3669544736673325411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c470411d8600430800000000000000
+      internalID: 3747110137165728821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28dc53be79fe43a0800000000000000
+      internalID: -6679126874773465041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _tower_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a115e33fbf35f7950800000000000000
+      internalID: 6448965533000683802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd63eae8c1a41bf46af8ea73aad04de8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":400.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _tower_0: -3611531718464509908
+      _tower_1: 8200385972143872304
+      _tower_10: -6679126874773465041
+      _tower_11: 6448965533000683802
+      _tower_2: -7455403617967341785
+      _tower_3: 2486425371659114630
+      _tower_4: -8906228679602975235
+      _tower_5: 4534491078037837547
+      _tower_6: 4570036001310368939
+      _tower_7: 8787714322185146076
+      _tower_8: 3669544736673325411
+      _tower_9: 3747110137165728821
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Config;
 using Game.Contracts;
 
 namespace Game.Entities
@@ -32,10 +33,15 @@ namespace Game.Entities
             _bus = bus;
         }
 
-        public RuntimeUnit Spawn(ProfessionId prof, GridPos cell, bool enemy = false, int homeBuildingId = -1)
+        public RuntimeUnit Spawn(ProfessionId prof, GridPos cell, bool enemy = false, int homeBuildingId = -1,
+            ProfessionConfig statsOverride = null)
         {
             // Каждая профессия берёт свой конфиг (раньше все получали один professionConfig).
-            var cfg = enemy ? _reg.EnemyProfession : _reg.ProfessionOf(prof);
+            // Ред. 38: у варианта врага из RuleConfig.enemyVariants свои характеристики;
+            // пусто — общий вражеский профиль ConfigRoot.enemyProfession, как раньше.
+            var cfg = enemy
+                ? (statsOverride != null ? statsOverride : _reg.EnemyProfession)
+                : _reg.ProfessionOf(prof);
 
             var u = new RuntimeUnit
             {

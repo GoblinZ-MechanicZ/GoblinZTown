@@ -897,20 +897,61 @@ namespace Game.MapView
             {
                 _buildingViews.Remove(id);
 
-                // §8.5: состояние «разрушено» показывается 0.5 с, затем объект исчезает.
-                var destroyedSprite = BuildingSpriteFor(v.configId, BuildingState.Destroyed);
-                if (destroyedSprite != null)
+                // Ред. 44: кадры разрушения из BuildingAnimationLibrary (BuildingAnimationSet.destroyed)
+                // проигрываются один раз, после последнего кадра объект исчезает.
+                var set = buildingAnimations != null ? buildingAnimations.Find(v.configId) : null;
+                var destroyedFrames = set != null && set.HasDestroyedFrames
+                    ? set.RawFrames(BuildingState.Destroyed)
+                    : null;
+
+                if (destroyedFrames != null && destroyedFrames.Length > 0)
                 {
-                    ApplyBuildingSprite(v, destroyedSprite);
-                    StartCoroutine(RemoveAfter(v, 0.5f));
+                    v.Stop();   // статичный спрайт больше не нужен — кадрами ведём сами
+                    StartCoroutine(PlayDestroyedThenRemove(v, destroyedFrames, set.fps, cell));
                 }
                 else
                 {
-                    Destroy(v.gameObject);
+                    // §8.5: состояние «разрушено» показывается 0.5 с, затем объект исчезает.
+                    var destroyedSprite = BuildingSpriteFor(v.configId, BuildingState.Destroyed);
+                    if (destroyedSprite != null)
+                    {
+                        ApplyBuildingSprite(v, destroyedSprite);
+                        StartCoroutine(RemoveAfter(v, 0.5f));
+                    }
+                    else
+                    {
+                        Destroy(v.gameObject);
+                    }
                 }
             }
 
             RefreshTile(cell.x, cell.y);
+        }
+
+        /// <summary>
+        /// Ред. 44: анимация разрушения здания. Кадры показываются по одному в темпе set.fps;
+        /// на начало каждого кадра — событие звука (как в TickBuildingAnimation, состояние
+        /// Destroyed). После последнего кадра объект удаляется.
+        /// </summary>
+        private IEnumerator PlayDestroyedThenRemove(BuildingView view, Sprite[] frames, float fps, GridPos cell)
+        {
+            if (view == null || frames == null || frames.Length == 0) yield break;
+
+            int configId = view.configId;
+            float frameTime = 1f / Mathf.Max(0.01f, fps);
+
+            for (int i = 0; i < frames.Length; i++)
+            {
+                if (view == null) yield break;
+
+                if (frames[i] != null) ApplyBuildingSprite(view, frames[i]);
+
+                _bus?.PublishBuildingAnimationFrame(configId, BuildingState.Destroyed, i, cell);
+
+                yield return new WaitForSeconds(frameTime);
+            }
+
+            if (view != null) Destroy(view.gameObject);
         }
 
         private IEnumerator RemoveAfter(BuildingView view, float seconds)
@@ -980,6 +1021,7 @@ namespace Game.MapView
                 if (v.dying)
                 {
                     v.Tick(dt);
+                    v.renderer.enabled = true;   // ред. 40: скрытого работника его смерть снова показывает
                     if (v.deathDone) _removeUnits.Add(pair.Key);
                     continue;
                 }
@@ -1046,6 +1088,9 @@ namespace Game.MapView
                 v.renderer.sortingOrder = SortingOrderAt(v.transform.position, LayerUnit);
 
                 PlayUnitAnimation(v, u, moving, dt);
+
+                // Ред. 40: BuildingConfig.hideWorkerInside — работника внутри здания не рисуем.
+                v.renderer.enabled = !IsWorkerHiddenInside(u);
             }
 
             if (_removeUnits.Count > 0)
@@ -1151,6 +1196,17 @@ namespace Game.MapView
             if (delta.x >= 0f && delta.y < 0f) return UnitFacing.RightDown;
             if (delta.x < 0f && delta.y < 0f) return UnitFacing.LeftDown;
             return UnitFacing.LeftUp;
+        }
+
+        /// <summary>
+        /// Ред. 40: работника не видно, пока он работает в здании — правило в
+        /// RuntimeBuilding.HidesWorker (то же условие использует CombatSystem).
+        /// </summary>
+        private bool IsWorkerHiddenInside(RuntimeUnit u)
+        {
+            if (u == null || u.IsDead || u.homeBuildingId < 0) return false;
+            if (_reg == null || !_reg.buildings.TryGetValue(u.homeBuildingId, out var b)) return false;
+            return b != null && b.HidesWorker(u);
         }
 
         private void PlayUnitAnimation(UnitView v, RuntimeUnit u, bool moving, float dt)

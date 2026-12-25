@@ -31,6 +31,10 @@ namespace Game.Entities
         /// <summary>Задержка появления лута, секунды (RuleConfig.lootAppearDelay).</summary>
         public float LootAppearDelay = 3f;
 
+        /// <summary>Ред. 43: гибель юнита вместе со зданием (дозорный в разрушенной башне).
+        /// Назначается Bootstrap → CombatSystem.DamageUnit(u, 9999).</summary>
+        public Action<RuntimeUnit> KillUnit;
+
         public BuildingSystem(EntityRegistry reg, IEventBus bus)
         {
             _reg = reg;
@@ -223,7 +227,10 @@ namespace Game.Entities
 
             AssignWorker(b, worker);
             if (_reg.units.TryGetValue(worker, out var u)) u.hasTaskTile = false;
-            SetState(b, BuildingState.InProgress);
+
+            // Ред. 43: башня остаётся Idle, пока дозорный идёт к ней; в InProgress её
+            // переводит Tick, когда дозорный встал на клетку башни. Стрелять раньше она
+            // всё равно не может — выстрел требует дозорного на клетке (TickTowers).
             return true;
         }
 
@@ -248,9 +255,32 @@ namespace Game.Entities
             unit.hasPatrol = false;                 // иначе патрульный не пойдёт к зданию
             unit.seekLoot = false;
             unit.lootTargetId = -1;
+            ReleaseAttentionFlag(unit);
+            SetUnitState(unit, UnitState.Assigned);
+        }
+
+        /// <summary>
+        /// Ред. 40: назначение работника в здание имеет наивысший приоритет — флаг
+        /// «Внимание» с него снимается и освобождается, его возьмёт другой свободный житель.
+        /// Раньше сбрасывался только сам приказ, а flag.workerId оставался — флаг «залипал»
+        /// на ушедшем в здание жителе.
+        /// </summary>
+        private void ReleaseAttentionFlag(RuntimeUnit unit)
+        {
+            if (unit == null) return;
+
+            if (unit.hasAttentionOrder || unit.attentionFlagId >= 0)
+            {
+                var flags = _reg.attentionFlags;
+                for (int i = 0; i < flags.Count; i++)
+                {
+                    var f = flags[i];
+                    if (f != null && f.workerId == unit.id) f.workerId = -1;
+                }
+            }
+
             unit.hasAttentionOrder = false;
             unit.attentionFlagId = -1;
-            SetUnitState(unit, UnitState.Assigned);
         }
 
         public bool TryRepair(int buildingId, out string reason)
@@ -325,8 +355,7 @@ namespace Game.Entities
                 unit.hasTaskTile = false;
                 unit.seekLoot = false;
                 unit.lootTargetId = -1;
-                unit.hasAttentionOrder = false;
-                unit.attentionFlagId = -1;
+                ReleaseAttentionFlag(unit);
                 SetUnitState(unit, UnitState.Repairing);
             }
 
@@ -354,9 +383,21 @@ namespace Game.Entities
                     continue;
                 }
 
+                // Ред. 43: башня встаёт в работу, когда дозорный дошёл до её клетки.
+                if (b.cfg.attackRequiresWorker)
+                {
+                    if (b.state == BuildingState.Idle && b.workerId >= 0
+                        && _reg.units.TryGetValue(b.workerId, out var watch) && watch != null && !watch.IsDead
+                        && watch.cell.x == b.cell.x && watch.cell.y == b.cell.y)
+                    {
+                        SetState(b, BuildingState.InProgress);
+                    }
+
+                    continue;
+                }
+
                 if (b.state != BuildingState.InProgress) continue;
                 if (b.cfg.isWall) continue;
-                if (b.cfg.attackRequiresWorker) continue;
 
                 if (!_reg.units.TryGetValue(b.workerId, out var w) || w.IsDead)
                 {
@@ -505,6 +546,15 @@ namespace Game.Entities
         public void Destroy(RuntimeBuilding b)
         {
             if (b.state == BuildingState.Destroyed) return;
+
+            // Ред. 43: дозорный в разрушенной башне гибнет вместе с ней, сколько бы
+            // хитов у него ни осталось — он внутри и выйти не успевает.
+            if (b.cfg.attackRequiresWorker && b.workerId >= 0
+                && _reg.units.TryGetValue(b.workerId, out var watch) && watch != null && !watch.IsDead
+                && watch.cell.x == b.cell.x && watch.cell.y == b.cell.y)
+            {
+                KillUnit?.Invoke(watch);
+            }
 
             ReleaseOccupant(b, true);
 

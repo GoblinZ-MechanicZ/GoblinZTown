@@ -493,6 +493,8 @@ namespace Game.Bootstrap
             _buildings.OnHarvestOnBuild = (resource, amount) => _pool.AddToStorage(resource, amount);
 
             _economy.OnStarved = u => _combat.DamageUnit(u, 9999);
+            // Ред. 43: дозорный гибнет вместе с разрушенной башней (BuildingSystem.Destroy).
+            _buildings.KillUnit = u => _combat.DamageUnit(u, 9999);
             _combat.OnUnitKilled = _ => { };
             _combat.MoveRequest = (u, cell) => _units.MoveTowards(u, cell);
             _units.OnDelivered = u => _economy.OnWorkerCycleCompleted(u);
@@ -515,8 +517,11 @@ namespace Game.Bootstrap
                 if (u.IsEnemy || u.IsDead) continue;
                 if (u.state != UnitState.Free && u.state != UnitState.Patrolling) continue;
                 if (u.mobilized) continue;   // ополченец не отвлекается на работу
-                if (u.fleeing) continue;     // убегает от врага — не до работы
-                if (u.hasAttentionOrder) continue; // бежит проверять флаг «Внимание»
+                // Ред. 40: назначение свободного работника в здание — наивысший приоритет.
+                // Флаг «Внимание», поиск лута и патруль — свободные поручения: работник их
+                // бросает, а флаг при назначении освобождается (см. BuildingSystem.AssignWorker).
+                // Бегство от врага назначение не отменяет: как только враг уйдёт из виду,
+                // работник пойдёт к зданию.
                 // В башню берётся воин, на посту он становится дозорным (GDD §9.2).
                 if (prof == ProfessionId.Watchman && u.profession != ProfessionId.Warrior) continue;
                 if (prof == ProfessionId.Resident && u.profession != ProfessionId.Resident) continue;

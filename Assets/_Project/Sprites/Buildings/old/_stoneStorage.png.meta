@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: f974de7360d45ce40b54b2b5cdde1855
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1377131314822199262
+    second: _stoneStorage_0
+  - first:
+      213: 2934174274324118300
+    second: _stoneStorage_1
+  - first:
+      213: -618367378619247884
+    second: _stoneStorage_2
+  - first:
+      213: -278835344671189481
+    second: _stoneStorage_3
+  - first:
+      213: 609644168820902309
+    second: _stoneStorage_4
+  - first:
+      213: -5042459230400585560
+    second: _stoneStorage_5
+  - first:
+      213: 3352701090698484521
+    second: _stoneStorage_6
+  - first:
+      213: -672874802335504068
+    second: _stoneStorage_7
+  - first:
+      213: -7191401559902144885
+    second: _stoneStorage_8
+  - first:
+      213: -194589381242583040
+    second: _stoneStorage_9
+  - first:
+      213: 8068743666937332078
+    second: _stoneStorage_10
+  - first:
+      213: 8719969171110412807
+    second: _stoneStorage_11
+  - first:
+      213: -4399997298894866515
+    second: _stoneStorage_12
+  - first:
+      213: 4876248235676796024
+    second: _stoneStorage_13
+  - first:
+      213: 7300278828881744315
+    second: _stoneStorage_14
+  - first:
+      213: 3855415360512711238
+    second: _stoneStorage_15
+  - first:
+      213: 1695000797599620278
+    second: _stoneStorage_16
+  - first:
+      213: 1298549510771093147
+    second: _stoneStorage_17
+  - first:
+      213: -1968752117535505467
+    second: _stoneStorage_18
+  - first:
+      213: -4651827143792770979
+    second: _stoneStorage_19
+  - first:
+      213: -7007187993327712915
+    second: _stoneStorage_20
+  - first:
+      213: 3688467174521073179
+    second: _stoneStorage_21
+  - first:
+      213: 7044030332048400397
+    second: _stoneStorage_22
+  - first:
+      213: -7676122390468476247
+    second: _stoneStorage_23
+  - first:
+      213: 2018981001632456479
+    second: _stoneStorage_24
+  - first:
+      213: 4976507212506604909
+    second: _stoneStorage_25
+  - first:
+      213: 5882882661438515306
+    second: _stoneStorage_26
+  - first:
+      213: -9094518342408655896
+    second: _stoneStorage_27
+  - first:
+      213: -2260698957532612816
+    second: _stoneStorage_28
+  - first:
+      213: 7498579388793639688
+    second: _stoneStorage_29
+  - first:
+      213: -7543496813102132005
+    second: _stoneStorage_30
+  - first:
+      213: -1895533388194305950
+    second: _stoneStorage_31
+  - first:
+      213: 1044377754741352532
+    second: _stoneStorage_32
+  - first:
+      213: 3609750124303955717
+    second: _stoneStorage_33
+  - first:
+      213: -5521651752901510138
+    second: _stoneStorage_34
+  - first:
+      213: 7652401879497869671
+    second: _stoneStorage_35
+  - first:
+      213: -6454342169867958701
+    second: _stoneStorage_36
+  - first:
+      213: 8562612213745406282
+    second: _stoneStorage_37
+  - first:
+      213: -6018848166612099935
+    second: _stoneStorage_38
+  - first:
+      213: -2103956728513248801
+    second: _stoneStorage_39
+  - first:
+      213: -8116507134953769630
+    second: _stoneStorage_40
+  - first:
+      213: -8189113956720596122
+    second: _stoneStorage_41
+  - first:
+      213: -8874824003628259059
+    second: _stoneStorage_42
+  - first:
+      213: -6422626918780534792
+    second: _stoneStorage_43
+  - first:
+      213: 2619183435124362437
+    second: _stoneStorage_44
+  - first:
+      213: -1747869719796986723
+    second: _stoneStorage_45
+  - first:
+      213: -3686147866173942647
+    second: _stoneStorage_46
+  - first:
+      213: 5988963135099923151
+    second: _stoneStorage_47
+  - first:
+      213: 731533700970195645
+    second: _stoneStorage_48
+  - first:
+      213: 2058252203955186111
+    second: _stoneStorage_49
+  - first:
+      213: -3461506389896984153
+    second: _stoneStorage_50
+  - first:
+      213: -3722690771550932437
+    second: _stoneStorage_51
+  - first:
+      213: -3496301026166285131
+    second: _stoneStorage_52
+  - first:
+      213: 5949573257495240486
+    second: _stoneStorage_53
+  - first:
+      213: -8823932164869848802
+    second: _stoneStorage_54
+  - first:
+      213: 2089148083428460463
+    second: _stoneStorage_55
+  - first:
+      213: -5444591545297697181
+    second: _stoneStorage_56
+  - first:
+      213: -2442994566419287680
+    second: _stoneStorage_57
+  - first:
+      213: -2326392948635114529
+    second: _stoneStorage_58
+  - first:
+      213: -6940464730116861982
+    second: _stoneStorage_59
+  - first:
+      213: 1418209032656744537
+    second: _stoneStorage_60
+  - first:
+      213: 1964682231143255926
+    second: _stoneStorage_61
+  - first:
+      213: -6292775583861366549
+    second: _stoneStorage_62
+  - first:
+      213: -5936905416393245526
+    second: _stoneStorage_63
+  - first:
+      213: -6837668675519872262
+    second: _stoneStorage_64
+  - first:
+      213: 2755565354170811482
+    second: _stoneStorage_65
+  - first:
+      213: -366915306046871567
+    second: _stoneStorage_66
+  - first:
+      213: 4320639532675966030
+    second: _stoneStorage_67
+  - first:
+      213: -6303745100650009506
+    second: _stoneStorage_68
+  - first:
+      213: 3364776009689844164
+    second: _stoneStorage_69
+  - first:
+      213: 8779065449829881927
+    second: _stoneStorage_70
+  - first:
+      213: 7902755479686629846
+    second: _stoneStorage_71
+  - first:
+      213: 8407917243320412772
+    second: _stoneStorage_72
+  - first:
+      213: 3482567639662667272
+    second: _stoneStorage_73
+  - first:
+      213: -3758385667204400551
+    second: _stoneStorage_74
+  - first:
+      213: 3692228520133867431
+    second: _stoneStorage_75
+  - first:
+      213: 7729541688947569590
+    second: _stoneStorage_76
+  - first:
+      213: -4648963770120199465
+    second: _stoneStorage_77
+  - first:
+      213: -1826077821621936319
+    second: _stoneStorage_78
+  - first:
+      213: -967489243407802206
+    second: _stoneStorage_79
+  - first:
+      213: 1765816269673058554
+    second: _stoneStorage_80
+  - first:
+      213: 5720698217188153360
+    second: _stoneStorage_81
+  - first:
+      213: 5973398990242088137
+    second: _stoneStorage_82
+  - first:
+      213: 2923461255074403675
+    second: _stoneStorage_83
+  - first:
+      213: 8426071795923892780
+    second: _stoneStorage_84
+  - first:
+      213: 4228295975924359480
+    second: _stoneStorage_85
+  - first:
+      213: -4196513321489678193
+    second: _stoneStorage_86
+  - first:
+      213: 6422989811216394108
+    second: _stoneStorage_87
+  - first:
+      213: 4315719983103588922
+    second: _stoneStorage_88
+  - first:
+      213: -8447883423700748259
+    second: _stoneStorage_89
+  - first:
+      213: 5830099457719435891
+    second: _stoneStorage_90
+  - first:
+      213: 2768461154785968446
+    second: _stoneStorage_91
+  - first:
+      213: -2224666682323545132
+    second: _stoneStorage_92
+  - first:
+      213: 4250131946679477005
+    second: _stoneStorage_93
+  - first:
+      213: -6151637193976606017
+    second: _stoneStorage_94
+  - first:
+      213: -8737821477393900480
+    second: _stoneStorage_95
+  - first:
+      213: 2898695642246230158
+    second: _stoneStorage_96
+  - first:
+      213: 3160258834816929110
+    second: _stoneStorage_97
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _stoneStorage_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228c4f29d5273ece0800000000000000
+      internalID: -1377131314822199262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1bbd22e4f748b820800000000000000
+      internalID: 2934174274324118300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2d5b8352e1b67f0800000000000000
+      internalID: -618367378619247884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716dc0a3bb0612cf0800000000000000
+      internalID: -278835344671189481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a945f93424e57800800000000000000
+      internalID: 609644168820902309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a06599cb06950ab0800000000000000
+      internalID: -5042459230400585560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bd52de0ef278e20800000000000000
+      internalID: 3352701090698484521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c392b7caee779a6f0800000000000000
+      internalID: -672874802335504068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86b7d80262033c90800000000000000
+      internalID: -7191401559902144885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00809fd1dfdac4df0800000000000000
+      internalID: -194589381242583040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e618b737d9fe9ff60800000000000000
+      internalID: 8068743666937332078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _stoneStorage_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702c460c2cd830970800000000000000
+      internalID: 8719969171110412807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a05b0ab45a8043645b0213c637494358
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":400.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _stoneStorage_0: -1377131314822199262
+      _stoneStorage_1: 2934174274324118300
+      _stoneStorage_10: 8068743666937332078
+      _stoneStorage_11: 8719969171110412807
+      _stoneStorage_2: -618367378619247884
+      _stoneStorage_3: -278835344671189481
+      _stoneStorage_4: 609644168820902309
+      _stoneStorage_5: -5042459230400585560
+      _stoneStorage_6: 3352701090698484521
+      _stoneStorage_7: -672874802335504068
+      _stoneStorage_8: -7191401559902144885
+      _stoneStorage_9: -194589381242583040
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

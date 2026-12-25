@@ -41,6 +41,7 @@ MonoBehaviour:
   - {fileID: -1983711027, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   - {fileID: -60890415, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   - {fileID: 1998564988, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
+  - {fileID: -1955269094, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   menuItemFraction: 0.0739
   marginX: 3.1
   marginY: 0

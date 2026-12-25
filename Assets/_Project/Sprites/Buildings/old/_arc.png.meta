@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 2968b2f323bc3e54393e5e76d07d7847
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4670794781998573824
+    second: _arc_0
+  - first:
+      213: -254097737164504288
+    second: _arc_1
+  - first:
+      213: 460033269299283375
+    second: _arc_2
+  - first:
+      213: 3332162411449795196
+    second: _arc_3
+  - first:
+      213: -2817142207790023790
+    second: _arc_4
+  - first:
+      213: -2156853140881851287
+    second: _arc_5
+  - first:
+      213: 4906016326323213665
+    second: _arc_6
+  - first:
+      213: -442824370638101320
+    second: _arc_7
+  - first:
+      213: -2630106763233307290
+    second: _arc_8
+  - first:
+      213: 4541526479923966194
+    second: _arc_9
+  - first:
+      213: -6861862741895539291
+    second: _arc_10
+  - first:
+      213: -5109196475531866876
+    second: _arc_11
+  - first:
+      213: -1197571317976099954
+    second: _arc_12
+  - first:
+      213: -9011345666298698845
+    second: _arc_13
+  - first:
+      213: 7450358367189919607
+    second: _arc_14
+  - first:
+      213: 862308747903773736
+    second: _arc_15
+  - first:
+      213: -6697783535477841820
+    second: _arc_16
+  - first:
+      213: -5068292460130013717
+    second: _arc_17
+  - first:
+      213: 1623840047013033796
+    second: _arc_18
+  - first:
+      213: -511573556917017563
+    second: _arc_19
+  - first:
+      213: 1168360978084647092
+    second: _arc_20
+  - first:
+      213: 1868200711512895562
+    second: _arc_21
+  - first:
+      213: 703616371732069143
+    second: _arc_22
+  - first:
+      213: 1190598715415167507
+    second: _arc_23
+  - first:
+      213: 8943201094763000788
+    second: _arc_24
+  - first:
+      213: 470151659620945350
+    second: _arc_25
+  - first:
+      213: -8296183087075195902
+    second: _arc_26
+  - first:
+      213: -774065487277874949
+    second: _arc_27
+  - first:
+      213: 6265090825737694015
+    second: _arc_28
+  - first:
+      213: 1873684814612733751
+    second: _arc_29
+  - first:
+      213: 7999018559025069311
+    second: _arc_30
+  - first:
+      213: 6002027379263921148
+    second: _arc_31
+  - first:
+      213: -7412732007654482396
+    second: _arc_32
+  - first:
+      213: -509441362111331121
+    second: _arc_33
+  - first:
+      213: -7020023714674091691
+    second: _arc_34
+  - first:
+      213: 4546276848331044533
+    second: _arc_35
+  - first:
+      213: 6807702604507769106
+    second: _arc_36
+  - first:
+      213: 1749326077803751657
+    second: _arc_37
+  - first:
+      213: 674181413894714944
+    second: _arc_38
+  - first:
+      213: 8055380154840343388
+    second: _arc_39
+  - first:
+      213: -5257862430413857616
+    second: _arc_40
+  - first:
+      213: -8116543188316078256
+    second: _arc_41
+  - first:
+      213: 7305514080830277257
+    second: _arc_42
+  - first:
+      213: 888635986464154512
+    second: _arc_43
+  - first:
+      213: 7908649539096817362
+    second: _arc_44
+  - first:
+      213: -5518683946185868095
+    second: _arc_45
+  - first:
+      213: -5871779749756207375
+    second: _arc_46
+  - first:
+      213: 7259921329150327917
+    second: _arc_47
+  - first:
+      213: 6946571297101045067
+    second: _arc_48
+  - first:
+      213: -2889682378282557620
+    second: _arc_49
+  - first:
+      213: -1007170607414039268
+    second: _arc_50
+  - first:
+      213: 5447746320198492874
+    second: _arc_51
+  - first:
+      213: 7792729397021797889
+    second: _arc_52
+  - first:
+      213: -4350171716630609555
+    second: _arc_53
+  - first:
+      213: -3657698726161198225
+    second: _arc_54
+  - first:
+      213: 4982521888322045672
+    second: _arc_55
+  - first:
+      213: 4624782704021619543
+    second: _arc_56
+  - first:
+      213: -4709967293320342905
+    second: _arc_57
+  - first:
+      213: -363438396198325832
+    second: _arc_58
+  - first:
+      213: 7193553741026018534
+    second: _arc_59
+  - first:
+      213: 7546811048016684910
+    second: _arc_60
+  - first:
+      213: -3153760902397583628
+    second: _arc_61
+  - first:
+      213: -3976803708028047723
+    second: _arc_62
+  - first:
+      213: -8650550324198790343
+    second: _arc_63
+  - first:
+      213: -2093499532620469714
+    second: _arc_64
+  - first:
+      213: 7878146153962305380
+    second: _arc_65
+  - first:
+      213: 3081934732234814390
+    second: _arc_66
+  - first:
+      213: -6109704308105271010
+    second: _arc_67
+  - first:
+      213: -4214960447297654109
+    second: _arc_68
+  - first:
+      213: 5742858898055018498
+    second: _arc_69
+  - first:
+      213: -1357366791235477525
+    second: _arc_70
+  - first:
+      213: 6047896703928143193
+    second: _arc_71
+  - first:
+      213: -8316082423207732884
+    second: _arc_72
+  - first:
+      213: -5761863994072530516
+    second: _arc_73
+  - first:
+      213: 3715887688198211314
+    second: _arc_74
+  - first:
+      213: -4123818769741442431
+    second: _arc_75
+  - first:
+      213: -3289446077660265778
+    second: _arc_76
+  - first:
+      213: -1700418746282630947
+    second: _arc_77
+  - first:
+      213: -5197299473101470011
+    second: _arc_78
+  - first:
+      213: 3713293387486119921
+    second: _arc_79
+  - first:
+      213: 3728085559727754461
+    second: _arc_80
+  - first:
+      213: 10097557385202336
+    second: _arc_81
+  - first:
+      213: 3283665553304284418
+    second: _arc_82
+  - first:
+      213: 4099809031042248519
+    second: _arc_83
+  - first:
+      213: 7099295832838719819
+    second: _arc_84
+  - first:
+      213: -455789566817003218
+    second: _arc_85
+  - first:
+      213: 8372406384381978273
+    second: _arc_86
+  - first:
+      213: -6132330625477557273
+    second: _arc_87
+  - first:
+      213: 3189398161700193666
+    second: _arc_88
+  - first:
+      213: 5833641311349885556
+    second: _arc_89
+  - first:
+      213: 5081718689491893917
+    second: _arc_90
+  - first:
+      213: -3891234245403833488
+    second: _arc_91
+  - first:
+      213: 7396147429446930937
+    second: _arc_92
+  - first:
+      213: -7012649423652837553
+    second: _arc_93
+  - first:
+      213: 5590381993184527552
+    second: _arc_94
+  - first:
+      213: 7067467634853898076
+    second: _arc_95
+  - first:
+      213: -8253564537084731287
+    second: _arc_96
+  - first:
+      213: 26936769338469714
+    second: _arc_97
+  - first:
+      213: 3933366948720010583
+    second: _arc_98
+  - first:
+      213: 2319944601985849106
+    second: _arc_99
+  - first:
+      213: 6057008066502223998
+    second: _arc_100
+  - first:
+      213: -7542783865872012258
+    second: _arc_101
+  - first:
+      213: -2538797721354737245
+    second: _arc_102
+  - first:
+      213: 7870466899429791198
+    second: _arc_103
+  - first:
+      213: 5427378907821363545
+    second: _arc_104
+  - first:
+      213: -6200301506291279826
+    second: _arc_105
+  - first:
+      213: -459476289656796217
+    second: _arc_106
+  - first:
+      213: 3959627708798842563
+    second: _arc_107
+  - first:
+      213: 3937975804339196070
+    second: _arc_108
+  - first:
+      213: 3195104713649214972
+    second: _arc_109
+  - first:
+      213: -2258873560124060625
+    second: _arc_110
+  - first:
+      213: 724632205505660422
+    second: _arc_111
+  - first:
+      213: -8116662091261135888
+    second: _arc_112
+  - first:
+      213: -8627863588356209827
+    second: _arc_113
+  - first:
+      213: 25871015855172170
+    second: _arc_114
+  - first:
+      213: 8995535569471628578
+    second: _arc_115
+  - first:
+      213: -9000044486713799216
+    second: _arc_116
+  - first:
+      213: -3552892856104413247
+    second: _arc_117
+  - first:
+      213: 7724682336979548842
+    second: _arc_118
+  - first:
+      213: 2711512857484502697
+    second: _arc_119
+  - first:
+      213: -2803961347317947224
+    second: _arc_120
+  - first:
+      213: 8960136539409347866
+    second: _arc_121
+  - first:
+      213: -4756442411538140054
+    second: _arc_122
+  - first:
+      213: -4466051372767127695
+    second: _arc_123
+  - first:
+      213: -5705237827722814084
+    second: _arc_124
+  - first:
+      213: -2725820210041984977
+    second: _arc_125
+  - first:
+      213: 2976854796116906693
+    second: _arc_126
+  - first:
+      213: -363455968090378209
+    second: _arc_127
+  - first:
+      213: 1079596493270907300
+    second: _arc_128
+  - first:
+      213: 2998160568354455658
+    second: _arc_129
+  - first:
+      213: 6919525405168483803
+    second: _arc_130
+  - first:
+      213: 1865855240771402973
+    second: _arc_131
+  - first:
+      213: -4989493520558845936
+    second: _arc_132
+  - first:
+      213: 2914452554541700454
+    second: _arc_133
+  - first:
+      213: 3996768725008117350
+    second: _arc_134
+  - first:
+      213: 7897016570926337727
+    second: _arc_135
+  - first:
+      213: -1570879505134514526
+    second: _arc_136
+  - first:
+      213: 3306743725251860455
+    second: _arc_137
+  - first:
+      213: 5074603215774478188
+    second: _arc_138
+  - first:
+      213: 6767216087231760761
+    second: _arc_139
+  - first:
+      213: -2299072690563639965
+    second: _arc_140
+  - first:
+      213: -4135637411316701154
+    second: _arc_141
+  - first:
+      213: -1224207411460264192
+    second: _arc_142
+  - first:
+      213: -1950333011015972930
+    second: _arc_143
+  - first:
+      213: 2629837574551969171
+    second: _arc_144
+  - first:
+      213: -1512186586852352886
+    second: _arc_145
+  - first:
+      213: -4778896612124381470
+    second: _arc_146
+  - first:
+      213: -7566561204277896156
+    second: _arc_147
+  - first:
+      213: 8386607271772830225
+    second: _arc_148
+  - first:
+      213: 7188530269515108213
+    second: _arc_149
+  - first:
+      213: -13940228355663250
+    second: _arc_150
+  - first:
+      213: 7949415825854912082
+    second: _arc_151
+  - first:
+      213: -85195903921553982
+    second: _arc_152
+  - first:
+      213: -991449305392486071
+    second: _arc_153
+  - first:
+      213: -3799331179353891933
+    second: _arc_154
+  - first:
+      213: -7509516928430158573
+    second: _arc_155
+  - first:
+      213: -4978563457945059618
+    second: _arc_156
+  - first:
+      213: -3183139587478694661
+    second: _arc_157
+  - first:
+      213: 6943772294684814518
+    second: _arc_158
+  - first:
+      213: 8376523438477309185
+    second: _arc_159
+  - first:
+      213: -8736023153251508752
+    second: _arc_160
+  - first:
+      213: 10658944974034036
+    second: _arc_161
+  - first:
+      213: -5705285341642964032
+    second: _arc_162
+  - first:
+      213: 6828769904688152599
+    second: _arc_163
+  - first:
+      213: 8786486772404832233
+    second: _arc_164
+  - first:
+      213: -5683869558366309643
+    second: _arc_165
+  - first:
+      213: 1997678884798171330
+    second: _arc_166
+  - first:
+      213: -1255437506559980878
+    second: _arc_167
+  - first:
+      213: 8879661860542480598
+    second: _arc_168
+  - first:
+      213: 366364026831857343
+    second: _arc_169
+  - first:
+      213: -272827266518462871
+    second: _arc_170
+  - first:
+      213: 8156817786941452852
+    second: _arc_171
+  - first:
+      213: -1245139180627640524
+    second: _arc_172
+  - first:
+      213: -2870016767646822870
+    second: _arc_173
+  - first:
+      213: -5544370119417697808
+    second: _arc_174
+  - first:
+      213: -4060449434143118839
+    second: _arc_175
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _arc_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 009e5c77b1ff1d040800000000000000
+      internalID: 4670794781998573824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023441e4473497cf0800000000000000
+      internalID: -254097737164504288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5027132dd526600800000000000000
+      internalID: 460033269299283375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72cf540f083e3e20800000000000000
+      internalID: 3332162411449795196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b7aee761087e8d0800000000000000
+      internalID: -2817142207790023790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c3d01fe715112e0800000000000000
+      internalID: -2156853140881851287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16513c80bdba51440800000000000000
+      internalID: 4906016326323213665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4ea32c495cad9f0800000000000000
+      internalID: -442824370638101320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665502075dbff7bd0800000000000000
+      internalID: -2630106763233307290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0f5ed754eb60f30800000000000000
+      internalID: 4541526479923966194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a514d32134c5c0a0800000000000000
+      internalID: -6861862741895539291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _arc_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40dce3c00ec7819b0800000000000000
+      internalID: -5109196475531866876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f28a45a65e31a794cb4fcdc2d16cc3ec
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":400.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _arc_0: 4670794781998573824
+      _arc_1: -254097737164504288
+      _arc_10: -6861862741895539291
+      _arc_11: -5109196475531866876
+      _arc_2: 460033269299283375
+      _arc_3: 3332162411449795196
+      _arc_4: -2817142207790023790
+      _arc_5: -2156853140881851287
+      _arc_6: 4906016326323213665
+      _arc_7: -442824370638101320
+      _arc_8: -2630106763233307290
+      _arc_9: 4541526479923966194
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

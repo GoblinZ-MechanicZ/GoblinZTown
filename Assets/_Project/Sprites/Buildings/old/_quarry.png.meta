@@ -1,0 +1,730 @@
+fileFormatVersion: 2
+guid: fe57c6f580e4dd9408edc604515c04a1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7392775076253113655
+    second: _quarry_0
+  - first:
+      213: -3992329170919775116
+    second: _quarry_1
+  - first:
+      213: 1807662499399101829
+    second: _quarry_2
+  - first:
+      213: 4953239639659441086
+    second: _quarry_3
+  - first:
+      213: -981636033918403269
+    second: _quarry_4
+  - first:
+      213: 9159832240477707399
+    second: _quarry_5
+  - first:
+      213: 2700167399953550667
+    second: _quarry_6
+  - first:
+      213: 7108630102963324781
+    second: _quarry_7
+  - first:
+      213: 8116371738908436061
+    second: _quarry_8
+  - first:
+      213: 5147365350609504465
+    second: _quarry_9
+  - first:
+      213: -3923216552658385559
+    second: _quarry_10
+  - first:
+      213: -1783270771508054005
+    second: _quarry_11
+  - first:
+      213: -6499568606646884776
+    second: _quarry_12
+  - first:
+      213: -5552349544028614259
+    second: _quarry_13
+  - first:
+      213: -2214984969241908864
+    second: _quarry_14
+  - first:
+      213: 9056581023082361038
+    second: _quarry_15
+  - first:
+      213: 587737129203305733
+    second: _quarry_16
+  - first:
+      213: 110352433459531678
+    second: _quarry_17
+  - first:
+      213: 3651343389970191165
+    second: _quarry_18
+  - first:
+      213: -8464837130345564473
+    second: _quarry_19
+  - first:
+      213: -1428612752094442937
+    second: _quarry_20
+  - first:
+      213: -1188477887892211697
+    second: _quarry_21
+  - first:
+      213: -7542803120214251728
+    second: _quarry_22
+  - first:
+      213: -8136371411690124217
+    second: _quarry_23
+  - first:
+      213: -2223852990384051815
+    second: _quarry_24
+  - first:
+      213: -103286905072104742
+    second: _quarry_25
+  - first:
+      213: -9059290712775222592
+    second: _quarry_26
+  - first:
+      213: 8310527558667971120
+    second: _quarry_27
+  - first:
+      213: 1708561543091365162
+    second: _quarry_28
+  - first:
+      213: 7803807252002280188
+    second: _quarry_29
+  - first:
+      213: -1527116921901830860
+    second: _quarry_30
+  - first:
+      213: 6407185792649538865
+    second: _quarry_31
+  - first:
+      213: 4067710258019448467
+    second: _quarry_32
+  - first:
+      213: 7621848804653974274
+    second: _quarry_33
+  - first:
+      213: 46443200429817200
+    second: _quarry_34
+  - first:
+      213: -2053663671654828751
+    second: _quarry_35
+  - first:
+      213: -1375772130876807454
+    second: _quarry_36
+  - first:
+      213: -1889716899394872411
+    second: _quarry_37
+  - first:
+      213: 2379018107921268719
+    second: _quarry_38
+  - first:
+      213: 4965539172458565338
+    second: _quarry_39
+  - first:
+      213: 1993929961512407499
+    second: _quarry_40
+  - first:
+      213: 7114637335807772453
+    second: _quarry_41
+  - first:
+      213: -5058733104879822099
+    second: _quarry_42
+  - first:
+      213: 4378564369297254221
+    second: _quarry_43
+  - first:
+      213: 6263042112876838598
+    second: _quarry_44
+  - first:
+      213: -2518168977234554668
+    second: _quarry_45
+  - first:
+      213: -1197354995633225714
+    second: _quarry_46
+  - first:
+      213: -3246642082400715119
+    second: _quarry_47
+  - first:
+      213: 3572526630226689611
+    second: _quarry_48
+  - first:
+      213: 3036460450642637845
+    second: _quarry_49
+  - first:
+      213: 5520718239071072030
+    second: _quarry_50
+  - first:
+      213: 3293131267915091621
+    second: _quarry_51
+  - first:
+      213: 9100090958116159807
+    second: _quarry_52
+  - first:
+      213: -5207711185249943667
+    second: _quarry_53
+  - first:
+      213: -2037937799609926050
+    second: _quarry_54
+  - first:
+      213: -1266067787841657718
+    second: _quarry_55
+  - first:
+      213: 6853968268011205232
+    second: _quarry_56
+  - first:
+      213: -6544512393160021209
+    second: _quarry_57
+  - first:
+      213: -8480492262905831581
+    second: _quarry_58
+  - first:
+      213: 6820849559091503798
+    second: _quarry_59
+  - first:
+      213: -8554654705166895036
+    second: _quarry_60
+  - first:
+      213: -1556312381488889175
+    second: _quarry_61
+  - first:
+      213: 7468658899656943885
+    second: _quarry_62
+  - first:
+      213: -3770899061254345231
+    second: _quarry_63
+  - first:
+      213: -6864592396762568299
+    second: _quarry_64
+  - first:
+      213: -2242141936889737917
+    second: _quarry_65
+  - first:
+      213: 6489530765247616154
+    second: _quarry_66
+  - first:
+      213: 5059611176419575413
+    second: _quarry_67
+  - first:
+      213: -5991517547028055150
+    second: _quarry_68
+  - first:
+      213: 1425442936521716497
+    second: _quarry_69
+  - first:
+      213: -5478560046206886030
+    second: _quarry_70
+  - first:
+      213: 8792660350996515511
+    second: _quarry_71
+  - first:
+      213: -4910705749193872672
+    second: _quarry_72
+  - first:
+      213: 7929889955705296513
+    second: _quarry_73
+  - first:
+      213: 1842646188345510314
+    second: _quarry_74
+  - first:
+      213: 4817221783499816365
+    second: _quarry_75
+  - first:
+      213: 2042135924789733222
+    second: _quarry_76
+  - first:
+      213: 1694102746377943178
+    second: _quarry_77
+  - first:
+      213: -1136888096295392140
+    second: _quarry_78
+  - first:
+      213: -3369809549008472968
+    second: _quarry_79
+  - first:
+      213: 4816942782365576396
+    second: _quarry_80
+  - first:
+      213: 8289363645533407839
+    second: _quarry_81
+  - first:
+      213: 8770199775543591619
+    second: _quarry_82
+  - first:
+      213: -6175302201847133370
+    second: _quarry_83
+  - first:
+      213: 1582521432286518839
+    second: _quarry_84
+  - first:
+      213: -3627015460749947752
+    second: _quarry_85
+  - first:
+      213: 6943892785114915060
+    second: _quarry_86
+  - first:
+      213: 7373299462348464298
+    second: _quarry_87
+  - first:
+      213: -3151038649536742075
+    second: _quarry_88
+  - first:
+      213: 373900713089028897
+    second: _quarry_89
+  - first:
+      213: 2424359651925461878
+    second: _quarry_90
+  - first:
+      213: 8082579190385144881
+    second: _quarry_91
+  - first:
+      213: -6396720795284345600
+    second: _quarry_92
+  - first:
+      213: 594301390014134821
+    second: _quarry_93
+  - first:
+      213: 2990701769387375877
+    second: _quarry_94
+  - first:
+      213: -7735537093707376
+    second: _quarry_95
+  - first:
+      213: 9214317151959317372
+    second: _quarry_96
+  - first:
+      213: -3432629464022984320
+    second: _quarry_97
+  - first:
+      213: -8327437654225447460
+    second: _quarry_98
+  - first:
+      213: 8565238216305479017
+    second: _quarry_99
+  - first:
+      213: 4406923760801753834
+    second: _quarry_100
+  - first:
+      213: 8038561899652233792
+    second: _quarry_101
+  - first:
+      213: 5472870297413015558
+    second: _quarry_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: _quarry_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2629b9c36976990800000000000000
+      internalID: -7392775076253113655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474a5e475c56898c0800000000000000
+      internalID: -3992329170919775116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1800
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d6a7e377b161910800000000000000
+      internalID: 1807662499399101829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebbe84975317db440800000000000000
+      internalID: 4953239639659441086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3df1936a378062f0800000000000000
+      internalID: -981636033918403269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1200
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c18df44e24e1f70800000000000000
+      internalID: 9159832240477707399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d4254b1fbe87520800000000000000
+      internalID: 2700167399953550667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6707ce5a6de6a260800000000000000
+      internalID: 7108630102963324781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5628aa181523a070800000000000000
+      internalID: 8116371738908436061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8cb34b38d1f6740800000000000000
+      internalID: 5147365350609504465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9654dd9d45fed89c0800000000000000
+      internalID: -3923216552658385559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: _quarry_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08fce57eac8047e0800000000000000
+      internalID: -1783270771508054005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1e90c6b40c56fd74fa0dcd93fb9b8404
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":400.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      _quarry_0: -7392775076253113655
+      _quarry_1: -3992329170919775116
+      _quarry_10: -3923216552658385559
+      _quarry_11: -1783270771508054005
+      _quarry_2: 1807662499399101829
+      _quarry_3: 4953239639659441086
+      _quarry_4: -981636033918403269
+      _quarry_5: 9159832240477707399
+      _quarry_6: 2700167399953550667
+      _quarry_7: 7108630102963324781
+      _quarry_8: 8116371738908436061
+      _quarry_9: 5147365350609504465
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

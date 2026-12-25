@@ -8,6 +8,7 @@ namespace Game.MapView
     /// <summary>
     /// Кадры одного здания по состояниям (ред. 26): покой, работа, повреждение.
     /// Пустой массив — для этого состояния берётся статичный спрайт (BuildingSpriteBinding).
+    /// Ред. 44: ещё и кадры разрушения — проигрываются один раз перед исчезновением здания.
     /// </summary>
     [Serializable]
     public sealed class BuildingAnimationSet
@@ -19,6 +20,9 @@ namespace Game.MapView
         public Sprite[] idle;
         public Sprite[] work;
         public Sprite[] damaged;
+        [Tooltip("Ред. 44: кадры разрушения — проигрываются один раз при гибели/сносе здания, " +
+                 "после последнего кадра объект исчезает. Пусто — прежние 0,5 с статичного спрайта руин.")]
+        public Sprite[] destroyed;
 
         [Tooltip("Кадров в секунду для всех состояний этого здания")]
         public float fps = 4f;
@@ -30,13 +34,14 @@ namespace Game.MapView
             {
                 case BuildingState.InProgress: return work;
                 case BuildingState.Damaged: return damaged;
+                case BuildingState.Destroyed: return destroyed;
                 default: return idle;
             }
         }
 
         /// <summary>
         /// Кадры для показа. Нет кадров у состояния — берём idle (здание живо), кроме «разрушено»:
-        /// у разрушенного кадров нет, показывается статичный спрайт руин.
+        /// у разрушенного берутся только свои кадры (destroyed), иначе — статичный спрайт руин.
         /// </summary>
         public Sprite[] FramesFor(BuildingState state)
         {
@@ -46,7 +51,10 @@ namespace Game.MapView
             return null;
         }
 
-        public bool HasAnyFrames => NonEmpty(idle) || NonEmpty(work) || NonEmpty(damaged);
+        public bool HasAnyFrames => NonEmpty(idle) || NonEmpty(work) || NonEmpty(damaged) || NonEmpty(destroyed);
+
+        /// <summary>Есть ли кадры разрушения (ред. 44).</summary>
+        public bool HasDestroyedFrames => NonEmpty(destroyed);
 
         private static bool NonEmpty(Sprite[] a) => a != null && a.Length > 0;
     }
