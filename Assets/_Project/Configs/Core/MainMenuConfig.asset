@@ -17,7 +17,7 @@ MonoBehaviour:
   buttonBackground: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   buttonBackgroundHover: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   buttonBackgroundPressed: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
-  pressedDarken: 0.834
+  pressedDarken: 0.881
   font: {fileID: 12800000, guid: 316b9778fae867f4395c31e38e63a1cd, type: 3}
   tutorialSprites:
   - {fileID: 21300000, guid: 790a3d00ebf45b04bb2d67a0afb5cb65, type: 3}

@@ -1,5 +1,5 @@
 === Аудит конфигов GorodTD ===
-Время: 2026-12-24 08:04:34
+Время: 2026-12-26 16:59:58
 Платформа: WebGL
 
 --- Сцены в Build Settings ---
@@ -22,7 +22,7 @@
 
 --- BuildingCatalog ---
 (1) Assets/_Project/Configs/Core/BuildingCatalog.asset
-  зданий: 10
+  зданий: 11
   buildings[0] 0_TownHall → Assets/_Project/Configs/Builds/0_TownHall.asset
   buildings[1] 1_Hut → Assets/_Project/Configs/Builds/1_Hut.asset
   buildings[2] 2_Sawwood → Assets/_Project/Configs/Builds/2_Sawwood.asset
@@ -33,9 +33,10 @@
   buildings[7] 7_Barrack → Assets/_Project/Configs/Builds/7_Barrack.asset
   buildings[8] 8_Tower → Assets/_Project/Configs/Builds/8_Tower.asset
   buildings[9] 9_Wall → Assets/_Project/Configs/Builds/9_Wall.asset
+  buildings[10] archerHall → Assets/_Project/Configs/Builds/archerHall.asset
 
 --- Скрипты у .asset в Assets/_Project/Configs ---
-ассетов найдено: 35
+ассетов найдено: 38
   Assets/_Project/Configs/Biomes/0_Water.asset → BiomeConfig
   Assets/_Project/Configs/Biomes/1_Sand.asset → BiomeConfig
   Assets/_Project/Configs/Biomes/2_Grass.asset → BiomeConfig
@@ -52,9 +53,11 @@
   Assets/_Project/Configs/Builds/7_Barrack.asset → BuildingConfig
   Assets/_Project/Configs/Builds/8_Tower.asset → BuildingConfig
   Assets/_Project/Configs/Builds/9_Wall.asset → BuildingConfig
+  Assets/_Project/Configs/Builds/archerHall.asset → BuildingConfig
   Assets/_Project/Configs/Core/BuildingAnimations.asset → BuildingAnimationLibrary
   Assets/_Project/Configs/Core/BuildingCatalog.asset → BuildingCatalog
   Assets/_Project/Configs/Core/ConfigRoot.asset → ConfigRoot
+  Assets/_Project/Configs/Core/CowConfig.asset → CowConfig
   Assets/_Project/Configs/Core/EconomyConfig.asset → EconomyConfig
   Assets/_Project/Configs/Core/HudConfig.asset → HudConfig
   Assets/_Project/Configs/Core/MainMenuConfig.asset → MainMenuConfig
@@ -63,6 +66,7 @@
   Assets/_Project/Configs/Core/RoadConfig.asset → RoadConfig
   Assets/_Project/Configs/Core/RoadSpriteConfig.asset → RoadSpriteConfig
   Assets/_Project/Configs/Core/RuleConfig.asset → RuleConfig
+  Assets/_Project/Configs/Core/SoundConfig.asset → SoundConfig
   Assets/_Project/Configs/Core/UnitAnimations.asset → UnitAnimationLibrary
   Assets/_Project/Configs/Core/ViewConfig.asset → ViewConfig
   Assets/_Project/Configs/Gates/GateAnimations.asset → GateAnimationLibrary
@@ -81,7 +85,7 @@
 --- Зависимости сцен сборки ---
 Сцена Assets/_Project/Scenes/MainMenu.unity: зависимостей 17
   сцена без GameBootstrap — ассеты конфигов ей не нужны
-Сцена Assets/_Project/Scenes/Game.unity: зависимостей 127
+Сцена Assets/_Project/Scenes/Game.unity: зависимостей 142
   [ok] Assets/_Project/Configs/Core/ConfigRoot.asset
   [ok] Assets/_Project/Configs/Core/MapGenConfig.asset
   [ok] Assets/_Project/Configs/Core/RoadConfig.asset
@@ -100,6 +104,6 @@
   link.xml: C:/Storage/unity project/GorodTD_v2/Assets\link.xml
 
 --- Свежесть файла сборки ---
-[!] В папке сборки нет файлов: C:/Storage/unity project/_Publish/GoblinZTown_web_v1_0_39
+[!] В папке сборки нет файлов: C:/Storage/unity project/_Publish/GoblinZTown_web_v1_0_47_2
 
 Итог: ошибок 0, предупреждений 1

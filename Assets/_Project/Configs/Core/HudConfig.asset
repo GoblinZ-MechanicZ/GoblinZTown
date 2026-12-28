@@ -42,34 +42,36 @@ MonoBehaviour:
   - {fileID: -60890415, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   - {fileID: 1998564988, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
   - {fileID: -1955269094, guid: a7e81375ea79a2843b06bab142c97728, type: 3}
-  menuItemFraction: 0.0739
-  marginX: 3.1
+  menuItemFraction: 0.0688
+  marginX: 2.8
   marginY: 0
-  topBarHeight: 60
-  popupWidthFraction: 0.288
-  popupMaxHeightFraction: 0.526
-  menuPaddingX: 9.14
-  menuPaddingY: 24.12
+  topBarHeight: 120
+  resourceFitText: 1
+  popupWidthFraction: 0.371
+  popupMaxHeightFraction: 0.9
+  menuPaddingX: 11.89
+  menuPaddingY: 11.98
   infoTextAnchor: 4
   infoTitleAnchor: 4
-  infoTitleHeight: 40.4
+  infoTitleHeight: 80
   infoTextWidth: 1
-  infoTextHeight: 1
+  infoTextHeight: 0.889
   infoFitToPanel: 1
-  infoMinFontSize: 6
-  infoPadding: 0
-  infoButtonPadding: 16.94
+  infoMinFontSize: 24
+  infoPadding: 40
+  infoButtonPadding: 30
+  infoFontScale: 1.75
   popupHighlightBackground: {fileID: -278213488, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
   popupCostColor: {r: 0.36, g: 0.29, b: 0.12, a: 0.95}
   popupStatusColor: {r: 0.14, g: 0.25, b: 0.36, a: 0.95}
-  progressPaddingLeft: 22.6
-  progressPaddingTop: 12.77
-  progressPaddingBottom: 12.42
+  progressPaddingLeft: 32.4
+  progressPaddingTop: 22.03
+  progressPaddingBottom: 22.3
   statusPanelBackground: {fileID: -6930905788870033850, guid: 41e00dcc7b14c3543a387fb7302100b6, type: 3}
-  statusWidthFraction: 0.728
-  statusHeight: 49.8
-  statusPadding: 22.1
-  statusOffsetY: 17
+  statusWidthFraction: 1
+  statusHeight: 90
+  statusPadding: 40
+  statusOffsetY: 0
   statusTextAnchor: 4
   font: {fileID: 12800000, guid: 316b9778fae867f4395c31e38e63a1cd, type: 3}
   panelColor: {r: 0, g: 0.29999995, b: 1, a: 0.8352941}
@@ -84,16 +86,18 @@ MonoBehaviour:
   barBackgroundColor: {r: 0.26415092, g: 0.26415092, b: 0.26415092, a: 0.33333334}
   textColor: {r: 0, g: 0, b: 0, a: 1}
   fontSize: 32
+  minFontSize: 24
+  mobileFontScale: 2
   mobilizeButtonSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   mobilizeReadyColor: {r: 0.55, g: 0.42, b: 0.12, a: 0.95}
   mobilizeActiveColor: {r: 0.55, g: 0.12, b: 0.1, a: 0.95}
   mobilizeCooldownColor: {r: 0.18, g: 0.2, b: 0.24, a: 0.95}
-  mobilizeWidthFraction: 0.2754
-  mobilizeHeight: 55.4
+  mobilizeWidthFraction: 0.3
+  mobilizeHeight: 60
   demolishButtonSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   demolishColor: {r: 0.3, g: 0.13, b: 0.13, a: 0.95}
   demolishConfirmColor: {r: 0.62, g: 0.1, b: 0.08, a: 0.95}
-  demolishWidthFraction: 0.552
+  demolishWidthFraction: 0.6
   buttonPressedBackground: {fileID: 0}
   iconBackgroundPressed: {fileID: 0}
   mobilizeButtonPressedSprite: {fileID: 0}
@@ -113,11 +117,11 @@ MonoBehaviour:
   exitButtonLabel: "\u0412\u042B\u0425\u041E\u0414"
   exitConfirmLabel: "\u0412\u042B\u0419\u0422\u0418?"
   exitButtonWidth: 0
-  exitButtonWidthFraction: 0.16
-  exitButtonHeight: 34
-  exitButtonGap: 6
-  exitButtonRightMargin: 0
-  exitConfirmTime: 3
+  exitButtonWidthFraction: 0.4
+  exitButtonHeight: 57.3
+  exitButtonGap: 10.69
+  exitButtonRightMargin: 14.2
+  exitConfirmTime: 2.16
   exitButtonSprite: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   exitButtonPressedSprite: {fileID: 0}
   exitButtonColor: {r: 0.3, g: 0.13, b: 0.13, a: 0.95}

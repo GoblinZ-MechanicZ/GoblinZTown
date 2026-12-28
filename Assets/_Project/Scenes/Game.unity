@@ -353,18 +353,30 @@ MonoBehaviour:
   viewConfig: {fileID: 11400000, guid: b221443751a45164b97a7c0152125e7c, type: 2}
   biomeColors:
   - {fileID: 21300000, guid: 39e6cc8add7bad54ca520d52c6a475ef, type: 3}
-  - {fileID: 21300000, guid: 627e2d0a69eb41944b204adba1edc2b9, type: 3}
-  - {fileID: 21300000, guid: eeacca0107be41149ab7b263bbdaf94f, type: 3}
+  - {fileID: -1495834984, guid: d437a8be3defd5945ac74bc7742dcb12, type: 3}
+  - {fileID: -2243859902943783253, guid: d437a8be3defd5945ac74bc7742dcb12, type: 3}
   - {fileID: 21300000, guid: aae9dd4bc1c4d104eb6d948f01920a93, type: 3}
   - {fileID: 21300000, guid: 0b49f3315c6c4a846b01746483b53115, type: 3}
   - {fileID: 21300000, guid: 63dfceba0e5c0e349b79b7389c077394, type: 3}
   biomeColorsDepleted:
   - {fileID: 21300000, guid: 627e2d0a69eb41944b204adba1edc2b9, type: 3}
-  - {fileID: 21300000, guid: 627e2d0a69eb41944b204adba1edc2b9, type: 3}
-  - {fileID: 21300000, guid: 627e2d0a69eb41944b204adba1edc2b9, type: 3}
+  - {fileID: -2243859902943783253, guid: d437a8be3defd5945ac74bc7742dcb12, type: 3}
+  - {fileID: -1495834984, guid: d437a8be3defd5945ac74bc7742dcb12, type: 3}
   - {fileID: 21300000, guid: 0f8061da555ba12449b72c38b56ab703, type: 3}
   - {fileID: 21300000, guid: e2edb9d33570bca48a3da5422a34af69, type: 3}
   - {fileID: 21300000, guid: e2edb9d33570bca48a3da5422a34af69, type: 3}
+  biomeTileVariants:
+  - label: 1
+    sprites:
+    - {fileID: -1495834984, guid: d437a8be3defd5945ac74bc7742dcb12, type: 3}
+    - {fileID: 21300000, guid: 627e2d0a69eb41944b204adba1edc2b9, type: 3}
+  - label: 2
+    sprites:
+    - {fileID: -2243859902943783253, guid: d437a8be3defd5945ac74bc7742dcb12, type: 3}
+    - {fileID: 21300000, guid: eeacca0107be41149ab7b263bbdaf94f, type: 3}
+    - {fileID: 21300000, guid: e2edb9d33570bca48a3da5422a34af69, type: 3}
+    - {fileID: 21300000, guid: 0f8061da555ba12449b72c38b56ab703, type: 3}
+  biomeTileVariantsDepleted: []
   roadSprites:
   - {fileID: 0}
   - {fileID: 21300000, guid: 09d739337fa08ab45a5371965bd64b5b, type: 3}

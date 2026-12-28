@@ -51,6 +51,11 @@ namespace Game.UI
         private GridPos _selectedCell;
         private bool _hasCell;
 
+        /// <summary>Ред. 49: страница карточки клетки: юнит → здание → биом (тап по той же клетке листает).</summary>
+        private int _popupPage;
+        /// <summary>Ред. 49: сейчас показана карточка здания (кнопки «Разрушить» и действие — только на ней).</summary>
+        private bool _buildingPage;
+
         private bool _patrolMode;
         private int _placementId = -1;
 
@@ -100,7 +105,39 @@ namespace Game.UI
         private float MX => Cfg != null ? Cfg.marginX : 8f;
         private float MY => Cfg != null ? Cfg.marginY : 8f;
         private float TopH => Cfg != null ? Cfg.topBarHeight : 54f;
-        private int FontSize => Cfg != null ? Cfg.fontSize : 14;
+
+        /// <summary>Ред. 49: базовый кегль HUD. На телефоне умножен на mobileFontScale.</summary>
+        private int FontSize => Mathf.RoundToInt((Cfg != null ? Cfg.fontSize : 14) * FontScale);
+
+        private float FontScale => Application.isMobilePlatform && Cfg != null
+            ? Mathf.Clamp(Cfg.mobileFontScale, 1f, 2f)
+            : 1f;
+
+        /// <summary>Ред. 49: нижний предел подгонки подписей (HudConfig.minFontSize).</summary>
+        private int MinLabelFont => Cfg != null ? Mathf.Max(6, Cfg.minFontSize) : 10;
+
+        // ---------------------------------------------------- ред. 50: кегль инфо-панели
+
+        private float InfoFontScale => Cfg != null ? Mathf.Clamp(Cfg.infoFontScale, 1f, 2f) : 1f;
+
+        /// <summary>Кегль строк инфо-панели: базовый кегль HUD × infoFontScale.</summary>
+        private int InfoFontSize => Mathf.RoundToInt(FontSize * InfoFontScale);
+
+        /// <summary>Кегль заголовка и подсвеченной строки инфо-панели.</summary>
+        private int InfoTitleFont => Mathf.RoundToInt((FontSize + 2) * InfoFontScale);
+
+        /// <summary>Высота полосы заголовка: не меньше infoTitleHeight и с запасом под кегль.</summary>
+        private float InfoTitleH => Mathf.Max(TitleH, InfoTitleFont + 8f);
+
+        /// <summary>Высота подсвеченной строки (статус здания, стоимость постройки).</summary>
+        private float InfoHighlightH => Mathf.Max(InfoTitleH * 0.78f, InfoFontSize + 12f);
+
+        /// <summary>Шаг строки текста инфо-панели.</summary>
+        private float InfoLineH => Mathf.Max(12f, InfoFontSize + 4f);
+
+        /// <summary>Высота кнопок инфо-панели — растёт вместе с кеглем текста.</summary>
+        private float InfoButtonH => Mathf.Max(34f, InfoFontSize + 16f);
+
         private float MenuPadX => Cfg != null ? Cfg.menuPaddingX : 6f;
         private float MenuPadY => Cfg != null ? Cfg.menuPaddingY : 6f;
         private float InfoPad => Cfg != null ? Cfg.infoPadding : 10f;
@@ -116,17 +153,52 @@ namespace Game.UI
         private float StatusOffsetY => Cfg != null ? Cfg.statusOffsetY : 0f;
         private float Icon => Mathf.Clamp(VW * (Cfg != null ? Cfg.menuItemFraction : 0.125f), 40f, 260f);
         private float ResGap => Mathf.Max(2f, Mathf.Min(MX, MY) * 0.3f);
-        private float ResSide => Mathf.Max(12f, TopH - 2f * ResGap);
+        private float ResSide
+        {
+            get
+            {
+                float side = Mathf.Max(12f, TopH - 2f * ResGap);
+
+                // Ред. 49: на узком экране (мобильный браузер, окно 800 px) ячейки ресурсов
+                // ужимаются, чтобы панель ресурсов, таймер и шкала прогресса влезли в ширину.
+                float room = (VW - 2f * MX - TimerWidth - 2f * MX - 28f) / ResourceCellCount;
+                if (room > 0f) side = Mathf.Min(side, Mathf.Max(12f, (room - 3f * ResGap) * 0.5f));
+
+                return side;
+            }
+        }
         private float ResCellW => 2f * ResSide + 3f * ResGap;
 
         /// <summary>Ширина плашки таймера партии — между шкалой прогресса и ресурсами.</summary>
         private float TimerWidth => Mathf.Clamp(VW * 0.12f, 84f, 150f);
 
+        /// <summary>
+        /// Ред. 49: масштаб HUD от физического размера экрана.
+        /// На телефоне 1 виртуальный px = 1 dp (dpi/160): кегль 14 читается как системный
+        /// текст Android. Мобильный браузер в CSS-пикселях держит логическую высоту около
+        /// 800 (это примерно dp телефона). На десктопе — как было в ред. 48: 1 при ширине
+        /// ≥ 900, 1.1 в узком окне; ниже 1 не опускаемся никогда.
+        /// </summary>
         private float UiScale
         {
             get
             {
-                if (Application.isMobilePlatform) return Mathf.Clamp(Screen.dpi / 160f, 1.15f, 2.2f);
+                if (Application.isMobilePlatform)
+                {
+                    float dpi = Screen.dpi;
+
+                    // Настоящий dpi (300–500) бывает в APK и в браузере с canvas в пикселях
+                    // устройства: тогда Screen.width / dpi даёт диагональ 5–8 дюймов.
+                    float inches = dpi > 1f ? Screen.width / dpi : 0f;
+                    if (dpi > 150f && inches >= 2.5f) return Mathf.Clamp(dpi / 160f, 1f, 3f);
+
+                    // Браузер в CSS-пикселях (dpi ≈ 96): логическая высота около 800,
+                    // как у телефона в dp. Ниже 1 не ужимаем.
+                    return Mathf.Clamp(Screen.height / 800f, 1f, 2f);
+                }
+
+                // Десктоп: в узком окне интерфейс чуть крупнее, но никогда меньше 1 —
+                // иначе в окне 800×450 текст становится нечитаемым (ред. 49).
                 if (Screen.width < 900) return 1.1f;
                 return 1f;
             }
@@ -241,6 +313,12 @@ namespace Game.UI
 
         public void SelectTile(GridPos cell)
         {
+            // Ред. 49: повторный тап по той же клетке листает карточки: юнит → здание → биом.
+            // Тап по другой клетке начинает с первой страницы (юнит, если он там стоит).
+            if (_hasCell && _selectedCell.x == cell.x && _selectedCell.y == cell.y)
+                _popupPage = _popupPage >= 2 ? 0 : _popupPage + 1;   // счётчик держим в 0..2
+            else _popupPage = 0;
+
             _selectedCell = cell;
             _hasCell = true;
         }
@@ -461,7 +539,8 @@ namespace Game.UI
             DrawPanel(r, Cfg != null ? Cfg.iconBackground : null,
                 Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
 
-            DrawFittedLabel(r, Clock(_runSeconds), _center, _center.fontSize, 8);
+            // Ред. 51: таймер партии — заполнением по ячейке (как Fit text у ресурсов).
+            DrawFitToRect(r, Clock(_runSeconds), _center);
         }
 
 
@@ -469,6 +548,8 @@ namespace Game.UI
         /// Рисует текст в блоке, уменьшая кегль только для этого блока (ред. 28):
         /// сначала пробуем базовый размер, затем шагаем вниз до minFont, пока
         /// текст не впишется в ширину (wrap = false) или высоту (wrap = true).
+        /// Ред. 49: ниже HudConfig.minFontSize не опускаемся — на телефоне мелкий
+        /// кегль уже не читается (лучше подпись чуть обрежется, чем не читается).
         /// </summary>
         private void DrawFittedLabel(Rect r, string text, GUIStyle style, int baseFont,
             int minFont = 7, bool wrap = false)
@@ -476,8 +557,8 @@ namespace Game.UI
             if (style == null || string.IsNullOrEmpty(text)) return;
 
             int saved = style.fontSize;
-            int fs = Mathf.Max(Mathf.RoundToInt(minFont), Mathf.RoundToInt(baseFont));
-            int floor = Mathf.Max(4, Mathf.RoundToInt(minFont));
+            int floor = Mathf.Max(4, Mathf.Max(Mathf.RoundToInt(minFont), MinLabelFont));
+            int fs = Mathf.Max(floor, Mathf.RoundToInt(baseFont));
             var content = new GUIContent(text);
 
             style.fontSize = fs;
@@ -507,6 +588,36 @@ namespace Game.UI
             style.fontSize = saved;
         }
 
+        /// <summary>
+        /// Ред. 50: «Fit text» — текст занимает прямоугольник целиком. Кегль стартует от
+        /// высоты блока и уменьшается, пока строка не влезет и по ширине, и по высоте.
+        /// Подгонка только вниз (до 4 px), поэтому длинное число не вылезет за ячейку.
+        /// </summary>
+        private void DrawFitToRect(Rect r, string text, GUIStyle style)
+        {
+            if (style == null || string.IsNullOrEmpty(text) || r.width < 2f || r.height < 2f) return;
+
+            int saved = style.fontSize;
+            float pad = Mathf.Max(1f, Mathf.Min(r.width, r.height) * 0.06f);
+            float maxW = Mathf.Max(1f, r.width - 2f * pad);
+            float maxH = Mathf.Max(1f, r.height - 2f * pad);
+
+            var content = new GUIContent(text);
+            int fs = Mathf.Max(4, Mathf.RoundToInt(maxH * 1.15f));
+            style.fontSize = fs;
+
+            while (fs > 4)
+            {
+                var size = style.CalcSize(content);
+                if (size.x <= maxW && size.y <= maxH) break;
+                fs--;
+                style.fontSize = fs;
+            }
+
+            GUI.Label(r, content, style);
+            style.fontSize = saved;
+        }
+
         private static string Clock(float seconds)
         {
             int total = Mathf.Max(0, Mathf.FloorToInt(seconds));
@@ -530,7 +641,8 @@ namespace Game.UI
                 ? $"{gold} / {target}   •   налог через {_economy.TimeToUpkeep:0} с"
                 : $"{gold} / {target}";
 
-            DrawFittedLabel(r, caption, _center, _center.fontSize, 8);
+            // Ред. 51: статус победы (золото к цели) — заполнением по шкале.
+            DrawFitToRect(r, caption, _center);
         }
 
         private void DrawResources(Rect row)
@@ -645,7 +757,13 @@ namespace Game.UI
                 Cfg != null ? Cfg.iconBackground : null,
                 Cfg != null ? Cfg.iconColor : new Color(0.16f, 0.18f, 0.22f, 0.95f));
 
-            DrawFittedLabel(valueRect, value.ToString(), _center, _center.fontSize, 7);
+            // Ред. 50: галочка «Fit text» (HudConfig.resourceFitText) — число занимает
+            // ячейку целиком: кегль подбирается по её размеру. Выключена — прежний
+            // режим: базовый кегль HUD с подгонкой вниз до minFontSize.
+            if (Cfg != null && Cfg.resourceFitText)
+                DrawFitToRect(valueRect, value.ToString(), _center);
+            else
+                DrawFittedLabel(valueRect, value.ToString(), _center, _center.fontSize, 7);
         }
 
         private void DrawWaveBanner()
@@ -938,16 +1056,16 @@ namespace Game.UI
 
             if (string.IsNullOrEmpty(title)) { _popupRect = new Rect(0f, 0f, 0f, 0f); return; }
 
-            float lineH = Mathf.Max(12f, FontSize + 4f);
+            float lineH = InfoLineH;
             float maxH = VH * (Cfg != null ? Cfg.popupMaxHeightFraction : 0.5f);
             bool demolish = CanDemolishSelected();
             bool attention = CanAttentionSelected();
             float footer = action != PopupAction.None || demolish || attention
-                ? 34f + 2f * InfoButtonPad : InfoPad;
-            float highlightH = string.IsNullOrEmpty(highlight) ? 0f : Mathf.Max(TitleH * 0.78f, FontSize + 10f) + InfoPad * 0.25f;
-            float h = Mathf.Min(maxH, InfoPad + TitleH + highlightH + lines * lineH + footer);
+                ? InfoButtonH + 2f * InfoButtonPad : InfoPad;
+            float highlightH = string.IsNullOrEmpty(highlight) ? 0f : InfoHighlightH + InfoPad * 0.25f;
+            float h = Mathf.Min(maxH, InfoPad + InfoTitleH + highlightH + lines * lineH + footer);
 
-            _popupRect = new Rect(MX, VH - h - MY, PopupWidth, Mathf.Max(TitleH + InfoPad * 2f, h));
+            _popupRect = new Rect(MX, VH - h - MY, PopupWidth, Mathf.Max(InfoTitleH + InfoPad * 2f, h));
         }
 
         private void DrawPopup()
@@ -958,13 +1076,13 @@ namespace Game.UI
             DrawPanel(rect, InfoSprite, InfoColor);
 
             float pad = InfoPad;
-            float titleH = TitleH;
+            float titleH = InfoTitleH;
             var titleRect = new Rect(rect.x + pad * 0.5f, rect.y + pad * 0.3f,
                 rect.width - pad, titleH);
 
             DrawPanel(titleRect, Cfg != null ? Cfg.infoTitleBackground : null, TitleColor);
 
-            DrawFittedLabel(titleRect, _popupTitle, _title, _title.fontSize, 8);
+            DrawFittedLabel(titleRect, _popupTitle, _title, InfoTitleFont, 8);
 
             float bodyTop = titleRect.yMax + pad * 0.5f;
 
@@ -972,7 +1090,7 @@ namespace Game.UI
             // выводится отдельной подсвеченной плашкой.
             if (!string.IsNullOrEmpty(_popupHighlight))
             {
-                float hlH = Mathf.Max(TitleH * 0.78f, FontSize + 10f);
+                float hlH = InfoHighlightH;
                 var hlRect = new Rect(titleRect.x, bodyTop, titleRect.width, hlH);
                 bool isStatus = _popupHighlight.StartsWith("Статус");
                 Color hlColor = isStatus
@@ -980,12 +1098,12 @@ namespace Game.UI
                     : (Cfg != null ? Cfg.popupCostColor : new Color(0.36f, 0.29f, 0.12f, 0.95f));
 
                 DrawPanel(hlRect, Cfg != null ? Cfg.popupHighlightBackground : null, hlColor);
-                DrawFittedLabel(hlRect, _popupHighlight, _title, _title.fontSize, 7);
+                DrawFittedLabel(hlRect, _popupHighlight, _title, InfoTitleFont, 7);
                 bodyTop = hlRect.yMax + pad * 0.35f;
             }
             bool hasButtons = _popupAction != PopupAction.None || CanDemolishSelected() || CanAttentionSelected();
             float bodyBottom = hasButtons
-                ? rect.yMax - InfoButtonPad - 34f - InfoButtonPad
+                ? rect.yMax - InfoButtonPad - InfoButtonH - InfoButtonPad
                 : rect.yMax - pad;
             float maxW = Mathf.Max(0f, rect.width - 2f * pad);
             float maxH = Mathf.Max(0f, bodyBottom - bodyTop);
@@ -995,7 +1113,7 @@ namespace Game.UI
 
             var bodyRect = new Rect(rect.x + pad, bodyTop, textW, textH);
 
-            DrawFittedLabel(bodyRect, _popupBody, _label, _label.fontSize, Mathf.Min(InfoMinFont, 7), true);
+            DrawFittedLabel(bodyRect, _popupBody, _label, InfoFontSize, Mathf.Min(InfoMinFont, 7), true);
 
             if (!hasButtons) return;
 
@@ -1004,7 +1122,7 @@ namespace Game.UI
 
         private void DrawPopupButtons(Rect rect, PopupAction action)
         {
-            const float h = 34f;
+            float h = InfoButtonH;
             float pad = InfoButtonPad;
             float y = rect.yMax - h - pad;
 
@@ -1059,7 +1177,7 @@ namespace Game.UI
             DrawButtonSurface(r, Cfg != null ? Cfg.buttonBackground : null,
                 Cfg != null ? Cfg.buttonPressedBackground : null, color);
 
-            DrawFittedLabel(r, active ? "Снять внимание" : "Внимание", _center, _center.fontSize, 6);
+            DrawFittedLabel(r, active ? "Снять внимание" : "Внимание", _center, InfoFontSize, 6);
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
 
@@ -1086,7 +1204,10 @@ namespace Game.UI
         /// <summary>Ратушу сносить нельзя: это условие поражения.</summary>
         private bool CanDemolishSelected()
         {
-            return _selected != null && _selected.IsAlive && _selected.cfg != null && !_selected.cfg.isTownHall;
+            // Ред. 49: «Разрушить» — только на странице здания, иначе кнопка висела бы
+            // и на карточке юнита, и на карточке биома.
+            return _buildingPage && _selected != null && _selected.IsAlive
+                   && _selected.cfg != null && !_selected.cfg.isTownHall;
         }
 
         private bool DrawDemolishButton(Rect r)
@@ -1101,7 +1222,7 @@ namespace Game.UI
             DrawButtonSurface(r, Cfg != null ? Cfg.demolishButtonSprite : null,
                 Cfg != null ? Cfg.demolishButtonPressedSprite : null, confirm ? confirmColor : idleColor);
 
-            DrawFittedLabel(r, confirm ? "Точно?" : "Разрушить", _center, _center.fontSize, 7);
+            DrawFittedLabel(r, confirm ? "Точно?" : "Разрушить", _center, InfoFontSize, 7);
 
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
@@ -1150,7 +1271,7 @@ namespace Game.UI
             DrawButtonSurface(r, Cfg != null ? Cfg.buttonBackground : null,
                 Cfg != null ? Cfg.buttonPressedBackground : null,
                 new Color(0.22f, 0.25f, 0.31f, 0.95f));
-            DrawFittedLabel(r, ActionLabel(action), _center, _center.fontSize, 7);
+            DrawFittedLabel(r, ActionLabel(action), _center, InfoFontSize, 7);
 
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
@@ -1249,6 +1370,7 @@ namespace Game.UI
             title = null;
             highlight = null;
             action = PopupAction.None;
+            _buildingPage = false;
 
             if (_placementId >= 0)
             {
@@ -1265,7 +1387,7 @@ namespace Game.UI
                     title = cfg.displayName;
                     // Название выделено полосой заголовка, стоимость — отдельной плашкой (ред. 29).
                     highlight = $"Стоимость: {CostString(cfg)}";
-                    _sb.AppendLine($"Прочность: {cfg.maxHp}   Категория: {cfg.category}");
+                    _sb.AppendLine($"Прочность: {cfg.maxHp}   Категория: {CategoryLabel(cfg.category)}");
 
                     if (cfg.hasProducedUnit || cfg.productionMode == ProductionMode.Timer)
                         _sb.AppendLine($"Цикл: {cfg.productionTime:0.#} с   Склад: {cfg.maxStock}");
@@ -1284,47 +1406,14 @@ namespace Game.UI
             }
             else if (_hasCell && _reg.map != null && _reg.map.InBounds(_selectedCell.x, _selectedCell.y))
             {
-                title = $"Клетка {_selectedCell.x}, {_selectedCell.y}";
                 var tile = _reg.map.Get(_selectedCell);
                 var biome = _reg.map.biomeDefs != null && tile.biome >= 0 && tile.biome < _reg.map.biomeDefs.Length
                     ? _reg.map.biomeDefs[tile.biome]
                     : null;
 
-                _sb.AppendLine($"Биом: {(biome != null ? biome.name : "—")}");
-
-                var res = biome != null ? biome.resource : null;
-                if (res.HasValue && tile.stock > 0 && !tile.depleted)
-                    _sb.AppendLine($"Ресурс: {ResourceName(res.Value)} × {tile.stock}");
-                else
-                    _sb.AppendLine("Ресурс: нет");
-
-                _sb.AppendLine(tile.hasRoad ? "Дорога: есть" : "Дорога: нет");
-
                 var b = _reg.BuildingAt(_selectedCell);
-                if (b != null && b.IsAlive)
-                {
-                    title = b.cfg.displayName;
-                    highlight = $"Статус: {BuildingStateLabel(b.state)} · {b.state}";
-                    _sb.Insert(0, $"Клетка: {_selectedCell.x}, {_selectedCell.y}\n");
-
-                    _sb.AppendLine();
-                    _sb.AppendLine($"Прочность: {b.hp}/{b.maxHp}");
-                    _sb.AppendLine(b.workerId >= 0 ? "Работник: назначен" : "Работник: нет");
-
-                    // У склада (productionMode None) ресурс лежит в gatheredBuffer, а не в
-                    // productStock: иначе «Склад камней» показывал бы вечный ноль.
-                    if (b.cfg.hasProducedResource && b.cfg.productionMode == ProductionMode.None)
-                        _sb.AppendLine($"Хранится: {b.gatheredBuffer}/{b.cfg.maxStock}");
-                    else if (b.cfg.hasProducedResource)
-                        _sb.AppendLine($"Накоплено: {b.productStock}/{b.cfg.maxStock}");
-
-                    _selected = b;
-                    action = ActionForBuilding(b);
-                }
-                else
-                {
-                    _selected = null;
-                }
+                if (b != null && !b.IsAlive) b = null;
+                _selected = b;
 
                 // Выделение юнита не привязано к клетке: пока игрок выбирает область
                 // патруля, боец успевает уйти с тайла. Раньше из-за этого гасла кнопка
@@ -1333,17 +1422,45 @@ namespace Game.UI
                 if (u != null && u.IsDead) u = null;
                 _selectedUnit = u;
 
-                if (u != null && u.cfg != null)
-                {
-                    _sb.AppendLine();
-                    _sb.AppendLine($"Юнит: {u.profession}   Клетка: {u.cell.x}, {u.cell.y}");
-                    _sb.AppendLine($"Состояние: {u.state}   Прочность: {u.hp}/{u.cfg.maxHp}");
-                    _sb.AppendLine(u.carrying
-                        ? $"Несёт: {ResourceName(u.carriedResource)} × {u.carriedAmount}"
-                        : "Несёт: —");
+                // Ред. 49: карточка клетки показывает одно — юнит, здание или биом.
+                // Только юнит — одна карточка юнита; только здание — одна карточка
+                // здания; пустая клетка — биом. Циклический листаж (юнит → здание → биом)
+                // включается только когда на клетке стоят оба (ТЗ ред. 49).
+                bool both = u != null && b != null;
+                int page = both ? ((_popupPage % 3) + 3) % 3 : 0;
 
-                    if (!u.IsEnemy && u.cfg.isCombat && action == PopupAction.None)
-                        action = PopupAction.Patrol;
+                if (both)
+                {
+                    if (page == 0)
+                    {
+                        BuildUnitCard(u, out title, out highlight);
+                        if (!u.IsEnemy && u.cfg != null && u.cfg.isCombat) action = PopupAction.Patrol;
+                    }
+                    else if (page == 1)
+                    {
+                        BuildBuildingCard(b, out title, out highlight);
+                        action = ActionForBuilding(b);
+                        _buildingPage = true;
+                    }
+                    else
+                    {
+                        BuildBiomeCard(tile, biome, _selectedCell, out title);
+                    }
+                }
+                else if (u != null)
+                {
+                    BuildUnitCard(u, out title, out highlight);
+                    if (!u.IsEnemy && u.cfg != null && u.cfg.isCombat) action = PopupAction.Patrol;
+                }
+                else if (b != null)
+                {
+                    BuildBuildingCard(b, out title, out highlight);
+                    action = ActionForBuilding(b);
+                    _buildingPage = true;
+                }
+                else
+                {
+                    BuildBiomeCard(tile, biome, _selectedCell, out title);
                 }
             }
             else
@@ -1358,6 +1475,92 @@ namespace Game.UI
             lines = Mathf.Max(1, CountLines(body));
         }
 
+        /// <summary>
+        /// Ред. 49: карточка юнита — только он сам: имя, состояние, прочность, груз.
+        /// Без клетки, биома и здания: они на своих страницах.
+        /// </summary>
+        private void BuildUnitCard(RuntimeUnit u, out string title, out string highlight)
+        {
+            title = UnitTitle(u);
+            highlight = $"Состояние: {UnitStateLabel(u.state)}";
+
+            _sb.AppendLine(u.cfg != null
+                ? $"Прочность: {u.hp}/{u.cfg.maxHp}"
+                : $"Прочность: {u.hp}");
+
+            if (u.cowCarrying) _sb.AppendLine("Несёт: корову");
+            else if (u.carrying) _sb.AppendLine($"Несёт: {ResourceName(u.carriedResource)} × {u.carriedAmount}");
+        }
+
+        /// <summary>Ред. 49: карточка здания — только оно: имя, статус (по-русски), прочность, склад.</summary>
+        private void BuildBuildingCard(RuntimeBuilding b, out string title, out string highlight)
+        {
+            title = b.cfg.displayName;
+            highlight = $"Статус: {BuildingStateLabel(b.state)}";
+
+            _sb.AppendLine($"Прочность: {b.hp}/{b.maxHp}");
+
+            if (b.cfg.hasWorkerProfession)
+                _sb.AppendLine(b.workerId >= 0 ? "Работник: есть" : "Работник: нет");
+
+            // У склада (productionMode None) ресурс лежит в gatheredBuffer, а не в
+            // productStock: иначе «Склад камней» показывал бы вечный ноль.
+            if (b.cfg.hasProducedResource && b.cfg.productionMode == ProductionMode.None)
+                _sb.AppendLine($"Хранится: {b.gatheredBuffer}/{b.cfg.maxStock}");
+            else if (b.cfg.hasProducedResource)
+                _sb.AppendLine($"Накоплено: {b.productStock}/{b.cfg.maxStock}");
+        }
+
+        /// <summary>Ред. 49: карточка клетки — биом, запас ресурса и дорога.</summary>
+        private void BuildBiomeCard(TileState tile, BiomeDef biome, GridPos cell, out string title)
+        {
+            title = biome != null ? biome.name : $"Клетка {cell.x}, {cell.y}";
+
+            _sb.AppendLine($"Клетка: {cell.x}, {cell.y}");
+
+            var res = biome != null ? biome.resource : null;
+            if (res.HasValue && tile.stock > 0 && !tile.depleted)
+                _sb.AppendLine($"Ресурс: {ResourceName(res.Value)} × {tile.stock}");
+            else
+                _sb.AppendLine("Ресурс: нет");
+
+            _sb.AppendLine(tile.hasRoad ? "Дорога: есть" : "Дорога: нет");
+        }
+
+        /// <summary>Ред. 49: имя юнита по-русски: враг — «Враг», остальные — по профессии.</summary>
+        private static string UnitTitle(RuntimeUnit u)
+        {
+            if (u.IsEnemy) return "Враг";
+            return ProfessionLabel(u.profession);
+        }
+
+        private static string ProfessionLabel(ProfessionId p)
+        {
+            switch (p)
+            {
+                case ProfessionId.Warrior: return "Воин";
+                case ProfessionId.Watchman: return "Дозорный";
+                case ProfessionId.Archer: return "Лучник";
+                default: return "Житель";
+            }
+        }
+
+        /// <summary>Ред. 49: состояние юнита по-русски (в карточке не должно быть «Fighting»).</summary>
+        private static string UnitStateLabel(UnitState state)
+        {
+            switch (state)
+            {
+                case UnitState.Assigned: return "Назначен";
+                case UnitState.Working: return "Работает";
+                case UnitState.Hauling: return "Несёт груз";
+                case UnitState.Repairing: return "Ремонтирует";
+                case UnitState.Fighting: return "В бою";
+                case UnitState.Patrolling: return "Патруль";
+                case UnitState.Dead: return "Мёртв";
+                default: return "Свободен";
+            }
+        }
+
         private static string BuildingStateLabel(BuildingState state)
         {
             switch (state)
@@ -1366,6 +1569,20 @@ namespace Game.UI
                 case BuildingState.Damaged: return "Повреждено";
                 case BuildingState.Destroyed: return "Разрушено";
                 default: return "Ожидание";
+            }
+        }
+
+        /// <summary>Ред. 49: категория здания по-русски — в карточке постройки не должно быть «Military».</summary>
+        private static string CategoryLabel(BuildingCategory category)
+        {
+            switch (category)
+            {
+                case BuildingCategory.Housing: return "Жильё";
+                case BuildingCategory.Military: return "Военное";
+                case BuildingCategory.Defense: return "Защита";
+                case BuildingCategory.Storage: return "Склад";
+                case BuildingCategory.Utility: return "Прочее";
+                default: return "Производство";
             }
         }
 
@@ -1408,8 +1625,9 @@ namespace Game.UI
             var rect = MessageRect;
 
             DrawPanel(rect, StatusSprite, StatusColor);
-            DrawFittedLabel(new Rect(rect.x + StatusPad, rect.y, rect.width - 2f * StatusPad, rect.height),
-                _lastMessage, _status, _status.fontSize, 8);
+            // Ред. 52: панель подсказки (сообщения) — текст заполнением по высоте панели.
+            DrawFitToRect(new Rect(rect.x + StatusPad, rect.y, rect.width - 2f * StatusPad, rect.height),
+                _lastMessage, _status);
         }
 
         private void DrawGameOver()

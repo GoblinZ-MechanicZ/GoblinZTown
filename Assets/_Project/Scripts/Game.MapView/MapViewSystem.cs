@@ -39,6 +39,18 @@ namespace Game.MapView
         }
     }
 
+    /// <summary>Ред. 48: набор спрайтов-вариантов тайла одного биома для инспектора.</summary>
+    [Serializable]
+    public sealed class BiomeTileVariants
+    {
+        [Tooltip("Подпись биома для инспектора: Вода, Песок, Трава, Лес, Горы, Руины. Номер биома задаёт позиция набора в массиве.")]
+        public string label;
+
+        [Tooltip("Спрайты-варианты тайла этого биома (например, у леса — 4 разных тайла леса). " +
+                 "Генератор берёт один случайный. Пусто — общий спрайт biomeColors[номер биома].")]
+        public Sprite[] sprites;
+    }
+
     /// <summary>
     /// Отрисовка карты, зданий, юнитов и лута. Только читает MapState (P3), на события подписывается сам.
     /// </summary>
@@ -60,6 +72,17 @@ namespace Game.MapView
         [Header("Тайлы и дороги (если пусто — заглушки)")]
         public Sprite[] biomeColors;
         public Sprite[] biomeColorsDepleted;
+
+        [Header("Тайлы: варианты по биомам (позиция = номер биома: 0 Вода, 1 Песок, 2 Трава, 3 Лес, 4 Горы, 5 Руины)")]
+        [Tooltip("Ред. 48: для каждого биома — свой список спрайтов-вариантов (например, «Лес» — 4 разных тайла леса). " +
+                 "Генератор берёт вариант случайно по координатам клетки; правило выбора — ViewConfig.tileVariantRule " +
+                 "(Hash — постоянный для клетки, Random — новый на каждое обновление, AllFirst — всегда первый). " +
+                 "Пусто или список пуст — один спрайт из biomeColors.")]
+        public BiomeTileVariants[] biomeTileVariants;
+
+        [Tooltip("Ред. 48: то же для выработанных клеток (лес → вырубка, горы → поляна). Пусто — biomeColorsDepleted.")]
+        public BiomeTileVariants[] biomeTileVariantsDepleted;
+
         public Sprite[] roadSprites;
 
         [Header("Здания: общий набор (запасной)")]
@@ -362,7 +385,8 @@ namespace Game.MapView
 
                     go.transform.position = Isometry.ToWorld(x, y, 0f);
 
-                    view.tileRenderer.sprite = SpriteFor(tileSpriteSet(false), _map.Get(x, y).biome);
+                    var startTile = _map.Get(x, y);
+                    view.tileRenderer.sprite = TileSpriteFor(x, y, startTile.biome, startTile.depleted);
                     view.tileRenderer.sortingOrder = SortingOrder(x, y, LayerTile);
 
                     var roadGo = new GameObject("Road", typeof(SpriteRenderer));
@@ -436,13 +460,61 @@ namespace Game.MapView
             }
         }
 
-        private Sprite[] tileSpriteSet(bool depleted) => depleted ? biomeColorsDepleted : biomeColors;
-
         private static Sprite SpriteFor(Sprite[] set, int index)
         {
             if (set == null || set.Length == 0) return null;
             if (index < 0 || index >= set.Length) return set[0];
             return set[index];
+        }
+
+        /// <summary>
+        /// Ред. 48: спрайт тайла для клетки (x, y). Сначала — вариант из набора биома
+        /// (biomeTileVariants, для выработанных клеток — biomeTileVariantsDepleted);
+        /// набора нет или он пуст — общий спрайт biomeColors[биом], как раньше.
+        /// </summary>
+        private Sprite TileSpriteFor(int x, int y, int biome, bool depleted)
+        {
+            var sets = depleted ? biomeTileVariantsDepleted : biomeTileVariants;
+            if (sets != null && biome >= 0 && biome < sets.Length && sets[biome] != null)
+            {
+                var sprites = sets[biome].sprites;
+                if (sprites != null && sprites.Length > 0)
+                {
+                    var variant = sprites[PickTileVariant(x, y, sprites.Length)];
+                    if (variant != null) return variant;
+                }
+            }
+
+            return SpriteFor(depleted ? biomeColorsDepleted : biomeColors, biome);
+        }
+
+        /// <summary>
+        /// Ред. 48: номер варианта тайла для клетки. Правило — ViewConfig.tileVariantRule:
+        /// Hash — один и тот же вариант у клетки (не мигает при обновлении тайла),
+        /// Random — случайный на каждое обновление, AllFirst — всегда первый вариант.
+        /// </summary>
+        private int PickTileVariant(int x, int y, int count)
+        {
+            if (count <= 1) return 0;
+
+            var rule = viewConfig != null ? viewConfig.tileVariantRule : TileVariantRule.Hash;
+
+            switch (rule)
+            {
+                case TileVariantRule.AllFirst:
+                    return 0;
+                case TileVariantRule.Random:
+                    return UnityEngine.Random.Range(0, count);
+                default:
+                    unchecked
+                    {
+                        uint h = (uint)(x * 73856093) ^ (uint)(y * 19349663);
+                        h ^= h >> 13;
+                        h *= 0x5bd1e995u;
+                        h ^= h >> 15;
+                        return (int)(h % (uint)count);
+                    }
+            }
         }
 
         private void RefreshTile(int x, int y)
@@ -452,9 +524,7 @@ namespace Game.MapView
             var view = _tileViews[x, y];
             var tile = _map.Get(x, y);
 
-            var tileSprite = tile.depleted
-                ? SpriteFor(biomeColorsDepleted, tile.biome)
-                : SpriteFor(biomeColors, tile.biome);
+            var tileSprite = TileSpriteFor(x, y, tile.biome, tile.depleted);
 
             view.tileRenderer.sprite = tileSprite;
             view.transform.localScale = Isometry.ScaleToTile(tileSprite);
