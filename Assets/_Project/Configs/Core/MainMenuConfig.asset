@@ -17,7 +17,12 @@ MonoBehaviour:
   buttonBackground: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   buttonBackgroundHover: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
   buttonBackgroundPressed: {fileID: 21300000, guid: a366ce042213b12468800068ac7a4ac5, type: 3}
-  pressedDarken: 0.881
+  buttonBlockWidth: 28
+  buttonBlockHeight: 29
+  buttonWidth: 644
+  buttonHeight: 96.1
+  buttonTextPaddingY: 17.3
+  pressedDarken: 0.4
   font: {fileID: 12800000, guid: 316b9778fae867f4395c31e38e63a1cd, type: 3}
   tutorialSprites:
   - {fileID: 21300000, guid: 790a3d00ebf45b04bb2d67a0afb5cb65, type: 3}
@@ -26,22 +31,29 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b62e0b4619fe6746b0f391e38960e85, type: 3}
   - {fileID: 21300000, guid: 774e6a1c3a959404dbd4c4a258368d62, type: 3}
   tutorialSpriteMargin: 0
-  tutorialButtonHeight: 0.057
+  tutorialButtonHeight: 0.0974
   tutorialButtonBottomMargin: 0
-  tutorialButtonSideMargin: 0.2
+  tutorialButtonSideMargin: 0.1403
   tutorialNextSprite: {fileID: 21300000, guid: 6ec26563242951d4299b6459b8663e80, type: 3}
   tutorialPrevSprite: {fileID: 21300000, guid: cf0e097dededd2d45a832c2d6e6fab23, type: 3}
   tutorialMenuSprite: {fileID: 21300000, guid: ba02c6fdf8c827a4a844095938547a50, type: 3}
-  panelMargin: 0
-  panelPadding: 0
-  titleSpacing: 80
-  buttonsTopSpacing: 81.1
-  buttonSpacing: 26
-  buttonPaddingX: 0
-  buttonPaddingY: 0
-  tutorialPadding: 0
-  tutorialSpriteSpacing: 0
-  settingsPadding: 0
+  panelMargin: 20.7
+  panelPadding: 83.2
+  titleSpacing: 0
+  buttonsTopSpacing: 34.3
+  buttonSpacing: 67.6
+  buttonPaddingX: 100
+  buttonPaddingY: 60
+  tutorialPadding: 80
+  tutorialSpriteSpacing: 80
+  settingsPadding: 80
+  settingsSliderWidth: 556
+  settingsSliderHeight: 50.7
+  settingsFontSize: 42.9
+  settingsSliderThickness: 14.2
+  settingsSliderHandleSize: 120
+  settingsWipCaption: 0
+  settingsWipCaptionText: "\u041F\u041E\u041A\u0410 \u041D\u0415 \u0420\u0410\u0411\u041E\u0422\u0410\u0415\u0422"
   backgroundColor: {r: 0.08, g: 0.09, b: 0.11, a: 0}
   panelColor: {r: 0.13, g: 0.14, b: 0.17, a: 0}
   buttonColor: {r: 0, g: 0, b: 1, a: 1}
@@ -49,4 +61,4 @@ MonoBehaviour:
   titleTextColor: {r: 0.30526364, g: 0.5188679, b: 0.2667764, a: 1}
   subtitleTextColor: {r: 0.3413329, g: 0.4716981, b: 0.30927375, a: 1}
   bodyTextColor: {r: 0.20733976, g: 0.4056604, b: 0.14351194, a: 1}
-  errorTextColor: {r: 0.95, g: 0.45, b: 0.4, a: 1}
+  errorTextColor: {r: 1, g: 0.092857145, b: 0, a: 1}

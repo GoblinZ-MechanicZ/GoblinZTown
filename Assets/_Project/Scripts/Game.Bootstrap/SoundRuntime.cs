@@ -276,7 +276,8 @@ namespace Game.Bootstrap
         {
             if (cue == null) return;
 
-            float master = SoundSettings.Volume;
+            // Ред. 55: общая громкость × канал (музыка или звуки).
+            float master = SoundSettings.Volume * ChannelVolume(cue);
             if (master <= 0.001f) return;
 
             if (cue.onlyInView && !IsVisible(world)) return;
@@ -353,12 +354,23 @@ namespace Game.Bootstrap
         {
             if (cue == null) return 0f;
 
-            float master = SoundSettings.Volume;
+            // Ред. 55: общая громкость × канал (музыка или звуки).
+            float master = SoundSettings.Volume * ChannelVolume(cue);
             if (master <= 0.001f) return 0f;
             if (cue.onlyInView && !IsVisible(world)) return 0f;
 
             float att = positional ? Attenuation(world) : 1f;
             return Mathf.Clamp01(cue.volume * att * master);
+        }
+
+        /// <summary>
+        /// Ред. 55: громкость канала. Музыка (GBS, поле music в SoundConfig) идёт по
+        /// SoundSettings.MusicVolume, все остальные звуки — по SoundSettings.SfxVolume.
+        /// </summary>
+        private float ChannelVolume(SoundCue cue)
+        {
+            bool isMusic = _cfg != null && ReferenceEquals(cue, _cfg.music);
+            return isMusic ? SoundSettings.MusicVolume : SoundSettings.SfxVolume;
         }
 
         // ------------------------------------------------------------ голоса, клипы, затухание
