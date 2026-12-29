@@ -44,7 +44,7 @@ MonoBehaviour:
   maxGenerationAttempts: 5
   tickRate: 10
   trackLifetimeGold: 0
-  firstWaveDelay: 120
+  firstWaveDelay: 150
   waveInterval: 120
   waveBaseCount: 1
   waveCountGrowth: 1

@@ -149,6 +149,9 @@ namespace Game.UI
         private float MyTop => MY + TopH + MY;
         private float StatusWidthFraction => Cfg != null ? Cfg.statusWidthFraction : 0.3f;
         private float StatusHeight => Cfg != null ? Cfg.statusHeight : 30f;
+        /// <summary>Ред. 60: высота строки состояния. Если показана кнопка «Выход» —
+        /// равна её высоте (ExitHeight), иначе statusHeight.</summary>
+        private float StatusLineHeight => ShowExitButton ? Mathf.Max(1f, ExitHeight) : StatusHeight;
         private float StatusPad => Cfg != null ? Cfg.statusPadding : 6f;
         private float StatusOffsetY => Cfg != null ? Cfg.statusOffsetY : 0f;
         private float Icon => Mathf.Clamp(VW * (Cfg != null ? Cfg.menuItemFraction : 0.125f), 40f, 260f);
@@ -770,17 +773,25 @@ namespace Game.UI
         {
             if (_bannerTimer <= 0f || string.IsNullOrEmpty(_bannerText)) return;
 
-            float w = Mathf.Min(VW * 0.4f, 420f);
-            float y = MyTop + StatusHeight + MY;
+            // Ред. 59: размер плашки и кегль — из HudConfig (0 — прежние значения).
+            float w = Cfg != null && Cfg.waveBannerWidth > 0f
+                ? Mathf.Min(Cfg.waveBannerWidth, Mathf.Max(1f, VW - 2f * MX))
+                : Mathf.Min(VW * 0.4f, 420f);
+            float h = Cfg != null && Cfg.waveBannerHeight > 0f ? Cfg.waveBannerHeight : StatusHeight * 1.6f;
+            int fs = Cfg != null && Cfg.waveBannerFontSize > 0f
+                ? Mathf.RoundToInt(Cfg.waveBannerFontSize) : _title.fontSize + 8;
+
+            float y = MyTop + StatusLineHeight + MY;
 
             // Баннер тревоги стоит выше: предупреждения не должны перекрываться.
-            if (_mobilization != null && _mobilization.AlarmActive) y += StatusHeight * 1.6f + MY;
+            if (_mobilization != null && _mobilization.AlarmActive)
+                y += (Cfg != null && Cfg.alarmBannerHeight > 0f ? Cfg.alarmBannerHeight : StatusHeight * 1.6f) + MY;
 
-            var rect = new Rect((VW - w) * 0.5f, y, w, StatusHeight * 1.6f);
+            var rect = new Rect((VW - w) * 0.5f, y, w, h);
 
             Color fallback = Cfg != null ? Cfg.waveBannerColor : new Color(0.55f, 0.15f, 0.12f, 0.92f);
             DrawPanel(rect, Cfg != null ? Cfg.waveBannerSprite : null, fallback);
-            DrawFittedLabel(rect, _bannerText, _title, _title.fontSize + 8, 8);
+            DrawFittedLabel(rect, _bannerText, _title, fs, 8);
         }
 
         // ------------------------------------------------------------ тревога и мобилизация
@@ -901,8 +912,15 @@ namespace Game.UI
         {
             if (_mobilization == null || !_mobilization.AlarmActive) return;
 
-            float w = Mathf.Min(VW * 0.5f, 460f);
-            var rect = new Rect((VW - w) * 0.5f, MyTop + StatusHeight + MY, w, StatusHeight * 1.6f);
+            // Ред. 59: размер плашки и кегль — из HudConfig (0 — прежние значения).
+            float w = Cfg != null && Cfg.alarmBannerWidth > 0f
+                ? Mathf.Min(Cfg.alarmBannerWidth, Mathf.Max(1f, VW - 2f * MX))
+                : Mathf.Min(VW * 0.5f, 460f);
+            float h = Cfg != null && Cfg.alarmBannerHeight > 0f ? Cfg.alarmBannerHeight : StatusHeight * 1.6f;
+            int fs = Cfg != null && Cfg.alarmBannerFontSize > 0f
+                ? Mathf.RoundToInt(Cfg.alarmBannerFontSize) : _title.fontSize + 6;
+
+            var rect = new Rect((VW - w) * 0.5f, MyTop + StatusLineHeight + MY, w, h);
 
             // Пульсация: тревога бросается в глаза, но не мешает читать цифры.
             float pulse = 0.7f + 0.3f * Mathf.PingPong(Time.time * 1.6f, 1f);
@@ -928,7 +946,7 @@ namespace Game.UI
                     : "ТРЕВОГА · враг рядом";
             }
 
-            DrawFittedLabel(rect, text, _title, _title.fontSize + 6, 8);
+            DrawFittedLabel(rect, text, _title, fs, 8);
         }
 
         private void DrawBuildMenu()
@@ -1604,6 +1622,8 @@ namespace Game.UI
         /// <summary>
         /// Панель сообщений/событий (ред. 29): растягивается по ширине между кнопкой
         /// «Мобилизация» слева и меню строительства справа.
+        /// Ред. 59: если показана кнопка «Выход», строка состояния вписывается в промежуток
+        /// между «Мобилизацией» и «Выходом», а не тянется до меню строительства.
         /// </summary>
         private Rect MessageRect
         {
@@ -1612,9 +1632,16 @@ namespace Game.UI
                 float left = MX;
                 if (_mobilization != null) left = Mathf.Max(left, MobilizeRect.xMax + MX);
                 float right = MenuPanelRect.x - MX;
+                if (ShowExitButton)
+                {
+                    var exit = ExitButtonRect;
+                    if (exit.width > 8f) right = Mathf.Min(right, exit.x - MX);
+                }
                 float w = right - left;
-                if (w < 60f) return new Rect(MX, MyTop + StatusOffsetY, Mathf.Max(0f, VW - 2f * MX), StatusHeight);
-                return new Rect(left, MyTop + StatusOffsetY, w, StatusHeight);
+                // Ред. 60: высота строки состояния равна высоте кнопки «Выход».
+                float h = StatusLineHeight;
+                if (w < 60f) return new Rect(MX, MyTop + StatusOffsetY, Mathf.Max(0f, VW - 2f * MX), h);
+                return new Rect(left, MyTop + StatusOffsetY, w, h);
             }
         }
 

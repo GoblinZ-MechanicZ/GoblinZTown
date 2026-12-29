@@ -1,5 +1,5 @@
 === Аудит конфигов GorodTD ===
-Время: 2026-12-26 16:59:58
+Время: 2026-12-28 20:20:10
 Платформа: WebGL
 
 --- Сцены в Build Settings ---
@@ -100,10 +100,11 @@
       Android: 1
   managedStrippingLevel:
       Android: 4
+      WebGL: 1
   apiCompatibilityLevel: 6
   link.xml: C:/Storage/unity project/GorodTD_v2/Assets\link.xml
 
 --- Свежесть файла сборки ---
-[!] В папке сборки нет файлов: C:/Storage/unity project/_Publish/GoblinZTown_web_v1_0_47_2
+[!] В папке сборки нет файлов: C:/Storage/unity project/_Publish/GoblinZTown_web_v1_0_58
 
 Итог: ошибок 0, предупреждений 1
